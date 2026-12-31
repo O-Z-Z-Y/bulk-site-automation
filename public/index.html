@@ -180,14 +180,18 @@
       <div id="accSheets" style="margin-top:8px;"></div>
       <div class="grid c2" style="margin-top:10px;">
         <div>
-          <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">호스팅 계정</h4>
+          <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">배포 계정 (Cloudflare · Netlify · 닷홈)</h4>
           <div id="accProviders"></div>
         </div>
         <div>
-          <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">검색 · 분석 · 에이전트</h4>
+          <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">네이버 계정 · GA4 · 에이전트</h4>
           <div id="accIntegrations"></div>
         </div>
       </div>
+      <h4 style="margin:16px 0 6px;font-size:13px;color:var(--muted)">배포 계정별 사이트 매핑</h4>
+      <div id="accDeployAccounts"></div>
+      <h4 style="margin:16px 0 6px;font-size:13px;color:var(--muted)">네이버 서치어드바이저 계정</h4>
+      <div id="accNaver"></div>
       <h4 style="margin:16px 0 6px;font-size:13px;color:var(--muted)">사이트별 등록 상태</h4>
       <div class="tbl-wrap" style="max-height:340px;">
         <table>
@@ -625,6 +629,36 @@ import { setupDashboard } from '/public/dashboard.js?v=3';
       </div>`;
     $('accProviders').innerHTML = (a.providers || []).map(cardHtml).join('');
     $('accIntegrations').innerHTML = (a.integrations || []).map(cardHtml).join('');
+    // 배포 계정 관리: 프로바이더별 계정/토큰 상태 + 사이트 매핑 + 사이트별 검증/검수 버튼
+    $('accDeployAccounts').innerHTML = (a.deployAccounts || []).map((d) => `
+      <div class="site">
+        <div class="top"><b>${esc(d.label)}</b><span class="chip ${d.configured ? 'ok' : 'bad'}">${d.configured ? '연결됨' : '미설정'}</span>
+          <span style="margin-left:auto;font-size:11.5px;color:var(--muted)">사이트 ${d.sites.length}개</span></div>
+        <div class="meta" style="margin-top:6px;font-family:var(--mono);font-size:11.4px;">
+          ${(d.accounts || []).map((ac) => Object.entries(ac).map(([k, v]) => `<div>${esc(k)} = ${esc(v || '(비어있음)')}</div>`).join('')).join('')}
+        </div>
+        <div class="chips" style="margin-top:6px;">
+          ${(d.sites || []).map((s) => `<span class="chip ${s.status === 'done' ? 'ok' : s.status === 'failed' ? 'bad' : ''}" title="${esc(s.url || '')}">${esc(s.slug)} · ${s.status === 'done' ? '배포' : s.status === 'failed' ? '실패' : '미배포'}</span>`).join('') || '<span class="chip">사이트 없음</span>'}
+        </div>
+      </div>`).join('');
+    // 네이버 계정 관리
+    const nv = a.naverAccounts || { configured: false, sites: [] };
+    $('accNaver').innerHTML = `
+      <div class="site">
+        <div class="top"><b>네이버 서치어드바이저 계정</b><span class="chip ${nv.configured ? 'ok' : 'bad'}">${nv.configured ? '키 설정됨' : '키 미설정'}</span>
+          <span style="margin-left:auto;font-size:11.5px;color:var(--muted)">기본 siteId ${esc(nv.siteId || '-')}</span></div>
+        <div class="tbl-wrap" style="max-height:220px;margin-top:6px;">
+          <table><thead><tr><th>사이트</th><th>siteId</th><th>소유확인</th><th>등록</th><th>사이트맵</th><th>등록 시각</th></tr></thead>
+          <tbody>${(nv.sites || []).map((s) => `<tr>
+            <td>${esc(s.slug)}</td>
+            <td class="mono">${esc(s.siteId || '-')}</td>
+            <td>${s.verified ? '<span class="chip ok">검증</span>' : '<span class="chip">-</span>'}</td>
+            <td>${s.registered ? '<span class="chip ok">등록</span>' : '<span class="chip warn">미등록</span>'}</td>
+            <td>${s.sitemapOk ? '<span class="chip ok">제출</span>' : '<span class="chip">-</span>'}</td>
+            <td class="mono">${fmtTime(s.registeredAt)}</td>
+          </tr>`).join('') || '<tr><td colspan="6"><div class="empty">사이트 없음</div></td></tr>'}</tbody></table>
+        </div>
+      </div>`;
     $('accSites').innerHTML = (a.sites || []).length
       ? a.sites.map((s) => {
           const naver = s.naver

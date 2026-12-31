@@ -252,6 +252,39 @@ function accountsSnapshot() {
     providers,
     integrations,
     sites,
+    // 배포 계정 관리: 프로바이더별 계정 정보(토큰/계정ID/팀/프로젝트 수) + 사이트 매핑
+    deployAccounts: providers.map((p) => ({
+      key: p.key,
+      label: p.label,
+      configured: p.configured,
+      accounts:
+        p.key === 'cloudflare-pages'
+          ? [{ name: 'Cloudflare 계정', accountId: cfg('CLOUDFLARE_ACCOUNT_ID') || '', token: mask(cfg('CLOUDFLARE_API_TOKEN')) }]
+          : p.key === 'netlify'
+            ? [{ name: 'Netlify 팀', teamId: cfg('NETLIFY_TEAM_ID') || '', token: mask(cfg('NETLIFY_AUTH_TOKEN')) }]
+            : [{ name: '닷홈 웹호스팅', user: cfg('DOTHOME_FTP_USER') || '', host: cfg('DOTHOME_FTP_HOST') || 'ftp.dothome.co.kr', root: cfg('DOTHOME_FTP_ROOT') || '/www' }],
+      sites: sites.filter((s) => s.provider === p.key).map((s) => ({
+        slug: s.slug,
+        url: s.url,
+        project: s.deployProject,
+        deployed: Boolean(s.deployedAt),
+        status: s.deployError ? 'failed' : s.deployedAt ? 'done' : 'idle',
+      })),
+    })),
+    // 네이버 계정 관리: 사이트별 서치어드바이저 등록 상태 + 키 설정 여부
+    naverAccounts: {
+      configured: Boolean(cfg('NAVER_SA_ACCESS_LICENSE') && cfg('NAVER_SA_SECRET_KEY')),
+      siteId: cfg('NAVER_SA_SITE_ID') || '',
+      verificationCode: mask(cfg('NAVER_VERIFICATION_CODE')),
+      sites: sites.map((s) => ({
+        slug: s.slug,
+        siteId: s.naver?.siteId || '',
+        verified: Boolean(s.naver?.verified),
+        registered: Boolean(s.naver?.registered),
+        sitemapOk: Boolean(s.naver?.sitemapOk),
+        registeredAt: s.registrationAt,
+      })),
+    },
     missing: [
       ...providers.filter((p) => !p.configured).map((p) => p.label),
       ...integrations.filter((i) => !i.configured).map((i) => i.label),
@@ -448,6 +481,21 @@ const server = http.createServer(async (req, res) => {
         const task = queue.enqueue({ type: 'designqa', payload: { slug: body.slug, url: body.url, createIssues: body.createIssues !== false }, priority: 2 });
         if (body.wait === false) return json(res, 202, { task: task.id });
         const done = await waitForTask(task.id, body.timeoutMs || 180000);
+        return json(res, done.status === 'done' ? 200 : 500, done);
+      }
+      // 배포 전 검증(미리보기) / 배포 후 검수
+      if (req.method === 'POST' && ui === '/verify') {
+        const body = await readBody(req);
+        const task = queue.enqueue({ type: 'preview', payload: { slug: body.slug, action: 'verify', createIssues: body.createIssues !== false }, priority: 2 });
+        if (body.wait === false) return json(res, 202, { task: task.id });
+        const done = await waitForTask(task.id, body.timeoutMs || 180000);
+        return json(res, done.status === 'done' ? 200 : 500, done);
+      }
+      if (req.method === 'POST' && ui === '/inspect') {
+        const body = await readBody(req);
+        const task = queue.enqueue({ type: 'inspect', payload: { slug: body.slug, createIssues: body.createIssues !== false }, priority: 2 });
+        if (body.wait === false) return json(res, 202, { task: task.id });
+        const done = await waitForTask(task.id, body.timeoutMs || 240000);
         return json(res, done.status === 'done' ? 200 : 500, done);
       }
       if (req.method === 'GET' && ui === '/firstrefs') return json(res, 200, firstRefsStatus());
@@ -904,6 +952,20 @@ const server = http.createServer(async (req, res) => {
       const task = queue.enqueue({ type: 'designqa', payload: { slug: body.slug, url: body.url, createIssues: body.createIssues !== false }, priority: 2 });
       if (body.wait === false) return json(res, 202, { task: task.id });
       const done = await waitForTask(task.id, body.timeoutMs || 180000);
+      return json(res, done.status === 'done' ? 200 : 500, done);
+    }
+    if (req.method === 'POST' && pathname === '/api/verify') {
+      const body = await readBody(req);
+      const task = queue.enqueue({ type: 'preview', payload: { slug: body.slug, action: 'verify', createIssues: body.createIssues !== false }, priority: 2 });
+      if (body.wait === false) return json(res, 202, { task: task.id });
+      const done = await waitForTask(task.id, body.timeoutMs || 180000);
+      return json(res, done.status === 'done' ? 200 : 500, done);
+    }
+    if (req.method === 'POST' && pathname === '/api/inspect') {
+      const body = await readBody(req);
+      const task = queue.enqueue({ type: 'inspect', payload: { slug: body.slug, createIssues: body.createIssues !== false }, priority: 2 });
+      if (body.wait === false) return json(res, 202, { task: task.id });
+      const done = await waitForTask(task.id, body.timeoutMs || 240000);
       return json(res, done.status === 'done' ? 200 : 500, done);
     }
 

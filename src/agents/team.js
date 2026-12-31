@@ -18,6 +18,7 @@ import { listTemplates } from '../templates.js';
 import { createIssue } from '../issues.js';
 import { runDesignQa } from '../designqa.js';
 import { runMonitorOnce } from '../monitor.js';
+import { verifyBeforeDeploy } from '../preview.js';
 
 function validProvider(p) {
   return PROVIDERS.includes(p) ? p : 'cloudflare-pages';
@@ -226,7 +227,18 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
   let sheet = null;
   let designQa = null;
   let monitor = null;
-  if (!skipDeploy && errors.length === 0) {
+  // 배포 전 검증(미리보기): 통과해야 배포 진행 (deployOptions.skipPreVerify 로 끌 수 있음)
+  let preVerify = null;
+  if (!skipDeploy && errors.length === 0 && deployOptions?.skipPreVerify !== true) {
+    try {
+      preVerify = await verifyBeforeDeploy(finalSlug, { createIssues: true });
+      log.info('배포 전 검증 결과', { slug: finalSlug, ok: preVerify?.ok, score: preVerify?.score });
+    } catch (e) {
+      log.warn('배포 전 검증 오류(계속)', { slug: finalSlug, error: String(e.message || e) });
+    }
+  }
+  const blockedByPreVerify = preVerify && preVerify.ok === false && deployOptions?.skipPreVerify !== true;
+  if (!skipDeploy && errors.length === 0 && !blockedByPreVerify) {
     try {
       const cfgOptions = deployOptions || {};
       deployResult = await deploy({
@@ -310,6 +322,15 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
       detail: errors.map((e) => `[${e.page}] ${e.message}`).join('\n').slice(0, 1500),
     });
   }
+  if (blockedByPreVerify) {
+    log.warn('배포 전 검증 실패로 배포 보류', { slug: finalSlug, score: preVerify?.score, issues: preVerify?.issues });
+    createIssue({
+      slug: finalSlug, source: 'qa', severity: 'medium',
+      title: `배포 전 검증 실패(${preVerify?.score ?? '?'}점)로 배포 보류`,
+      detail: (preVerify?.issues || []).join('\n').slice(0, 1500),
+      dedupeKey: `predeploy:${finalSlug}`,
+    });
+  }
 
   return {
     slug: finalSlug,
@@ -322,6 +343,8 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
     sheets: sheet,
     designQa: designQa ? { score: designQa.score, passed: designQa.passed, total: designQa.total, issues: designQa.issues, shots: designQa.shots } : null,
     monitor: monitor ? { checked: monitor.checked, ok: monitor.ok } : null,
+    preVerify: preVerify ? { ok: preVerify.ok, score: preVerify.score, issues: preVerify.issues, previewUrl: preVerify.previewUrl } : null,
+    blockedByPreVerify: Boolean(blockedByPreVerify),
     usage: { planner: planUsage, writer: writeUsage },
     skippedDeploy: skipDeploy || errors.length > 0,
   };

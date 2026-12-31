@@ -117,6 +117,10 @@ function siteRow(s, monitor, expanded) {
         ${s.referencesCount ? `<span class="chip">레퍼런스 ${esc(s.referencesCount)}개</span>` : ''}
       </div>
       ${s.deployError ? `<div class="error">${esc(s.deployError)}</div>` : ''}
+      <div class="site-actions">
+        <button type="button" data-act="verify" data-slug="${esc(s.slug)}" title="배포 전 미리보기 검증 (디자인 QA)">배포 전 검증</button>
+        <button type="button" data-act="inspect" data-slug="${esc(s.slug)}" title="배포 후 검수 (디자인 QA + 모니터링)" ${s.url ? '' : 'disabled'}>배포 후 검수</button>
+      </div>
     </div>` : ''}
   </article>`;
 }
@@ -385,6 +389,30 @@ export function setupDashboard(services) {
       $('sitesSub').textContent = view === 'dashboard' ? '' : sites.length + '개';
       $('sitesBody').innerHTML = paginate(sites, 'site').map(s => siteRow(s, data.monitor?.results?.[s.slug], view === 'sites')).join('')
         || '<div class="empty">표시할 사이트가 없습니다.</div>';
+      // 사이트별 배포 전 검증 / 배포 후 검수 버튼
+      $('sitesBody').querySelectorAll('button[data-act="verify"], button[data-act="inspect"]').forEach(btn => {
+        btn.onclick = async (e) => {
+          e.stopPropagation();
+          const slug = btn.dataset.slug;
+          const act = btn.dataset.act;
+          btn.disabled = true;
+          const label = btn.textContent;
+          btn.textContent = act === 'verify' ? '검증 중…' : '검수 중…';
+          try {
+            const path = act === 'verify' ? '/verify' : '/inspect';
+            const res = await services.api(path, { method: 'POST', body: JSON.stringify({ slug, createIssues: true, wait: true }) });
+            const r = res?.result || {};
+            if (act === 'verify') services.addLog(`배포 전 검증 ${slug}: ${r.ok ? '통과' : '실패'} (${r.score ?? '?'}점) ${r.previewUrl || ''}`, r.ok ? 'ok' : 'err');
+            else services.addLog(`배포 후 검수 ${slug}: ${r.ok ? '정상' : '이상'} (디자인 ${r.score ?? '?'}점 / 모니터 ${r.monitor?.ok ?? '?'}/${r.monitor?.checked ?? '?'})`, r.ok ? 'ok' : 'err');
+            await services.loadAll?.();
+          } catch (err) {
+            services.addLog(`${act === 'verify' ? '검증' : '검수'} 실패 ${slug}: ${err.message}`, 'err');
+          } finally {
+            btn.disabled = false;
+            btn.textContent = label;
+          }
+        };
+      });
     }
     if (view === 'dashboard' || view === 'monitor') renderMonitoring(data, view);
   }

@@ -98,6 +98,31 @@
           "required": false
         }
       ]
+    },
+    {
+      "at": "2026-12-31T04:56:53.217Z",
+      "engine": "naver",
+      "hosts": [
+        "bsa-example-20261231-s83.netlify.app",
+        "example-test.netlify.app"
+      ],
+      "checked": 1,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "netlify 자동 배포 테스트",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:56:53.214Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
     }
   ],
   "designQa": [

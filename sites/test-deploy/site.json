@@ -289,6 +289,31 @@
           "required": false
         }
       ]
+    },
+    {
+      "at": "2026-12-31T04:57:22.159Z",
+      "engine": "naver",
+      "hosts": [
+        "test-deploy-66j.pages.dev",
+        "test-deploy.pages.dev"
+      ],
+      "checked": 1,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "?? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:57:22.156Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
     }
   ]
 }

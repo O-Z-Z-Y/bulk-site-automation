@@ -317,5 +317,55 @@
       "priority": "normal",
       "required": false
     }
+  ],
+  "rankHistory": [
+    {
+      "at": "2026-12-31T04:57:02.319Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test.netlify.app"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "???? ???",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 22,
+          "checkedAt": "2026-12-31T04:56:58.606Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "?????? ???",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:57:00.445Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "???? ?? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:57:02.317Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
   ]
 }

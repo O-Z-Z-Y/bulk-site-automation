@@ -522,6 +522,54 @@
           "required": false
         }
       ]
+    },
+    {
+      "at": "2026-12-31T04:57:10.301Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "???? ???",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 22,
+          "checkedAt": "2026-12-31T04:57:06.806Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "?????? ???",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:57:08.506Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "???? ?? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:57:10.299Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
     }
   ]
 }

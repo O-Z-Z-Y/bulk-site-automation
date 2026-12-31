@@ -21,6 +21,7 @@ import { generateFingerprint, getSiteFingerprint, regenerateFingerprint } from '
 import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
 import { signup } from './signup.js';
+import { verifyBeforeDeploy, inspectAfterDeploy, startPreview, stopPreview } from './preview.js';
 
 const CONCURRENCY = Number(process.env.MAX_CONCURRENCY || 4);
 export const queue = new TaskQueue({ concurrency: CONCURRENCY });
@@ -169,6 +170,17 @@ queue.setHandler(async (task) => {
       const { provider, email, password } = task.payload || {};
       if (!provider) throw new Error('provider 는 netlify|cloudflare 중 하나');
       return signup(provider, { email, password });
+    }
+    case 'preview': {
+      const { slug, action } = task.payload || {};
+      if (action === 'verify') return verifyBeforeDeploy(slug, { createIssues: task.payload.createIssues !== false });
+      if (action === 'start') return startPreview(slug);
+      if (action === 'stop') return { stopped: stopPreview(slug) };
+      return startPreview(slug);
+    }
+    case 'inspect': {
+      const { slug, createIssues = true } = task.payload || {};
+      return inspectAfterDeploy(slug, { createIssues });
     }
     case 'deploy-all': {
       const { provider, slugs } = task.payload;

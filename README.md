@@ -474,3 +474,24 @@ PC 리소스를 아끼기 위해 브라우저 실행을 컨테이너(서버)로 
 ode src/cli.js designqa <slug> [--url ...]
 - **Dolphin Anty**는 PC에서 수동 QA용으로만 유지 (DOLPHIN_USE=false 기본). 서버형 자동화는 Playwright로 완결.
 - **주의**: 컨테이너 메모리 (Chromium 1개 ~300MB). 동시 실행은 MAX_CONCURRENCY·작업 우선순위로 제한.
+
+## 21. 배포 전 검증 / 배포 후 검수 · 배포계정/네이버계정 관리
+
+### 홈페이지 검증 (배포 전) · 검수 (배포 후)
+- **배포 전 검증** POST /api/verify {slug} (UI: 사이트 관리 → 사이트 펼침 → 「배포 전 검증」)
+  - 최신 상태로 빌드 → dist/ 를 로컬 미리보기 서버(임시 포트)로 서빙 → Playwright(디자인 QA) 검증
+  - 결과: {ok, score, passed, total, issues, previewUrl} → site.preDeployVerify 에 저장
+  - score < 70 또는 HTTP/title/h1/viewport 실패면 ok=false → 파이프라인은 **배포 보류**(이슈 자동 등록)
+  - 파이프라인: deployOptions.skipPreVerify=true 로 끌 수 있음
+- **배포 후 검수** POST /api/inspect {slug} (UI: 「배포 후 검수」)
+  - 공개 URL 로 designqa + monitor 실행 → {ok, score, issues, monitor} → site.postDeployInspect
+- 미리보기 서버: startPreview/stopPreview (컨테이너 내부 127.0.0.1) — 다른 PC에서 미리보기 하려면 docker-compose 에 포트 매핑 추가 필요
+- 코드: src/preview.js, src/config.js(preview/inspect 작업), src/agents/team.js(배포 전 검증 후 배포)
+- API/CLI: /api/verify, /api/inspect, /api/preview (UI 프록시 /ui/verify, /ui/inspect)
+
+### 배포 계정 · 네이버 계정 관리
+- GET /api/accounts 응답에 추가:
+  - deployAccounts[] — 프로바이더별 계정 정보(토큰 마스킹/Account ID/팀 ID/FTP) + **해당 프로바이더의 사이트 매핑(배포 상태)**
+  - 
+averAccounts — 네이버 키 설정 여부, 기본 siteId, **사이트별 소유확인/등록/사이트맵 상태**
+- UI: 사이드바 「계정 현황」 → **배포 계정 (Cloudflare·Netlify·닷홈)** / **네이버 계정 · GA4 · 에이전트** / **배포 계정별 사이트 매핑** / **네이버 서치어드바이저 계정** 섹션
