@@ -79,7 +79,7 @@ export async function reviseSite({ slug, instruction, pages, redeploy, provider,
   saveSite({ ...updated, dir: site.dir });
 
   // rebuild
-  const built = buildSite(slug, { baseUrl: site.baseUrl });
+  const built = await buildSite(slug, { baseUrl: site.baseUrl });
   const files = listBuiltFiles(slug);
   updated = getSite(slug);
 

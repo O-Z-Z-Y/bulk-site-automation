@@ -229,7 +229,7 @@ export async function respondToIssue({ issueId, redeploy = true, auto = false })
 
   let built, deployResult = null, deployError = null;
   try {
-    built = buildSite(site.slug, { baseUrl: site.baseUrl });
+    built = await buildSite(site.slug, { baseUrl: site.baseUrl });
     const files = listBuiltFiles(site.slug);
     if (redeploy) {
       const provider = site.provider || 'cloudflare-pages';

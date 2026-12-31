@@ -203,7 +203,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
     const { content, usage } = await chat({
       model:ROLES.writer.model(), json:true, temperature:0.5, maxTokens:5000, retries:1,
       messages:[
-        {role:'system',content:'홈페이지의 부족한 내용만 보충하세요. missing.sections개 본문, missing.faq개 질문과 답변을 추가하세요. 기존 제목과 겹치지 않는 실제 사례와 구체적인 방법을 다룹니다. 본문마다 150~300자의 자연스러운 두 문단을 씁니다. 제공되지 않은 가격, 실적, 연락처나 보장 조건을 만들지 마세요. JSON만 반환하세요. {"sections":[{"heading":"짧은 소제목","summary":"한 줄 요약","body":"<p>첫 문단</p><p>두 번째 문단</p>"}],"faq":[{"q":"질문","a":"답변"}]}'},
+        {role:'system',content:'홈페이지의 부족한 내용만 보충하세요. missing.sections개 본문, missing.faq개 질문과 답변을 추가하세요. 기존 제목과 겹치지 않는 실제 사례와 구체적인 방법을 다룹니다. 본문마다 150~300자의 자연스러운 두 문단을 씁니다. 제공되지 않은 가격, 실적, 연락처나 보장 조건을 만들지 마세요. JSON만 반환하세요. {"sections":[{"heading":"짧은 소제목","caption":"이미지 밑의 6~16자 주제명","summary":"한 줄 요약","body":"<p>첫 문단</p><p>두 번째 문단</p>"}],"faq":[{"q":"질문","a":"답변"}]}'},
         {role:'user',content:JSON.stringify(input)},
       ],
     });
@@ -253,7 +253,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
   }
 
   // 3) build
-  const build = buildSite(finalSlug, { baseUrl: brief?.baseUrl });
+  const build = await buildSite(finalSlug, { baseUrl: brief?.baseUrl });
   const files = listBuiltFiles(finalSlug);
   log.info('빌드 완료', { slug: finalSlug, files: files.length });
 

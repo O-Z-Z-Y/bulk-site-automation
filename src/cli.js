@@ -101,7 +101,7 @@ async function main() {
     }
     case 'build': {
       const slug = argOrExit(args, 0, 'slug');
-      const r = buildSite(slug, { baseUrl: args.base });
+      const r = await buildSite(slug, { baseUrl: args.base });
       console.log(`✅ 빌드 완료: ${r.slug} (${r.pages} pages) → ${r.distDir}`);
       console.log(listBuiltFiles(slug).join('\n'));
       return;
@@ -120,7 +120,7 @@ async function main() {
       const slug = argOrExit(args, 0, 'slug');
       const site = getSite(slug);
       if (!site) throw new Error(`사이트 없음: ${slug}`);
-      if (!site.builtAt) buildSite(slug);
+      if (!site.builtAt) await buildSite(slug);
       const provider = PROVIDERS.includes(args.provider) ? args.provider : site.provider || 'cloudflare-pages';
       const result = await deploy({
         provider,
@@ -136,7 +136,7 @@ async function main() {
       const out = [];
       for (const site of listSites()) {
         try {
-          if (!site.builtAt) buildSite(site.slug);
+          if (!site.builtAt) await buildSite(site.slug);
           const p = PROVIDERS.includes(provider) ? provider : site.provider || 'cloudflare-pages';
           const result = await deploy({
             provider: p,

@@ -18,7 +18,9 @@ function catalog() {
   const templates = listTemplates().map(t => ({...t,guide:guideCovers.get(t.label)}));
   const references = listDesigns().filter(d => d.kind === 'reference').map(d => {
     const name = d.label.replace(/ · (PC|Mobile)$/, '');
-    return {...d,order:guideCovers.get(name)?.order};
+    const square = name.endsWith(' · 정사각');
+    const guide = guideCovers.get(name.replace(/ · 정사각$/, ''));
+    return {...d,order:guide && guide.order + (square ? 0 : editions.length)};
   });
   return {templates,references};
 }

@@ -27,6 +27,7 @@
     "parse5": "8.0.1",
     "playwright": "^1.66.1",
     "playwright-core": "^1.66.1",
+    "sharp": "0.35.5",
     "ssh2-sftp-client": "^13.0.1",
     "tar": "^7.4.3",
     "wrangler": "^4.177.0"

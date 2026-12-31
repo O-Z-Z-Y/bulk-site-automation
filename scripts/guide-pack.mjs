@@ -6,7 +6,7 @@ import { ZipWriter, TextReader, Uint8ArrayWriter, Uint8ArrayReader } from '@zip.
 import { chromium } from 'playwright';
 import { ROOT } from '../src/env.js';
 import { editions, sampleSite } from '../src/guide-samples.js';
-import { renderPageSource } from '../src/builder.js';
+import { renderPageSource, topicJpeg } from '../src/builder.js';
 import { importDesigns, designPath } from '../src/design-library.js';
 
 const output = path.resolve(process.argv[2] || 'state/guide-pack');
@@ -19,7 +19,7 @@ async function archive(entries,name) {
   fs.writeFileSync(path.join(output,name+'.zip'),bytes);
   return bytes;
 }
-const all = [], refs = [], previews = [];
+const all = [], refs = [], previews = [], originals = [];
 for (const d of editions) {
   const files = [
     [d.name+'/index.html',read('index.html').replace('EDITION',d.key)],
@@ -35,14 +35,21 @@ const browser = await chromium.launch({headless:true,channel:process.env.CHROME_
 try {
   const {items} = await importDesigns(zip,'template',tmp);
   const page = await browser.newPage({locale:'ko-KR',reducedMotion:'reduce',hasTouch:true});
+  page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror',err=>errors.push(err.message));
   await page.route('**/*',r=>{errors.push(r.request().url().slice(0,50));return r.abort();});
   for (const [i,{key,name}] of editions.entries()) {
     const site = sampleSite(editions[i]);
     const tpl = fs.readFileSync(designPath(items[i].name,tmp),'utf8');
-    const html = renderPageSource(site,site.pages[0],'',tpl,{preview:true}).replace('class="logo" href="/"','class="logo" href="#top"');
+    const images = new Map();
+    const html = renderPageSource(site,site.pages[0],'',tpl,{preview:true,images}).replace('class="logo" href="/"','class="logo" href="#top"');
     assert(!html.includes('{{'));
+    assert.equal(images.size,9);
+    for (const [j,svg] of [...images.values()].entries()) {
+      const label = site.pages[0].sections[j]?.caption || '자주 묻는 질문';
+      originals.push([name+'/'+String(j+1).padStart(2,'0')+' '+label+'.jpg',await topicJpeg(svg)]);
+    }
     fs.writeFileSync(path.join(output,key+'.html'),html);
     previews.push({key,name,html:Buffer.from(html).toString('base64')});
     for (const [width,height,kind] of [[1440,965,'PC'],[390,844,'Mobile'],[320,680],[540,890],[768,990],[1024,900]]) {
@@ -60,13 +67,19 @@ try {
         before:document.querySelector('.topic-rail').previousElementSibling.className,
         stories:document.querySelectorAll('.story').length,
         cards:document.querySelectorAll('.topic-card').length,
+        squares:[...document.querySelectorAll('.topic-card figure > img')].filter(img=>{
+          const rect = img.getBoundingClientRect(), label = img.nextElementSibling;
+          return img.alt && img.naturalWidth === 800 && img.naturalHeight === 800 &&
+            rect.width > 90 && Math.abs(rect.width-rect.height) < 1 &&
+            label.tagName === 'FIGCAPTION' && label.textContent.trim() && label.getBoundingClientRect().top >= rect.bottom;
+        }).length,
         questions:document.querySelectorAll('summary').length,
       }));
-      assert.deepEqual(info,{width,linked:true,before:'hero',stories:8,cards:9,questions:6},key+' '+width);
+      assert.deepEqual(info,{width,linked:true,before:'hero',stories:8,cards:9,squares:9,questions:6},key+' '+width);
       if (kind) {
         if (kind === 'PC') previews.at(-1).cover = (await page.screenshot({type:'jpeg',quality:78})).toString('base64');
         const jpg = await page.screenshot({type:'jpeg',quality:90,fullPage:true});
-        refs.push([name+' · '+kind+'.jpg',jpg]);
+        refs.push([name+' · 정사각 · '+kind+'.jpg',jpg]);
         await page.screenshot({path:path.join(output,key+'-'+kind+'.png')});
       }
       await page.locator('.topic-next').click();
@@ -85,6 +98,7 @@ try {
     console.log(key,'OK · 6 sizes');
   }
   assert.deepEqual(errors,[]);
+  await archive(originals,'Guide_Images');
   const screenshots = await archive(refs,'Guide_References');
   assert.equal((await importDesigns(screenshots,'reference',tmp)).items.length,editions.length * 2);
   const collection = read('gallery.html').replace('/*PAGES*/',JSON.stringify(previews));

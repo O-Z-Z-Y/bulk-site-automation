@@ -39,7 +39,7 @@ queue.setHandler(async (task) => {
     case 'write':
       return runWriter(task.payload.plan);
     case 'build': {
-      const r = buildSite(task.payload.slug, task.payload);
+      const r = await buildSite(task.payload.slug, task.payload);
       return { ...r, files: listBuiltFiles(task.payload.slug) };
     }
     case 'qa': {
@@ -104,7 +104,7 @@ queue.setHandler(async (task) => {
       const t = listTemplates().find((x) => x.name === template);
       if (!t) throw new Error(`템플릿 없음: ${template}`);
       saveSite({ ...site, template: t.name });
-      const built = buildSite(slug, { baseUrl: site.baseUrl });
+      const built = await buildSite(slug, { baseUrl: site.baseUrl });
       return { slug, template: t.name, builtAt: built.builtAt, files: listBuiltFiles(slug).length };
     }
     case 'issue-create': {
@@ -195,7 +195,7 @@ queue.setHandler(async (task) => {
       for (const site of targets) {
         try {
           const distDir = `${site.dir}/dist`;
-          if (!site.builtAt) buildSite(site.slug);
+          if (!site.builtAt) await buildSite(site.slug);
           const result = await deploy({
             provider: provider || site.provider || 'cloudflare-pages',
             slug: site.slug,

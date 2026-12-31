@@ -58,7 +58,7 @@ export async function startPreview(slug) {
   const site = getSite(slug);
   if (!site) throw new Error(`사이트 없음: ${slug}`);
   const distDir = path.join(site.dir, 'dist');
-  if (!fs.existsSync(distDir)) buildSite(slug, { baseUrl: site.baseUrl });
+  if (!fs.existsSync(distDir)) await buildSite(slug, { baseUrl: site.baseUrl });
   if (servers.has(slug)) return servers.get(slug);
 
   const server = serveDir(distDir);
@@ -94,7 +94,7 @@ export async function verifyBeforeDeploy(slug, { createIssues = false } = {}) {
   const site = getSite(slug);
   if (!site) throw new Error(`사이트 없음: ${slug}`);
   // 최신 상태로 빌드
-  buildSite(slug, { baseUrl: site.baseUrl });
+  await buildSite(slug, { baseUrl: site.baseUrl });
   const entry = await startPreview(slug);
   const previewUrl = entry.url;
   let result;

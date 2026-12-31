@@ -25,6 +25,7 @@ const topics = [
     '메모 한 장에 이용 월, 결제처, 상품 이름, 결제일, 표시된 금액, 확인 상태 순으로 칸을 만들어 보세요. 확인 상태에는 ‘구매 확인’, ‘취소 진행 중’, ‘문의 필요’처럼 짧은 표현을 씁니다.',
     '다음 달에는 지난 기록을 복사한 뒤 정기 구독부터 대조해 보세요. 같은 상품의 이름이 바뀌었다면 예전 이름을 괄호에 남기고, 확인이 끝나지 않은 항목만 따로 모아 둡니다.'],
 ];
+const captions = ['결제 항목 구분','상세 내역 찾기','결제일과 청구월','정기 구독 점검','한도 화면 읽기','취소 내역 대조','문의 준비하기','매달 확인할 목록'];
 const examples = [
   '<ul><li><strong>청구서</strong> · 이용 월과 항목 이름 확인</li><li><strong>상세 내역</strong> · 거래 날짜와 결제처 대조</li><li><strong>영수증</strong> · 주문 번호와 상품 이름 확인</li></ul>',
   '',
@@ -61,7 +62,7 @@ export function sampleSite(edition = editions[0], brand = '', keyword = '') {
   const name = brand || edition.brand;
   const title = keyword ? name+' | '+keyword : edition.headline.replace('|',' | ');
   const page = {slug:'/',title,description:edition.description,cta:'확인 순서 보기',ctaHref:'#section-1',
-    sections:topics.map(([heading,summary,a,b],i)=>({heading, summary,body:'<p>'+a+'</p><p>'+b+'</p>'+examples[i]})),
+    sections:topics.map(([heading,summary,a,b],i)=>({heading,caption:captions[i],summary,body:'<p>'+a+'</p><p>'+b+'</p>'+examples[i]})),
     faq:questions.map(([q,a])=>({q,a}))};
   return {slug:'preview',businessName:name,title:name,meta:{primaryKeyword:keyword || '모바일 결제 안내'},pages:[page]};
 }
