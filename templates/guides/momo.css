@@ -1,0 +1,52 @@
+:root{--paper:#fffdf8;--ink:#352438;--sub:#604d58;--line:#e4d9ce;--accent:#b13c21;--btn:#fffefa;--soft:#ffefd1;--guide-width:min(86%,1140px)}
+.mast{min-height:84px}
+.logo i{border-radius:50%;background:#fe8250;border:2px solid}
+.logo i:before{width:10%;height:23%;left:26%;top:33%;border-radius:3px;background:currentColor;box-shadow:10px 0 currentColor}
+.logo i:after{width:26%;height:14%;bottom:18%;left:34%;border-bottom:2px solid;border-radius:100%}
+.utility,.action{border-radius:100px;color:var(--ink);border:2px solid var(--ink);background:white;box-shadow:0 3px 0 var(--ink)}
+.mast nav{background:#fff3d9;padding:10px 24px;border-radius:50px}
+.hero{background:radial-gradient(ellipse at 80% 65%,#ffdd87 0,transparent 47%),#ffe9b2;border-block:2px solid var(--ink)}
+.stage{min-height:clamp(390px,33vw,485px)}
+.kicker{width:fit-content;color:#423378;background:#e0d8ff;border-radius:100px;padding:5px 14px;border:1.6px solid var(--ink);font-size:14px}
+.kicker:before{display:none}
+h1{font-weight:920;letter-spacing:-.073em}
+h1 em{color:var(--ink)}
+.action{background:#ff805d;color:#2a1a2b;box-shadow:0 4px 0 var(--ink)}
+.momo .topic-rail{--rail-gap:16px;--rail-accent:#37253d}
+.momo .topic-head h2:after{content:"✳";color:#ed6643;font-size:.8em;margin-left:.4em}
+.momo .topic-card{border-radius:24px;border:2px solid #392536;box-shadow:0 3px #392536;padding:20px;--surface:#ffe2cd}
+.momo .topic-card:nth-child(4n+1){--surface:#e5deff}
+.momo .topic-card:nth-child(4n+2){--surface:#ffe899}
+.momo .topic-card:nth-child(4n+3){--surface:#d7f4e2}
+.momo .topic-progress{height:0}
+.momo .topic-goto{background:#fff;border-radius:50%;width:31px;height:31px;border:1.7px solid;display:grid;place-items:center;opacity:1}
+.momo .topic-rail button{border:2px solid var(--ink)}
+.momo .topic-rail button:enabled{background:#ffdc6b}
+.momo .reading{display:block;margin-top:38px}
+.momo aside{position:static;text-align:center;margin-bottom:32px}
+.momo aside small{letter-spacing:.2em}
+.momo .toc{display:none}
+.chapters{max-width:920px;margin:auto}
+.momo .story{display:grid;grid-template-columns:31% 1fr;gap:6%;padding:42px 0;margin:0;border-top:1px dashed #bda89a}
+.title{display:block}
+.title h2{font-size:clamp(22px,1.9vw,27px)}
+.num{background:#ffdd64;display:inline-block;color:var(--ink);border-radius:50%;border:1.7px solid;padding:7px 14px;transform:rotate(-7deg);margin-bottom:12px}
+.story:nth-child(even) .num{background:#ded7ff}
+.copy{margin-top:0}
+.faq{background:#ebe5ff;border-block:2px solid var(--ink)}
+.questions{border-top:2px solid}
+details{border-color:#c6bbdf}
+.outro{background:#ffdf7b;border:2px solid var(--ink);color:var(--ink);box-shadow:0 4px var(--ink)}
+.outro .action{color:var(--ink)}
+@media(max-width:740px){
+ .mast{min-height:69px}
+ .mast nav{background:transparent;padding:0}
+ .stage{min-height:0}
+ .intro{text-align:center;padding-top:30px}
+ .intro p{margin-inline:auto}
+ figure{margin-top:18px}
+ .momo .story{display:block;padding:27px 0}
+ .title{display:flex;margin-bottom:14px}
+ .title h2{font-size:20px}
+ .num{margin:0;padding:6px 10px}
+}

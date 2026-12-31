@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../src/env.js';
-import { renderTemplate } from '../src/template.js';
+import { renderPageSource } from '../src/builder.js';
 import { designPath, importDesigns } from '../src/design-library.js';
 import { orbit } from '../templates/designs/orbit.mjs';
 
@@ -68,12 +68,15 @@ try {
   const page = await browser.newPage({locale:'ko-KR'});
   await page.route('**/*', r => r.abort());
   for (const [i,d] of designs.entries()) {
-    const html = renderTemplate(fs.readFileSync(designPath(items[i].name,scratch),'utf8'),{
-      title:d.brand,brand:d.brand,headline:d.headline,description:d.description,cta:d.cta,actionHref:'#section-3',
-      home:'#top',siteName:d.brand,year:2026,navigation:[{label:'소개',href:'#top'},{label:'서비스',href:'#content'},{label:'자주 묻는 질문',href:'#faq'}],
-      sections:d.sections.map(([heading,body],idx)=>({heading,html:'<p>'+body+'</p>',id:'section-'+(idx+1),number:'0'+(idx+1)})),
+    const sample = {
+      slug:'/',title:d.brand,headline:d.headline,description:d.description,cta:d.cta,ctaHref:'#section-3',
+      sections:d.sections.map(([heading,body])=>({heading,body})),
       faq:d.faq.map(([q,a])=>({q,a}))
-    });
+    };
+    const site = {title:d.brand,businessName:d.brand,pages:[sample]};
+    const html = renderPageSource(site,sample,'',fs.readFileSync(designPath(items[i].name,scratch),'utf8'),{preview:true})
+      .replace('class="brand" href="/"','class="brand" href="#top"')
+      .replace('<nav></nav>','<nav><a href="#top">소개</a><a href="#content">서비스</a><a href="#faq">자주 묻는 질문</a></nav>');
     fs.writeFileSync(path.join(out,d.key+'.html'),html);
     for (const [width,height,label] of [[1440,930,'PC'],[390,844,'Mobile'],[320,700],[768,1000],[1024,740]]) {
       await page.setViewportSize({width,height});

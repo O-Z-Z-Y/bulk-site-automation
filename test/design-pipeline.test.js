@@ -18,7 +18,10 @@ test('a local ZIP, brand, keywords and site ID survive conflicting model suggest
     assert.equal(url,'https://mock.invalid/chat/completions');
     const input = JSON.parse(JSON.parse(options.body).messages[1].content);
     calls.push(input);
-    const result = input.brief ? {slug:'another',template:'clean',title:'기획안',seo:{primaryKeyword:'임의의 단어'}} :
+    const result = input.missing ? {
+      sections:Array.from({length:input.missing.sections},(_,i)=>({heading:'추가 안내 '+i,body:'추가 본문 '+i})),
+      faq:Array.from({length:input.missing.faq},(_,i)=>({q:'질문 '+i,a:'답변 '+i})),
+    } : input.brief ? {slug:'another',template:'clean',title:'기획안',seo:{primaryKeyword:'임의의 단어'}} :
       input.plan ? {pages:[{slug:'/',title:'작업실',sections:[{heading:'소개',body:'테스트 본문'}]}]} : {issues:[]};
     return Response.json({choices:[{message:{content:JSON.stringify(result)}}]});
   });
@@ -48,7 +51,12 @@ test('a local ZIP, brand, keywords and site ID survive conflicting model suggest
   const html = fs.readFileSync(path.join(site.dir,'dist','index.html'),'utf8');
   assert.match(html,/<h1>온결 &amp; 주방<\/h1><p>주방 가구<\/p><p>테스트 본문<\/p>/);
   await assert.rejects(runPipeline(request),/이미 등록/);
-  assert.equal(calls.length,3);
+  assert.equal(calls.length,4);
+  assert.deepEqual(calls[2].missing,{sections:7,faq:6});
+  assert.equal(site.pages[0].sections.length,8);
+  assert.equal(site.pages[0].faq.length,6);
+  assert.equal(site.faq.length,6);
+  assert.match(html,/추가 본문 6/);
   const {trackDeployment} = await load('deployers/history.js');
   for (const state of ['ready','processing','error']) {
     await trackDeployment({slug:site.slug,provider:'netlify'},async()=>({provider:'netlify',state}));

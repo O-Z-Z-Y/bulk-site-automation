@@ -6,7 +6,8 @@ import { saveDeploymentSummary } from '../deployers/history.js';
  */
 import path from 'node:path';
 import fs from 'node:fs';
-import { chatJson } from '../llm.js';
+import { chat, chatJson, parseJsonLoose } from '../llm.js';
+import { completeHome, homePage } from './home-content.js';
 import { ROLES } from './roles.js';
 import { log } from '../logger.js';
 import { getSite, saveSite, slugify } from '../sites.js';
@@ -66,6 +67,7 @@ export async function runPlanner(brief) {
       },
     ],
     temperature: 0.6,
+    maxTokens: 6500,
   });
   log.info('planner 완료', { model, usage: usage?.total_tokens });
   return { plan: data, raw: content, usage, model };
@@ -81,7 +83,7 @@ export async function runWriter(plan) {
       { role: 'user', content: JSON.stringify({ plan, references: plan.references || null, refsSummary: plan.refsSummary || null, availableTemplates: listTemplates().filter(t => !t.imported).map((t) => ({ name: t.name, label: t.label })) }, null, 2) },
     ],
     temperature: 0.7,
-    maxTokens: 6000,
+    maxTokens: 11000,
   });
   log.info('writer 완료', { model, usage: usage?.total_tokens });
   return { pages: data.pages || [], raw: content, usage, model };
@@ -195,6 +197,18 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
   // 기획 페이지와 작성 페이지 병합(작성본 우선)
   const planPages = Array.isArray(plan.pages) ? plan.pages : [];
   const pages = writtenPages.length ? writtenPages : planPages;
+  const plannedHome = planPages.find(p=>p.slug === '/');
+  if (plannedHome && !pages.some(p=>p.slug === '/')) pages.unshift(plannedHome);
+  const additions = await completeHome(pages, plan, async input => {
+    const { content, usage } = await chat({
+      model:ROLES.writer.model(), json:true, temperature:0.5, maxTokens:5000, retries:1,
+      messages:[
+        {role:'system',content:'홈페이지의 부족한 내용만 보충하세요. missing.sections개 본문, missing.faq개 질문과 답변을 추가하세요. 기존 제목과 겹치지 않는 실제 사례와 구체적인 방법을 다룹니다. 본문마다 150~300자의 자연스러운 두 문단을 씁니다. 제공되지 않은 가격, 실적, 연락처나 보장 조건을 만들지 마세요. JSON만 반환하세요. {"sections":[{"heading":"짧은 소제목","summary":"한 줄 요약","body":"<p>첫 문단</p><p>두 번째 문단</p>"}],"faq":[{"q":"질문","a":"답변"}]}'},
+        {role:'user',content:JSON.stringify(input)},
+      ],
+    });
+    return {data:parseJsonLoose(content),usage};
+  });
 
   const current = getSite(finalSlug);
   if (createOnly && current) throw new Error('이미 등록된 사이트 ID입니다.');
@@ -209,7 +223,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
     baseUrl: brief?.baseUrl || current?.baseUrl || '',
     customDomain: brief?.domain || current?.customDomain || '',
     pages,
-    faq: pages[0]?.faq || [],
+    faq: homePage(pages)?.faq || [],
     template: locked || (listTemplates().some(t => !t.imported && t.name === plan.template) ? plan.template : 'local'),
     // 타겟 키워드: 브리프 keywords 를 site.keywords 로 저장 (랭크체크/키워드 패널에서 사용)
     keywords: targets.length ? targets : normalizedKeywords({keywords:plan.seo?.secondaryKeywords || []}),
@@ -245,6 +259,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
 
   // 4) QA
   const qa = await runQa({ site: getSite(finalSlug), files });
+  if (additions.warning) qa.issues = [...(qa.issues || []),additions.warning];
   const errors = (qa.issues || []).filter((i) => i.severity === 'error');
   saveSite({ ...getSite(finalSlug), dir: saved.dir, qa, builtAt: build.builtAt });
 
@@ -364,7 +379,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
     monitor: monitor ? { checked: monitor.checked, ok: monitor.ok } : null,
     preVerify: preVerify ? { ok: preVerify.ok, score: preVerify.score, issues: preVerify.issues, previewUrl: preVerify.previewUrl } : null,
     blockedByPreVerify: Boolean(blockedByPreVerify),
-    usage: { planner: planUsage, writer: writeUsage },
+    usage: { planner: planUsage, writer: writeUsage, supplement:additions.usage },
     skippedDeploy: skipDeploy || errors.length > 0,
   };
 }

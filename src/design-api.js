@@ -1,4 +1,7 @@
 import fs from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { editions, sampleSite, businessPreview } from './guide-samples.js';
+import { controls } from './topics.js';
 import { parse, serialize } from 'parse5';
 import { cfg } from './env.js';
 import { getSite, saveSite } from './sites.js';
@@ -26,37 +29,52 @@ function findSite(slug) {
   return site;
 }
 
-export function inertPreview(html) {
+export function inertPreview(html, interactive = false) {
   const doc = parse(html);
   function clean(node) {
     if (!node.childNodes) return;
     node.childNodes = node.childNodes.filter(child => {
       if (['script','base','link','iframe','object','embed','form','meta','template'].includes(child.tagName)) return false;
+      const href = child.attrs?.find(a=>a.name === 'href')?.value;
+      if (interactive && child.tagName === 'a' && /^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(href)) {
+        child.attrs.push({name:'data-preview-jump',value:href.slice(1)},{name:'tabindex',value:'0'},{name:'role',value:'link'});
+      }
       if (child.attrs) child.attrs = child.attrs.filter(a => !/^on|^(href|srcset|action|ping|target|srcdoc)$/i.test(a.name));
       clean(child);
       return true;
     });
   }
   clean(doc);
-  const policy = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'";
-  return serialize(doc).replace(/<head\b[^>]*>/i, '<head><meta http-equiv="Content-Security-Policy" content="' + policy + '"><meta name="viewport" content="width=device-width,initial-scale=1">');
+  // The sandbox has no same-origin access. Only this server's controls receive a fresh nonce.
+  const nonce = randomBytes(20).toString('base64');
+  const script = interactive ? '<script nonce="'+nonce+'">'+controls+`
+  function jump(event) {
+    if (event.type === 'keydown' && event.key !== 'Enter') return;
+    const link = event.target.closest('a[data-preview-jump]');
+    if (!link) return;
+    event.preventDefault();
+    document.getElementById(link.dataset.previewJump)?.scrollIntoView({block:'start'});
+  }
+  document.addEventListener('click',jump);
+  document.addEventListener('keydown',jump);
+  </script>` : '';
+  const policy = (interactive ? "script-src 'nonce-"+nonce+"'; " : '') + "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'";
+  return serialize(doc).replace('</body>',()=>script+'</body>').replace(/<head\b[^>]*>/i, '<head><meta http-equiv="Content-Security-Policy" content="' + policy + '"><meta name="viewport" content="width=device-width,initial-scale=1">');
 }
 
 function preview(params) {
   const name = params.get('name') || '';
   if (name.startsWith('ref-')) return inertPreview(fs.readFileSync(designPath(name),'utf8'));
-  if (!listTemplates().some(t => t.name === name)) throw new Error('템플릿을 선택하세요.');
+  const template = listTemplates().find(t => t.name === name);
+  if (!template) throw new Error('템플릿을 선택하세요.');
   const site = findSite(params.get('slug'));
-  const brand = params.get('brand')?.trim().slice(0,80) || '스튜디오 온';
-  const keyword = params.get('keyword')?.trim().slice(0,80) || '공간 디자인';
-  const sample = {slug:'/', title:brand + ' | ' + keyword, description:'매일 사용하는 공간을 새롭게 바라봅니다. 첫 상담부터 완성까지, 생활에 맞춘 디자인을 함께 만들어 갑니다.',
-    cta:'상담 안내', ctaHref:'#section-2', sections:[
-      {heading:'우리의 작업 방식',body:'먼저 일상에서 불편한 점과 바꾸고 싶은 모습을 듣습니다. 꼭 필요한 변화를 찾고 공간에 어울리는 소재와 색을 제안합니다.'},
-      {heading:'첫 상담 준비하기',body:'생각해 둔 일정과 공간 사진을 준비해 주세요. 구체적인 계획은 상담에서 함께 정리합니다.'},
-    ],faq:[{q:'처음부터 도면이 필요한가요?',a:'기본적인 공간 사진만 있어도 시작할 수 있습니다.'}]};
-  const model = site || {slug:'sample',businessName:brand,title:brand,pages:[sample],meta:{primaryKeyword:keyword}};
+  const brand = params.get('brand')?.trim().slice(0,80);
+  const keyword = params.get('keyword')?.trim().slice(0,80);
+  const edition = editions.find(d => d.name === template.label);
+  const billing = keyword ? /결제|청구|콘텐츠이용료|정보이용료|구독/.test(keyword) : Boolean(edition);
+  const model = site || (billing ? sampleSite(edition,brand,keyword) : businessPreview(brand,keyword));
   const page = model.pages?.find(p => p.slug === '/') || model.pages?.[0] || {slug:'/',sections:model.sections};
-  return inertPreview(renderPage({...model,template:name},page,'',{preview:true}));
+  return inertPreview(renderPage({...model,template:name},page,'',{preview:true}),true);
 }
 
 let importing = false;

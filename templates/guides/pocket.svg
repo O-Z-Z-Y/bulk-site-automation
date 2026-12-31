@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 490" fill="none">
+<defs>
+ <linearGradient id="metal" x1=".1" x2=".8" y2=".8"><stop stop-color="#c2e4ff"/><stop offset=".17" stop-color="#679dff"/><stop offset=".36" stop-color="#2a50b8"/><stop offset=".78" stop-color="#162f94"/><stop offset=".92" stop-color="#749eed"/><stop offset="1" stop-color="#3153c7"/></linearGradient>
+ <linearGradient id="frame" x2=".85" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#aecfff"/><stop offset="1" stop-color="#4574ed"/></linearGradient>
+ <linearGradient id="glass" x2=".25" y2=".97"><stop stop-color="white"/><stop offset=".85" stop-color="#e3f0ff"/><stop offset="1" stop-color="#b4d7ff"/></linearGradient>
+ <linearGradient id="blue" x2=".82" y2=".95"><stop stop-color="#9dd8ff"/><stop offset=".37" stop-color="#428cff"/><stop offset="1" stop-color="#1146e8"/></linearGradient>
+ <linearGradient id="paper" x1=".4" y1="0" x2=".6" y2="1"><stop stop-color="#adcbfc"/><stop offset=".11" stop-color="#f7fcff"/><stop offset=".25" stop-color="#fff"/><stop offset=".84" stop-color="#ebf2ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="coin" x1=".25" x2=".8" y2=".86"><stop stop-color="#fff9af"/><stop offset=".46" stop-color="#ffcf36"/><stop offset="1" stop-color="#ff981b"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe665"/><stop offset=".23" stop-color="#ffb516"/><stop offset=".56" stop-color="#fe8c11"/><stop offset=".78" stop-color="#ffd639"/><stop offset="1" stop-color="#f58608"/></linearGradient>
+ <linearGradient id="mint" x2=".7" y2=".9"><stop stop-color="#a6ffe9"/><stop offset=".4" stop-color="#39e9c4"/><stop offset="1" stop-color="#02b693"/></linearGradient>
+ <filter id="soft" x="-.7" y="-.8" width="2.6" height="2.8"><feGaussianBlur stdDeviation="18"/></filter>
+ <filter id="drop" x="-.5" y="-.6" width="2" height="2.3"><feDropShadow dx="3" dy="12" stdDeviation="11" flood-color="#124ab9" flood-opacity=".21"/></filter>
+ <g id="money">
+   <rect x="-48" y="-53" width="104" height="108" rx="52" fill="url(#rim)"/>
+   <ellipse rx="46" ry="54" cx="-8" fill="url(#coin)" stroke="#ffef8d" stroke-width="2"/>
+   <ellipse rx="36" ry="43" cx="-8" fill="url(#coin)" stroke="#df840c" stroke-width="3"/>
+   <path d="m-29-14 8 31L-8-9 2 17l10-32M-32 0h47" stroke="#d37e00" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="m-30-17 8 31L-9-12 1 14l10-32M-33-3h47" stroke="#fff7b9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <path id="glint" d="M0-22C2-5 5-3 20 0 5 3 3 6 0 22-3 6-5 3-20 0-5-3-3-6 0-22" fill="white"/>
+</defs>
+<g transform="rotate(-22 312 246)" stroke="#fff">
+ <ellipse cx="313" cy="245" rx="302" ry="140" stroke-opacity=".75"/>
+ <ellipse cx="313" cy="245" rx="268" ry="117" stroke-opacity=".5"/>
+</g>
+<ellipse cx="303" cy="433" rx="175" ry="21" fill="#4f80e3" opacity=".27" filter="url(#soft)"/>
+<g transform="translate(323 222) rotate(14) skewX(-5)" filter="url(#drop)">
+ <rect x="-116" y="-171" width="225" height="358" rx="41" fill="url(#metal)"/>
+ <rect x="-121" y="-77" width="7" height="27" rx="3.5" fill="#365fce"/>
+ <rect x="-121" y="-39" width="7" height="42" rx="3.5" fill="#365fce"/>
+ <rect x="-104" y="-181" width="222" height="359" rx="39" fill="url(#frame)" stroke="#edf7ff" stroke-width="2"/>
+ <rect x="-99" y="-176" width="212" height="348" rx="35" fill="#244aa7"/>
+ <rect x="-93" y="-170" width="200" height="336" rx="31" fill="url(#glass)"/>
+ <rect x="-20" y="-160" width="56" height="13" rx="7" fill="#25478d"/>
+ <circle cx="27" cy="-153" r="3" fill="#4e6aae"/>
+ <circle cx="-62" cy="-123" r="11" fill="url(#blue)"/>
+ <path d="M-42-123h61M72-126h10m-10 6h10" stroke="#9bb6df" stroke-width="5" stroke-linecap="round"/>
+ <rect x="-74" y="-97" width="162" height="101" rx="16" fill="url(#blue)"/>
+ <g fill="white"><rect x="-55" y="-78" width="41" height="6" rx="3" opacity=".65"/><rect x="-55" y="-61" width="72" height="12" rx="6"/><rect x="18" y="-29" width="9" height="17" rx="4" opacity=".4"/><rect x="32" y="-44" width="9" height="32" rx="4" opacity=".5"/><rect x="46" y="-37" width="9" height="25" rx="4" opacity=".8"/><rect x="60" y="-60" width="9" height="48" rx="4"/></g>
+ <rect x="-78" y="24" width="169" height="15" rx="8" fill="#5073bc"/>
+ <rect x="-74" y="27" width="161" height="10" rx="5" fill="#163d86"/>
+ <rect x="-17" y="152" width="54" height="5" rx="2.5" fill="#8aabdd"/>
+</g>
+<g transform="translate(313 252) rotate(14)" filter="url(#drop)">
+ <path d="M-72 0H73C58 14 77 85 24 155L11 148-4 157-16 148-30 157-43 148-58 157-71 148-85 157-98 148-113 157-124 149C-76 92-87 22-72 0Z" fill="url(#paper)"/>
+ <path d="M-59 31H-5M31 31h16M-61 51h42m46 0h17M-66 71h56m31 0h17" stroke="#bdd0ef" stroke-linecap="round" stroke-width="7"/>
+ <path d="M-77 91H38" stroke="#b1c8f1" stroke-dasharray="5 5" stroke-width="2"/>
+ <path d="M-82 115h27m23 0h54" stroke="#4583fa" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g transform="translate(439 306) rotate(15)" filter="url(#drop)">
+ <circle cy="8" r="52" fill="#00a889"/><circle r="52" fill="url(#mint)" stroke="#95ffdf" stroke-width="2"/>
+ <path d="m-21 1 14 15L22-15" stroke="#0f9c87" stroke-linejoin="round" stroke-linecap="round" stroke-width="14"/>
+ <path d="m-21-2 14 15L22-18" stroke="white" stroke-linejoin="round" stroke-linecap="round" stroke-width="13"/>
+</g>
+<g filter="url(#drop)"><use href="#money" transform="translate(133 181) rotate(-28) scale(.93)"/><use href="#money" transform="translate(496 94) rotate(28) scale(.52)"/></g>
+<use href="#glint" x="188" y="81"/><use href="#glint" x="512" y="243"/><use href="#glint" x="117" y="343"/>
+<circle cx="177" cy="307" r="15" fill="url(#blue)"/><circle cx="534" cy="211" r="7" fill="url(#mint)"/>
+<circle cx="242" cy="38" r="6" fill="#fff"/>
+</svg>

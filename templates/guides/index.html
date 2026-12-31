@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="guide.css">
+  <title>{{title}}</title>
+</head>
+<body id="top" class="EDITION">
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="mast bound">
+    <a class="logo" href="{{home}}"><i aria-hidden="true"></i>{{brand}}</a>
+    {{#navigation.length}}<nav aria-label="주요 메뉴">{{#navigation}}<a href="{{href}}">{{label}}</a>{{/navigation}}</nav>{{/navigation.length}}
+    {{^navigation}}<nav class="default" aria-label="주요 메뉴">{{#hasTopics}}<a href="#topics">주제별 안내</a>{{/hasTopics}}<a href="#content">상세 가이드</a></nav>{{/navigation}}
+    {{#faq.length}}<a class="utility" href="#faq">자주 묻는 질문<span aria-hidden="true">↗</span></a>{{/faq.length}}
+  </header>
+  <main>
+    <div class="hero">
+      <div class="stage bound">
+        <div class="intro">
+          <p class="kicker">{{#primaryKeyword}}{{primaryKeyword}}{{/primaryKeyword}}{{^primaryKeyword}}이용 가이드{{/primaryKeyword}}</p>
+          <h1>{{headlineTop}}{{#headlineBottom}}<em>{{headlineBottom}}</em>{{/headlineBottom}}</h1>
+          {{#description}}<p class="lead">{{description}}</p>{{/description}}
+          {{#cta}}<a class="action" href="{{actionHref}}">{{cta}}<span aria-hidden="true">→</span></a>{{/cta}}
+          {{^cta}}<a class="action" href="#content">가이드 읽기<span aria-hidden="true">↓</span></a>{{/cta}}
+        </div>
+        <figure><img src="cover.svg" alt="" width="610" height="490"></figure>
+      </div>
+    </div>
+    <div data-topic-carousel=""></div>
+    {{#sections.length}}
+    <div class="reading bound" id="content">
+      <aside>
+        <small>CONTENTS</small>
+        <h2>상세 가이드</h2>
+        <div class="toc">{{#sections}}<a href="#{{id}}"><span>{{number}}</span>{{heading}}</a>{{/sections}}</div>
+      </aside>
+      <div class="chapters">
+      {{#sections}}
+        <section class="story" id="{{id}}">
+          <div class="title"><span class="num">{{number}}</span><h2>{{heading}}</h2></div>
+          <div class="copy">{{{html}}}</div>
+        </section>
+      {{/sections}}
+      </div>
+    </div>
+    {{/sections.length}}
+    {{^sections.length}}<div id="content"></div>{{/sections.length}}
+    {{#faq.length}}
+    <section class="faq" id="faq">
+      <div class="faq-inner bound">
+        <div><small>FAQ</small><h2>자주 묻는 질문</h2></div>
+        <div class="questions">{{#faq}}
+          <details><summary><b aria-hidden="true">Q</b><span>{{q}}</span></summary><p class="answer">{{a}}</p></details>
+        {{/faq}}</div>
+      </div>
+    </section>
+    {{/faq.length}}
+    {{#cta}}<div class="outro bound"><div><small>{{brand}}</small><h2>{{#primaryKeyword}}{{primaryKeyword}}{{/primaryKeyword}}{{^primaryKeyword}}이용 안내{{/primaryKeyword}}</h2></div>
+      <a class="action" href="{{actionHref}}">{{cta}}<span aria-hidden="true">→</span></a>
+    </div>{{/cta}}
+  </main>
+  <footer class="bound"><span>© {{year}} {{siteName}}</span><a href="#top">맨 위로 ↑</a></footer>
+</body>
+</html>

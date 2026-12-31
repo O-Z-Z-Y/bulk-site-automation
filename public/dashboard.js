@@ -1,4 +1,4 @@
-import { setupDesigns } from './designs.js?v=1';
+import { setupDesigns } from './designs.js?v=2';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const time = iso => iso ? new Date(iso).toTimeString().slice(0, 8) : '–';
@@ -128,6 +128,7 @@ function siteRow(s, monitor, expanded) {
         ${reg ? `<span class="chip">네이버 ${reg.registered ? '등록' : '미등록'}</span>` : ''}
         ${(s.keywords || []).map(k => `<span class="chip"># ${esc(k)}</span>`).join("")}
         <span class="chip">템플릿 ${esc(s.templateLabel || s.template || 'local')}</span>
+        ${s.contentCounts ? `<span class="chip">홈 본문 ${esc(s.contentCounts.sections)}개 · FAQ ${esc(s.contentCounts.faq)}개</span>` : ""}
         ${s.revisions ? `<span class="chip">수정 ${esc(s.revisions)}회</span>` : ''}
         ${s.referencesCount ? `<span class="chip">레퍼런스 ${esc(s.referencesCount)}개</span>` : ''}
       </div>

@@ -42,6 +42,7 @@ import { normalizedKeywords } from './keywords.js';
 import { firstRefsStatus } from './references.js';
 import { getSettings, applySettings, testSettings } from './settings.js';
 import { configureTelegram, telegramStatus } from './telegram.js';
+import { contentCounts } from './agents/home-content.js';
 import { designRequest } from './design-api.js';
 import { deploymentStatus } from './deployers/status.js';
 import { generateFingerprint, getSiteFingerprint, regenerateFingerprint, FINGERPRINT_FIELDS } from './fingerprint.js';
@@ -132,6 +133,7 @@ function snapshot() {
       keywords: normalizedKeywords(s).map(k=>k.keyword),
       designReference: s.designReference || null,
       templateLabel: designLabels.get(s.template),
+      contentCounts: contentCounts(s),
       builtAt: s.builtAt,
       url: s.deploy?.result?.url || s.baseUrl || '',
       deployAt: s.deploy?.at || null,

@@ -70,6 +70,8 @@ export function setupDesigns({ api, loadAll, addLog, getSites }) {
       if (ticket !== current) return;
       const next = frame.cloneNode(false);
       next.hidden = false;
+      // Keep an opaque origin. Template previews run only the server's CSP-authorized controls.
+      next.setAttribute('sandbox', reference() ? '' : 'allow-scripts');
       next.srcdoc = html;
       frame.replaceWith(next);
       frame = next;
@@ -183,7 +185,7 @@ export function setupDesigns({ api, loadAll, addLog, getSites }) {
     $('keywordHint').textContent = words.length ? '대표 키워드 · ' + words[0] + '  /  총 ' + words.length + '개' : '쉼표나 줄바꿈으로 구분하세요. 첫 키워드가 대표 검색어입니다.';
     const publish = $('newDeploy').checked;
     submit.textContent = publish ? '생성 및 배포' : '생성 및 빌드';
-    $('newMessage').textContent = '등록하면 설정된 AI 모델로 문구를 작성합니다. ' + (publish ? '검증 후 외부에 공개됩니다.' : '빌드 결과는 로컬에 저장됩니다.');
+    $('newMessage').textContent = '홈 본문 8개와 FAQ 6개를 목표로 작성하고, 부족하면 AI에 한 번 더 요청합니다. ' + (publish ? '검증 후 외부에 공개됩니다.' : '빌드 결과는 로컬에 저장됩니다.');
     $('newMessage').classList.remove('error');
   }
   async function startNew() {

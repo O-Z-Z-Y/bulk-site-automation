@@ -4,6 +4,7 @@ import { ROOT, cfg } from './env.js';
 import { renderTemplate } from './template.js';
 import { ensureDir, rmrf, writeProjectFile, escapeHtml } from './files.js';
 import { getSite, saveSite } from './sites.js';
+import { withTopics } from './topics.js';
 import { resolveTemplate } from './templates.js';
 
 const TEMPLATE_DIR = path.join(ROOT, 'templates', 'static-site');
@@ -53,7 +54,10 @@ function actionLink(href, page, pages) {
 
 export function renderPage(site, page, baseUrl, { preview = false } = {}) {
   const tplInfo = resolveTemplate(site.template || site.meta?.template || 'local');
-  const tpl = fs.readFileSync(tplInfo.path, 'utf8');
+  return renderPageSource(site,page,baseUrl,fs.readFileSync(tplInfo.path,'utf8'),{preview, templateName:tplInfo.name});
+}
+
+export function renderPageSource(site, page, baseUrl, source, { preview = false, templateName = site.template } = {}) {
   const slugPath = page.slug === '/' ? '' : page.slug.replace(/^\//, '');
   const canonical = `${baseUrl.replace(/\/$/, '')}/${slugPath}`.replace(/\/$/, '/');
   const pages = site.pages || [page];
@@ -61,9 +65,16 @@ export function renderPage(site, page, baseUrl, { preview = false } = {}) {
     id: 'section-' + (index + 1),
     number: String(index + 1).padStart(2, '0'),
     heading: s.heading,
+    summary: s.summary,
     html: /<[a-z][\s\S]*>/i.test(s.body || '') ? s.body : `<p>${escapeHtml(s.body || '')}</p>`,
   }));
+  const faq = page.faq || site.faq || [];
+  const {template:tpl,rail} = withTopics(source,sections,faq);
+  const headline = String(page.headline || page.title || site.title || site.slug).replace(/\s+[|｜—]\s+/g,'\n');
+  const [headlineTop,...rest] = headline.split('\n');
   return renderTemplate(tpl, {
+    topicCarousel:rail,
+    hasTopics:Boolean(rail),
     baseStyles: tpl.includes('{{{baseStyles}}}') ? fs.readFileSync(path.join(TEMPLATE_DIR, 'base.css'), 'utf8') : '',
     brand: site.businessName || shortName(site.title || site.slug),
     businessName: site.businessName || shortName(site.title || site.slug),
@@ -76,20 +87,20 @@ export function renderPage(site, page, baseUrl, { preview = false } = {}) {
     })) : [],
     actionHref: actionLink(page.ctaHref || site.meta?.ctaHref, page, pages),
     title: page.title || site.title,
-    headline: String(page.title || site.title || site.slug).replace(/\s+[|｜—]\s+/g, '\n'),
+    headline, headlineTop, headlineBottom:rest.join(" "),
     description: page.description || site.description || '',
     canonical,
     cta: page.cta || site.meta?.cta || '',
     ctaHref: page.ctaHref || site.meta?.ctaHref || '#',
     sections,
-    faq: page.faq || site.faq || [],
+    faq,
     year: new Date().getFullYear(),
     siteName: site.businessName || site.title || site.slug,
     jsonLd: buildJsonLd(site, canonical),
     // 검색노출/분석: 사이트별 코드 우선, 없으면 전역 env
     naverVerification: preview ? '' : site.naverVerificationCode || cfg('NAVER_VERIFICATION_CODE', ''),
     ga4Id: preview ? '' : site.ga4Id || cfg('GA4_MEASUREMENT_ID', ''),
-    template: tplInfo.name,
+    template: templateName,
   });
 }
 
