@@ -31,16 +31,48 @@ function buildJsonLd(site, canonical) {
   return JSON.stringify(ld, null, 2);
 }
 
-function renderPage(site, page, baseUrl) {
+const pagePath = page => '/' + page.slug.replace(/^\/+/, '');
+const shortName = title => String(title).split(/\s+[|｜—]\s+/)[0].trim();
+
+// A generated brief often uses #contact without supplying an element with that ID.
+function actionLink(href, page, pages) {
+  if (!href || href === '#') return '#content';
+  if (href !== '#contact') return href;
+  const anchor = p => (p.sections || []).some(s => /\bid\s*=\s*["']contact["']/i.test(s.body));
+  if (anchor(page)) return href;
+  const contact = pages.find(p => /^\/(contact|consult)\/?$/.test(pagePath(p)));
+  if (contact && contact.slug !== page.slug) return pagePath(contact);
+  for (const p of [page, ...pages.filter(p => p !== page)]) {
+    const prefix = p === page ? '' : pagePath(p);
+    if (anchor(p)) return prefix + href;
+    const index = (p.sections || []).findIndex(s => /문의 (방법|창구)|상담 (예약|방법|안내)|연락처|예약 문의|contact/i.test(s.heading));
+    if (index !== -1) return prefix + '#section-' + (index + 1);
+  }
+  return '#content';
+}
+
+export function renderPage(site, page, baseUrl) {
   const tplInfo = resolveTemplate(site.template || site.meta?.template || 'local');
   const tpl = fs.readFileSync(tplInfo.path, 'utf8');
   const slugPath = page.slug === '/' ? '' : page.slug.replace(/^\//, '');
   const canonical = `${baseUrl.replace(/\/$/, '')}/${slugPath}`.replace(/\/$/, '/');
-  const sections = (page.sections || []).map((s) => ({
+  const pages = site.pages || [page];
+  const sections = (page.sections || []).map((s, index) => ({
+    id: 'section-' + (index + 1),
+    number: String(index + 1).padStart(2, '0'),
     heading: s.heading,
     html: /<[a-z][\s\S]*>/i.test(s.body || '') ? s.body : `<p>${escapeHtml(s.body || '')}</p>`,
   }));
   return renderTemplate(tpl, {
+    baseStyles: tpl.includes('{{{baseStyles}}}') ? fs.readFileSync(path.join(TEMPLATE_DIR, 'base.css'), 'utf8') : '',
+    brand: shortName(site.title || site.slug),
+    home: pagePath(pages.find(p => p.slug === '/') || pages[0] || page),
+    navigation: pages.length > 1 ? pages.map(p => ({
+      label: p.navLabel || (p.slug === '/' ? '홈' : shortName(p.title || p.slug)),
+      href: pagePath(p),
+      current: p.slug === page.slug,
+    })) : [],
+    actionHref: actionLink(page.ctaHref || site.meta?.ctaHref, page, pages),
     title: page.title || site.title,
     description: page.description || site.description || '',
     canonical,

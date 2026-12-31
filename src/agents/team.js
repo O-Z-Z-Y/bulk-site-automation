@@ -182,6 +182,10 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
     pages,
     faq: pages[0]?.faq || [],
     template: brief?.template || plan.template || 'local',
+    // 타겟 키워드: 브리프 keywords 를 site.keywords 로 저장 (랭크체크/키워드 패널에서 사용)
+    keywords: (brief?.keywords || plan.seo?.secondaryKeywords || []).map((k) =>
+      typeof k === 'string' ? { keyword: k, priority: 'normal', required: false } : k
+    ),
     meta: {
       primaryKeyword: plan.seo?.primaryKeyword || (brief?.keywords || [])[0] || '',
       secondaryKeywords: plan.seo?.secondaryKeywords || brief?.keywords || [],

@@ -104,6 +104,19 @@ export function getSettings() {
 export function applySettings(patch = {}) {
   const entries = Object.entries(patch).filter(([k]) => ALLOWED.has(k));
   if (!entries.length) throw new Error('수정할 수 있는 항목이 없습니다.');
+  return { changed: writeSettings(entries), settings: getSettings() };
+}
+
+// 봇 인증 정보는 일반 설정 조회·수정 API에 노출하지 않는다.
+export function saveTelegramSettings({ token, chatId, enabled, issues, deploys }) {
+  const entries = [
+    ['TELEGRAM_BOT_TOKEN', token], ['TELEGRAM_CHAT_ID', chatId],
+    ['TELEGRAM_ENABLED', enabled], ['TELEGRAM_NOTIFY_ISSUES', issues], ['TELEGRAM_NOTIFY_DEPLOYS', deploys],
+  ];
+  writeSettings(entries);
+}
+
+function writeSettings(entries) {
   let text = fs.existsSync(ENV_FILE) ? fs.readFileSync(ENV_FILE, 'utf8') : '';
   const lines = text.split(/\r?\n/);
   const changed = [];
@@ -116,14 +129,16 @@ export function applySettings(patch = {}) {
     const idx = lines.findIndex((l) => l.startsWith(key + '='));
     if (idx >= 0) lines[idx] = `${key}=${value}`;
     else lines.push(`${key}=${value}`);
-    process.env[key] = value; // 즉시 반영
     changed.push(key);
   }
   if (changed.length) {
     fs.writeFileSync(ENV_FILE, lines.join('\n'), 'utf8');
+    for (const key of changed) {
+      process.env[key] = lines.find(line => line.startsWith(key + '=')).slice(key.length + 1);
+    }
     log.info('설정 변경 저장', { keys: changed });
   }
-  return { changed, settings: getSettings() };
+  return changed;
 }
 
 /** 서비스별 연결 테스트 */

@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8" />
@@ -22,52 +22,83 @@
   </script>
   {{/ga4Id}}
   <style>
-    :root { --fg:#1a1a1a; --accent:#e11d48; --bg:#ffffff; --soft:#fff1f2; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; color:var(--fg); line-height:1.7; }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
-    header { text-align:center; padding: 64px 20px 40px; background: linear-gradient(180deg, var(--soft), #fff); }
-    header h1 { font-size: 2.3rem; margin: 0 0 12px; line-height:1.25; }
-    .lead { color:#555; font-size:1.1rem; }
-    .cta { display:inline-block; margin-top:20px; padding:14px 28px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; }
-    section { margin: 36px 0; padding: 24px; background:#fff; border:1px solid #f1dada; border-radius:14px; }
-    h2 { font-size:1.35rem; margin:0 0 10px; color:var(--accent); }
-    .box { background:var(--soft); }
-    footer { margin-top:48px; text-align:center; color:#777; font-size:.9rem; }
+    {{{baseStyles}}}
+
+    :root { --paper:#fffdf9; --ink:#341e28; --muted:#64515a; --accent:#bd3642; --hover:#98252f; --focus:#6842b9; --line:#e8dcd7 }
+    .banner { position:relative; isolation:isolate; background:linear-gradient(125deg,#ffebdc,#fff4ec 45%,#ffe9e5); padding:clamp(64px,7vw,108px) 0; overflow:hidden; text-align:center }
+    .banner::before,.banner::after { content:''; position:absolute; z-index:-1; border-radius:50%; width:47vw; aspect-ratio:1; border:1px solid #cb4e3533; box-shadow:0 0 0 28px #ffede3,0 0 0 29px #cb4e352e,0 0 0 57px #ffede3,0 0 0 58px #cb4e3526,0 0 0 86px #ffede3,0 0 0 87px #cb4e3526 }
+    .banner::before { bottom:-60%; left:-36%; background:#f88162 }
+    .banner::after { top:-68%; right:-37%; background:#f7ac76 }
+    .banner h1 { max-width:17em; margin:auto; font-size:clamp(2.1rem,4.25vw,3.85rem); line-height:1.26 }
+    .lead { max-width:36em; margin-inline:auto }
+    .action { border-radius:40px; padding-inline:28px; box-shadow:0 5px 16px #98252f24 }
+    .banner .wrap { width:min(80%,970px) }
+    .features { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:54px }
+    .feature { background:white; padding:clamp(22px,3vw,40px); border:1px solid var(--line); border-radius:21px }
+    .feature:last-child:nth-child(odd) { grid-column:1/-1 }
+    .feature h2 { font-size:clamp(1.3rem,1.75vw,1.6rem); margin:18px 0 13px }
+    .step { color:var(--accent); font-weight:700; font-size:.98rem; font-variant-numeric:tabular-nums }
+    .faq { max-width:830px; margin:80px auto 0 }
+    @media(max-width:800px) {
+      .features { grid-template-columns:1fr; gap:16px; margin-top:28px }
+      .banner .wrap { width:90% }
+      .banner { padding:50px 0 }
+      .banner::before { bottom:-35vw }
+      .banner::after { top:-38vw }
+      .banner::before,.banner::after { box-shadow:none; opacity:.45 }
+      .faq { margin-top:50px }
+    }
   </style>
 </head>
-<body>
-  <div class="hero-wrap"><header>
+<body id="top">
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="mast wrap">
+    <a class="brand" href="{{home}}">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 0a16 16 0 0 0 16 16 16 16 0 0 0-16 16A16 16 0 0 0 0 16 16 16 0 0 0 16 0Z"/><circle cx="27" cy="5" r="4"/></svg>
+      {{brand}}
+    </a>
+    {{#navigation.length}}
+    <nav class="nav" aria-label="페이지">
+      {{#navigation}}
+      <a href="{{href}}" {{#current}}aria-current="page"{{/current}}>{{label}}</a>
+      {{/navigation}}
+    </nav>
+    {{/navigation.length}}
+  </header>
+  <div class="banner">
+    <div class="wrap">
       <h1>{{title}}</h1>
-      <p class="lead">{{description}}</p>
-      {{#cta}}<a class="cta" href="{{ctaHref}}">{{cta}}</a>{{/cta}}
-    </header></div><main class="wrap">
+      {{#description}}<p class="lead">{{description}}</p>{{/description}}
+      {{#cta}}<a class="action" href="{{actionHref}}">{{cta}}</a>{{/cta}}
+    </div>
+  </div>
+  <main class="wrap" id="content">
+    <div class="features">
       {{#sections}}
-      <section>
+      <section class="feature" id="{{id}}">
+        <span class="step" aria-hidden="true">{{number}}</span>
         <h2>{{heading}}</h2>
-        <div>{{{html}}}</div>
+        <div class="copy">{{{html}}}</div>
       </section>
       {{/sections}}
-      {{#faq.length}}
-      <section class="box">
-        <h2>자주 묻는 질문</h2>
-        {{#faq}}
-        <div>
-          <h3>{{q}}</h3>
-          <p>{{a}}</p>
-        </div>
-        {{/faq}}
-      </section>
-      {{/faq.length}}
-    </main>
-    <footer>
-      <p>© {{year}} {{siteName}}</p>
-    </footer>
-  </div>
+    </div>
+    {{#faq.length}}
+    <section class="faq" id="faq">
+      <h2>자주 묻는 질문</h2>
+      {{#faq}}
+      <details>
+        <summary>{{q}}</summary>
+        <p class="answer">{{a}}</p>
+      </details>
+      {{/faq}}
+    </section>
+    {{/faq.length}}
+  </main>
+  <footer>
+    <div class="wrap"><span>© {{year}} {{siteName}}</span><a href="#top">맨 위로 ↑</a></div>
+  </footer>
   {{#jsonLd}}
   <script type="application/ld+json">{{{jsonLd}}}</script>
   {{/jsonLd}}
 </body>
 </html>
-
-

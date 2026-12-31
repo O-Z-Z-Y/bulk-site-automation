@@ -361,6 +361,54 @@
           "required": false
         }
       ]
+    },
+    {
+      "at": "2026-12-31T04:33:49.221Z",
+      "engine": "naver",
+      "hosts": [
+        "busan-pension.netlify.app"
+      ],
+      "checked": 2,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "??? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:33:47.355Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "?? ??? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:33:49.218Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    {
+      "keyword": "??? ??",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "?? ??? ??",
+      "priority": "normal",
+      "required": false
     }
   ]
 }

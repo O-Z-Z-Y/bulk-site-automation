@@ -22,51 +22,120 @@
   </script>
   {{/ga4Id}}
   <style>
-    :root { --fg:#111827; --muted:#4b5563; --accent:#2563eb; --bg:#ffffff; --soft:#f3f4f6; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; color:var(--fg); background:var(--bg); line-height:1.65; }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px; }
-    header h1 { font-size: 2rem; line-height:1.25; margin:0 0 12px; }
-    .lead { color:var(--muted); font-size:1.05rem; }
-    section { margin: 32px 0; }
-    h2 { font-size:1.3rem; margin:24px 0 8px; }
-    .cta { display:inline-block; margin-top:16px; padding:12px 20px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
-    ul { padding-left: 1.2rem; }
-    li { margin: 6px 0; }
-    .box { background:var(--soft); border-radius:12px; padding:18px 20px; }
-    footer { margin-top:48px; padding-top:20px; border-top:1px solid #e5e7eb; color:var(--muted); font-size:.9rem; }
+    {{{baseStyles}}}
+
+    :root { --paper:#fffefa; --ink:#122f3f; --muted:#435d69; --accent:#076b68; --hover:#045350; --focus:#d87c31; --line:#d9e3df }
+    .hero { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(180deg,#e1f3f3,#fff2d8 80%,#fceccf) }
+    .panorama { position:absolute; right:0; bottom:0; height:100%; width:61%; z-index:-1 }
+    .hero::before { content:""; z-index:0; position:absolute; inset:0; background:linear-gradient(90deg,#edf7f4 26%,#edf7f4e8 40%,transparent 64%) }
+    .intro { position:relative; width:53%; padding:clamp(58px,6.1vw,90px) 0 }
+    .lead { max-width:31em }
+    .story { display:grid; grid-template-columns:minmax(220px,1fr) minmax(0,1.7fr); gap:7%; padding:58px 0; border-bottom:1px solid var(--line) }
+    .number { color:var(--accent); font:600 .85rem/1.5 "Segoe UI",sans-serif; letter-spacing:.1em; display:flex; align-items:center; gap:12px; margin-bottom:14px }
+    .number::after { content:''; width:34px; height:2px; background:currentColor }
+    .faq { max-width:800px; margin:74px auto 0 }
+    @media(max-width:860px) {
+      .hero::before { display:none }
+      .intro { width:100%; padding:40px 0 0 }
+      .panorama { position:relative; display:block; width:100%; height:clamp(175px,51vw,325px) }
+      .story { display:block; padding:35px 0 }
+      .story h2 { margin-bottom:16px }
+      .faq { margin-top:44px }
+    }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
+<body id="top">
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="mast wrap">
+    <a class="brand" href="{{home}}">
+      <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><circle cx="22" cy="8" r="5" fill="#f39254"/><path d="M0 25 11 5l9 15 4-6 8 11Z"/></svg>
+      {{brand}}
+    </a>
+    {{#navigation.length}}
+    <nav class="nav" aria-label="페이지">
+      {{#navigation}}
+      <a href="{{href}}" {{#current}}aria-current="page"{{/current}}>{{label}}</a>
+      {{/navigation}}
+    </nav>
+    {{/navigation.length}}
+  </header>
+  <div class="hero">
+    <div class="wrap"><div class="intro">
       <h1>{{title}}</h1>
-      <p class="lead">{{description}}</p>
-      {{#cta}}<a class="cta" href="{{ctaHref}}">{{cta}}</a>{{/cta}}
-    </header>
-    <main>
-      {{#sections}}
-      <section>
-        <h2>{{heading}}</h2>
-        <div>{{{html}}}</div>
-      </section>
-      {{/sections}}
-      {{#faq.length}}
-      <section class="box">
-        <h2>자주 묻는 질문</h2>
-        {{#faq}}
-        <div>
-          <h3>{{q}}</h3>
-          <p>{{a}}</p>
-        </div>
-        {{/faq}}
-      </section>
-      {{/faq.length}}
-    </main>
-    <footer>
-      <p>© {{year}} {{siteName}}</p>
-    </footer>
+      {{#description}}<p class="lead">{{description}}</p>{{/description}}
+      {{#cta}}<a class="action" href="{{actionHref}}">{{cta}}</a>{{/cta}}
+    </div></div>
+    <svg class="panorama" viewBox="0 0 800 500" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sea" x2="0" y2="1">
+          <stop stop-color="#91d3cc"/><stop offset="1" stop-color="#288d97"/>
+        </linearGradient>
+        <linearGradient id="sun" x2="0" y2="1">
+          <stop stop-color="#ffac6c"/><stop offset="1" stop-color="#ffda9e"/>
+        </linearGradient>
+        <g id="pine"><path d="M0 0v-66" stroke="#184648" stroke-width="4"/>
+          <path d="M0-92-11-64h5l-12 22h7l-15 25h52L11-42h7L6-64h5Z"/></g>
+      </defs>
+      <circle cx="493" cy="199" r="95" fill="url(#sun)"/>
+      <g fill="#fffdf5" opacity=".82">
+        <path d="M159 152q12-12 40-11 12-22 38-14 25-43 59 2 28-3 32 9 31-1 42 14Z"/>
+        <path d="M558 121q9-9 27-9 8-15 26-12 18-24 45 1 20-2 24 9 22-1 33 11Z"/>
+      </g>
+      <g stroke="#35676b" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M353 78q11-1 16 8 3-9 16-12M310 103q9-1 12 6 3-7 12-8M396 106q6 0 10 5 2-6 10-7"/>
+      </g>
+      <path fill="#afcfca" d="M0 213Q110 191 178 230T300 238Q350 197 403 246L505 283 619 224 800 205V320H0Z"/>
+      <path fill="#80b9b4" d="M0 241Q138 206 223 252T360 270Q389 259 460 302H0ZM445 300Q524 264 552 266T631 234Q697 181 800 172V310Z"/>
+      <path fill="#528e90" d="M488 299q23-21 73-16t85-21q50-48 154-52v89ZM100 255q89-15 139 11t80 15l43 21H100Z"/>
+      <path fill="url(#sea)" d="M0 295H800V500H0Z"/>
+      <path fill="#fff6d3" opacity=".76" d="M422 295h138l-44 6 21 4-66 2 58 5-41 3 25 4-47 3 65 8-93-2 27-10-24-5 22-6-35-3 29-5Z"/>
+      <g fill="none" stroke="#f4faf1" stroke-linecap="round" opacity=".63">
+        <path stroke-width="2" d="M230 305h79m43 7h27m-102 18h89m-22-8h60m163-13h62m-133 37h127m-298 10h134m-4 14h60m-102 18h41m-96 8h18m63 26h57"/>
+        <path stroke-width="4" d="M476 337h36m-67 14h56m-14 8h34M336 367h26m74 43h37m-82 32h61m-93 22h49"/>
+      </g>
+      <g transform="translate(392 328)"><path fill="#fff" d="M0 0v-47l-27 47Zm4 0v-32L18 0Z"/><path fill="#34555e" d="M-31 3h54L11 9h-31Z"/></g>
+      <path fill="#3d8580" d="M800 233q-85-9-126 41t-79 29l-44 14 249 4Z"/>
+      <path fill="#246663" d="M800 262q-36-24-83 18t-80 45l-18 7h181Z"/>
+      <g fill="#25615c"><use href="#pine" transform="translate(738 282) scale(.82)"/><use href="#pine" transform="translate(767 289) scale(.63)"/><use href="#pine" transform="translate(799 271) scale(1.15)"/></g>
+      <g transform="translate(651 312)">
+        <path fill="#fff6db" d="M0 6v-53l25-24 25 24V6Z"/><path fill="#e4ceb3" d="M50 6v-53h66V6Z"/>
+        <path fill="#b25236" d="M-7-46 25-79l33 33h-9L25-69 2-46Z"/>
+        <path fill="#de7040" d="M25-79h66l32 33H57Z"/>
+        <path fill="#244e55" d="M17 6v-33h16V6ZM22-47h8v10h-8ZM60-32h12v20H60Zm23 0h12v20H83Z"/>
+      </g>
+      <path fill="#195451" d="M800 281q-75 23-133 23t-75 34l-56 13 84 10 180-12Z"/>
+      <path fill="#f5d7aa" d="M800 340Q587 347 593 381t-73 52l-77 67h357Z"/>
+      <path fill="#15605b" d="M800 320q-134-10-175 62t-101 57q-37 1-123 61h399Z"/>
+      <g fill="#134749">
+        <use href="#pine" transform="translate(659 414) scale(.95)"/><use href="#pine" transform="translate(699 403) scale(1.22)"/>
+        <use href="#pine" transform="translate(753 424) scale(1.68)"/><use href="#pine" transform="translate(789 442) scale(2.05)"/>
+        <path d="M800 391q-123-13-183 50t-69 59h252Z"/>
+      </g>
+      <path fill="#0c393e" d="M800 421q-75-42-141 45t-91 34h232Z"/>
+    </svg>
   </div>
+  <main id="content" class="wrap">
+    {{#sections}}
+    <section class="story" id="{{id}}">
+      <h2><span class="number" aria-hidden="true">{{number}}</span>{{heading}}</h2>
+      <div class="copy">{{{html}}}</div>
+    </section>
+    {{/sections}}
+    {{#faq.length}}
+    <section class="faq" id="faq">
+      <h2>자주 묻는 질문</h2>
+      {{#faq}}
+      <details>
+        <summary>{{q}}</summary>
+        <p class="answer">{{a}}</p>
+      </details>
+      {{/faq}}
+    </section>
+    {{/faq.length}}
+  </main>
+  <footer>
+    <div class="wrap"><span>© {{year}} {{siteName}}</span><a href="#top">맨 위로 ↑</a></div>
+  </footer>
   {{#jsonLd}}
   <script type="application/ld+json">{{{jsonLd}}}</script>
   {{/jsonLd}}

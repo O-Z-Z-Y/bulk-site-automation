@@ -41,6 +41,7 @@ import { createCardNews, listCards, getCard, listStyles } from './cardnews.js';
 import { normalizedKeywords } from './keywords.js';
 import { firstRefsStatus } from './references.js';
 import { getSettings, applySettings, testSettings } from './settings.js';
+import { configureTelegram, telegramStatus } from './telegram.js';
 import { generateFingerprint, getSiteFingerprint, regenerateFingerprint, FINGERPRINT_FIELDS } from './fingerprint.js';
 import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
@@ -380,7 +381,7 @@ const server = http.createServer(async (req, res) => {
 
     // ---------- 정적 UI (인증 없이 파일 제공, API 호출은 토큰 필요) ----------
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html' || pathname.startsWith('/public/'))) {
-      return serveStatic(req, res, pathname === '/public/' ? '/' : pathname);
+      return serveStatic(req, res, pathname.replace(/^\/public\//, '/'));
     }
 
     // ---------- ---------- 관리 대시보드 전용 프록시 (토큰 없이도 self-host UI 동작) ----------
@@ -572,6 +573,24 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (!authorized(req)) return json(res, 401, { error: 'unauthorized' });
+
+    // 봇 설정은 공개 UI 프록시에 두지 않고 API 토큰 및 동일 출처를 확인한다.
+    if (pathname === '/api/telegram') {
+      const { origin, host } = req.headers;
+      const local = /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/i.test(host);
+      if ((!API_TOKEN && !local) || (origin && ![`http://${host}`, `https://${host}`].includes(origin))) {
+        return json(res, 403, { error: '로컬 대시보드에서 설정하세요.' });
+      }
+      if (req.method === 'GET') return json(res, 200, telegramStatus());
+      if (req.method === 'POST' && req.headers['content-type']?.startsWith('application/json')) {
+        const body = await readBody(req);
+        try {
+          return json(res, 200, await configureTelegram(body));
+        } catch (error) {
+          return json(res, error.status || 500, { error: error.status === 400 ? error.message : '텔레그램 설정을 처리하지 못했습니다.' });
+        }
+      }
+    }
 
     // ---- GET ----
     if (req.method === 'GET' && pathname === '/api/events') {

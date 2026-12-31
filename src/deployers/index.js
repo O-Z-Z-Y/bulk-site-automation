@@ -1,19 +1,15 @@
 ﻿import { deployCloudflarePages } from './cloudflare-pages.js';
 import { deployNetlify } from './netlify.js';
 import { deployDothome } from './dothome.js';
+import { notifyDeployment } from '../telegram.js';
 
 export const PROVIDERS = ['cloudflare-pages', 'netlify', 'dothome'];
 
-export function deploy({ provider, slug, distDir, options = {} }) {
-  switch (provider) {
-    case 'cloudflare-pages':
-      return deployCloudflarePages({ slug, distDir, ...options });
-    case 'netlify':
-      return deployNetlify({ slug, distDir, ...options });
-    case 'dothome':
-      return deployDothome({ slug, distDir, ...options });
-    default:
-      throw new Error(`?????녿뒗 provider: ${provider} (吏?? ${PROVIDERS.join(', ')})`);
-  }
+export async function deploy({ provider, slug, distDir, options = {} }) {
+  const handlers = { 'cloudflare-pages': deployCloudflarePages, netlify: deployNetlify, dothome: deployDothome };
+  if (!Object.hasOwn(handlers, provider)) throw new Error(`지원하지 않는 provider: ${provider}`);
+  const result = await handlers[provider]({ slug, distDir, ...options });
+  notifyDeployment(slug, result);
+  return result;
 }
 

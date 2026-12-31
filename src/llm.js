@@ -131,7 +131,19 @@ export function parseJsonLoose(text) {
 
 export async function chatJson(opts) {
   const res = await chat({ ...opts, json: true });
-  return { ...res, data: parseJsonLoose(res.content) };
+  try {
+    return { ...res, data: parseJsonLoose(res.content) };
+  } catch (e) {
+    // 잘린 JSON(토큰 한도 초과) 대응: max_tokens 를 늘려 1회 재시도
+    if (/JSON 파싱 실패|빈 응답/.test(String(e.message || ''))) {
+      const finish = res.raw?.choices?.[0]?.finish_reason;
+      log.warn('JSON 파싱 실패 → maxTokens 증가 후 재시도', { finish, maxTokens: opts.maxTokens, error: String(e.message || '').slice(0, 120) });
+      const bigger = Math.min(Math.max((opts.maxTokens || 4096) * 2, 8192), 16384);
+      const res2 = await chat({ ...opts, json: true, maxTokens: bigger });
+      return { ...res2, data: parseJsonLoose(res2.content) };
+    }
+    throw e;
+  }
 }
 
 /** OpenRouter 모델 목록 조회 */

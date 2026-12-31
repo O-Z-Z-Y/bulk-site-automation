@@ -169,5 +169,17 @@
     ],
     "summary": "치명적 결함 없음(타이틀·설명·slug·본문 모두 충족). /consult CTA 앵커와 진료시간 표기만 경고 수준.",
     "model": "deepseek/deepseek-v4.1-flash-1214"
-  }
+  },
+  "keywords": [
+    {
+      "keyword": "?? ????",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "???? ??? ?",
+      "priority": "normal",
+      "required": false
+    }
+  ]
 }

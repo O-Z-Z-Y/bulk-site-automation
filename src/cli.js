@@ -380,5 +380,5 @@ function renameIfProvided(brief, args) {
 main().catch((e) => {
   log.error('cli error', { error: String(e.stack || e) });
   console.error('❌', e.message || e);
-  process.exit(1);
+  process.exitCode = 1;
 });

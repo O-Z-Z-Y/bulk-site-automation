@@ -11,6 +11,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { ROOT } from './env.js';
 import { log } from './logger.js';
+import { notifyIssue } from './telegram.js';
 
 const STATE_FILE = path.join(ROOT, 'state', 'issues.json');
 const listeners = new Set();
@@ -104,6 +105,7 @@ export function createIssue({ slug, source, title, detail, severity = 'medium', 
   };
   list.unshift(issue);
   save(list);
+  notifyIssue(issue);
   log.warn('이슈 생성', { id: issue.id, slug: issue.slug, source: issue.source, title: issue.title });
   return issue;
 }
@@ -112,6 +114,7 @@ export function updateIssue(id, patch) {
   const list = load();
   const issue = list.find((i) => i.id === id);
   if (!issue) throw new Error(`이슈 없음: ${id}`);
+  const wasClosed = issue.status === 'resolved' || issue.status === 'wontfix';
   const now = new Date().toISOString();
   for (const k of ['status', 'severity', 'assignee', 'title', 'detail']) {
     if (patch[k] !== undefined) issue[k] = patch[k];
@@ -129,6 +132,7 @@ export function updateIssue(id, patch) {
     issue.events.push({ at: now, type: 'reopened', by: patch.by || 'user' });
   }
   save(list);
+  if (wasClosed && issue.status === 'open') notifyIssue(issue, true);
   return issue;
 }
 

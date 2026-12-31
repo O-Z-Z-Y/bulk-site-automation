@@ -13,9 +13,9 @@ import { log } from './logger.js';
 export const TEMPLATE_DIR = path.join(ROOT, 'templates', 'static-site');
 
 export const BUILTIN_TEMPLATES = {
-  local: { file: 'page.html', label: '로컬 기본 (clean card)', desc: '로컬 기본 템플릿' },
-  landing: { file: 'landing.html', label: '랜딩 (강조형)', desc: '중앙 정렬 히어로 + 강조 CTA 랜딩' },
-  clean: { file: 'clean.html', label: '클린 (문서형)', desc: '문서형 레이아웃, 단정한 타이포' },
+  local: { file: 'page.html', label: '로컬 (소개형)', desc: '풍경 일러스트와 서비스 소개' },
+  landing: { file: 'landing.html', label: '랜딩 (강조형)', desc: '중앙 헤드라인과 문의 버튼' },
+  clean: { file: 'clean.html', label: '클린 (문서형)', desc: '목차와 본문을 나란히 배치한 안내서' },
 };
 
 export function templateDir() {

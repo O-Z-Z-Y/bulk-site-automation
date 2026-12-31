@@ -3,7 +3,7 @@
   "title": "소액결제·콘텐츠이용료 현금화 안내 | 이용 전 확인사항",
   "description": "소액결제·콘텐츠이용료 현금화를 검토하기 전에 확인해야 할 회선 명의, 남은 한도, 수수료, 다음 달 청구 일정을 정리한 안내 페이지입니다.",
   "provider": "cloudflare-pages",
-  "baseUrl": "",
+  "baseUrl": "https://test-deploy-66j.pages.dev",
   "customDomain": "",
   "pages": [
     {
@@ -218,7 +218,77 @@
   },
   "deploy": {
     "provider": "cloudflare-pages",
-    "error": "환경변수 누락: CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (Cloudflare Pages)",
-    "at": "2026-12-31T02:34:02.450Z"
-  }
+    "result": {
+      "provider": "cloudflare-pages",
+      "project": "test-deploy",
+      "deploymentId": null,
+      "url": "https://test-deploy-66j.pages.dev",
+      "deployUrl": "https://0d524482.test-deploy-66j.pages.dev",
+      "log": "\n ⛅️ wrangler 4.177.0\n────────────────────\nUploading... (0/6)\nUploading... (2/6)\nUploading... (4/6)\nUploading... (6/6)\n✨ Success! Uploaded 6 files (1.50 sec)\n\n✨ Uploading _headers\n🌎 Deploying...\n✨ Deployment complete! Take a peek over at https://0d524482.test-deploy-66j.pages.dev\n\n"
+    },
+    "summary": {
+      "status": "ok",
+      "reason": "Cloudflare Pages 배포가 정상 완료되었습니다. 6개 파일 업로드 및 _headers 적용 후 Deployment complete 로그가 확인되었으며, 배포 URL이 발급되었습니다. deploymentId는 null이지만 배포 자체는 성공했습니다.",
+      "message": "✅ 배포 성공 (Cloudflare Pages / 프로젝트: test-deploy)\n\n- 6개 파일 업로드 완료 (1.50초)\n- _headers 업로드 및 배포 완료\n- 배포 URL: https://0d524482.test-deploy-66j.pages.dev\n- 기본 도메인: https://test-deploy.pages.dev\n\n참고: deploymentId가 반환되지 않았습니다. 추후 배포 이력 추적이 필요하면 Cloudflare 대시보드에서 확인하거나 API 응답 필드 점검을 권장합니다."
+    },
+    "at": "2026-12-31T04:47:46.531Z"
+  },
+  "keywords": [
+    {
+      "keyword": "?? ??",
+      "priority": "normal",
+      "required": false
+    }
+  ],
+  "rankHistory": [
+    {
+      "at": "2026-12-31T04:48:05.270Z",
+      "engine": "naver",
+      "hosts": [
+        "test-deploy.pages.dev"
+      ],
+      "checked": 1,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "?? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:48:05.268Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31T04:48:59.924Z",
+      "engine": "naver",
+      "hosts": [
+        "test-deploy-66j.pages.dev",
+        "test-deploy.pages.dev"
+      ],
+      "checked": 1,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "?? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T04:48:59.922Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
+  ]
 }

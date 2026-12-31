@@ -300,5 +300,22 @@
       "files": 7
     },
     "at": "2026-12-31T04:10:47.852Z"
-  }
+  },
+  "keywords": [
+    {
+      "keyword": "???? ???",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "?????? ???",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "???? ?? ??",
+      "priority": "normal",
+      "required": false
+    }
+  ]
 }
