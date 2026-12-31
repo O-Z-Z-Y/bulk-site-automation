@@ -1,3 +1,4 @@
+import { setupDesigns } from './designs.js?v=1';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const time = iso => iso ? new Date(iso).toTimeString().slice(0, 8) : '–';
@@ -96,6 +97,19 @@ function providerIcon(provider) {
   if (provider === 'cloudflare-pages') return '<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#f68a1e" d="M1 22a6 6 0 0 1 6-6q-1-4 3-4a8 8 0 0 1 15 3l-3 7z"/><path fill="#ffb331" d="m23 22 2-7a7 7 0 0 1 6 7Z"/><path d="M12 19h11" stroke="white" stroke-linecap="round"/></svg>';
   return icon('globe');
 }
+const koreaTime = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function deployTime(at) { return Number.isFinite(Date.parse(at)) ? koreaTime.format(new Date(at)) : '기록 없음'; }
+const deployLabels = {done:'배포 완료',failed:'배포 실패',unknown:'완료 미확인',idle:'미배포'};
+function deploymentHistory(s, status) {
+  if (!s.deployAt) return '';
+  const entries = s.deployHistory || [];
+  const label = status === 'unknown' ? '배포 응답 · 완료 미확인' : deployLabels[status];
+  const summary = label + ' ' + deployTime(s.deployAt) + ' KST' + (s.deployDurationMs == null ? '' : ' · 소요 ' + formatMs(s.deployDurationMs));
+  if (!entries.length) return '<p class="deployment-time">' + summary + '</p>';
+  return '<details class="deployment-time"><summary>' + summary + ' · 이력 ' + entries.length + '건</summary>' +
+    entries.map(d => '<div>' + badge(d.status,deployLabels[d.status]) + '<span>' + esc(providerNames[d.provider] || d.provider) + ' · ' +
+      (d.startedAt ? deployTime(d.startedAt) + ' → ' : '') + deployTime(d.at) + ' KST · ' + formatMs(d.durationMs) + '</span></div>').join('') + '</details>';
+}
 function siteRow(s, monitor, expanded) {
   const status = deployStatus(s);
   const reg = s.registration?.naver;
@@ -103,21 +117,25 @@ function siteRow(s, monitor, expanded) {
   return `<article class="site-item">
     <div class="site-line">
       <span class="provider">${providerIcon(s.provider)}</span>
-      <div class="site-name"><strong title="${esc(s.slug)}">${esc(s.slug)}</strong><small>${esc(name)}</small></div>
-      ${badge(status, {done: '배포 완료', failed: '배포 실패', unknown: '완료 미확인', idle: '미배포'}[status])}
+      <div class="site-name"><strong title="${esc(s.slug)}">${esc(s.slug)}</strong><small>${esc(name)}${!expanded && s.deployAt ? " · " + deployTime(s.deployAt).slice(5,16) + " KST" : ""}</small></div>
+      ${badge(status,deployLabels[status])}
       <span class="site-link">${siteLink(s.url)}</span>
     </div>
     ${expanded ? `<div class="site-info">
-      <strong>${esc(s.title)}</strong> ${siteLink(s.url, esc(s.url))}
+      <strong>${esc(s.businessName || s.title)}</strong> ${siteLink(s.url, esc(s.url))}
       <div class="chips">
         <span class="chip ${monitor ? (monitor.ok ? 'ok' : 'bad') : ''}">모니터링 ${monitor ? (monitor.ok ? '정상' : '이상') : '기록 없음'}</span>
         ${reg ? `<span class="chip">네이버 ${reg.registered ? '등록' : '미등록'}</span>` : ''}
-        <span class="chip">템플릿 ${esc(s.template || 'local')}</span>
+        ${(s.keywords || []).map(k => `<span class="chip"># ${esc(k)}</span>`).join("")}
+        <span class="chip">템플릿 ${esc(s.templateLabel || s.template || 'local')}</span>
         ${s.revisions ? `<span class="chip">수정 ${esc(s.revisions)}회</span>` : ''}
         ${s.referencesCount ? `<span class="chip">레퍼런스 ${esc(s.referencesCount)}개</span>` : ''}
       </div>
+      ${deploymentHistory(s,status)}
       ${s.deployError ? `<div class="error">${esc(s.deployError)}</div>` : ''}
       <div class="site-actions">
+        <button type="button" data-design="template" data-slug="${esc(s.slug)}">디자인 변경</button>
+        ${s.designReference ? `<button type="button" data-design="reference" data-slug="${esc(s.slug)}">연결된 레퍼런스</button>` : ""}
         <button type="button" data-act="verify" data-slug="${esc(s.slug)}" title="배포 전 미리보기 검증 (디자인 QA)">배포 전 검증</button>
         <button type="button" data-act="inspect" data-slug="${esc(s.slug)}" title="배포 후 검수 (디자인 QA + 모니터링)" ${s.url ? '' : 'disabled'}>배포 후 검수</button>
       </div>
@@ -281,7 +299,9 @@ function setupBulk({api, addLog, loadAll}) {
       const skipDeploy = skip.checked || data.skipDeploy === true;
       status.textContent = `${sites.length}개 사이트를 ${skipDeploy ? '빌드합니다. 배포는 생략합니다.' : '빌드하고 배포합니다.'}`;
       send.disabled = busy;
-      return {sites, provider: data.provider, skipDeploy};
+      const template = $('bulkTemplate').value;
+      const items = template ? sites.map(s => ({...s,brief:{...(s.brief || s),template}})) : sites;
+      return {sites:items, provider:data.provider, skipDeploy};
     } catch (e) {
       status.textContent = e instanceof SyntaxError ? 'JSON 형식이 올바르지 않습니다. 따옴표와 쉼표를 확인하세요.' : e.message;
       status.classList.add('error');
@@ -305,6 +325,7 @@ function setupBulk({api, addLog, loadAll}) {
       addLog(`대량 등록 완료 · ${r.count}건`, 'ok');
       input.value = '';
       $('bulkModal').close();
+      $('bulkTemplate').value = '';
       await loadAll();
     } catch (e) {
       status.textContent = '등록 실패 · ' + e.message;
@@ -321,7 +342,8 @@ export function setupDashboard(services) {
   const mobile = matchMedia('(max-width: 940px)');
   const pages = {task: 0, site: 0};
   const openTasks = new Set();
-  let view, data, toastTimer;
+  let view, data, toastTimer, openDesign;
+  const openHistory = new Set();
   function notify(text, kind) {
     const toast = $('toast');
     document.body.append(toast);
@@ -385,10 +407,19 @@ export function setupDashboard(services) {
       });
     }
     if (view === 'dashboard' || view === 'sites') {
-      const sites = filterList('site', data.sites, deployStatus, s => [s.slug, s.title, s.provider, providerNames[s.provider], s.url]);
+      const sites = filterList('site', data.sites, deployStatus, s => [s.slug, s.title, s.businessName, ...(s.keywords || []), s.provider, providerNames[s.provider], s.url]);
       $('sitesSub').textContent = view === 'dashboard' ? '' : sites.length + '개';
       $('sitesBody').innerHTML = paginate(sites, 'site').map(s => siteRow(s, data.monitor?.results?.[s.slug], view === 'sites')).join('')
         || '<div class="empty">표시할 사이트가 없습니다.</div>';
+      for (const button of $('sitesBody').querySelectorAll('[data-design]')) {
+        const {slug,design} = button.dataset;
+        const site = sites.find(s => s.slug === slug);
+        button.onclick = () => openDesign(design,slug,design === 'reference' ? site.designReference : site.template);
+        const details = button.closest('.site-item').querySelector('details');
+        if (!details) continue;
+        details.open = openHistory.has(slug);
+        details.ontoggle = () => { if (details.isConnected) details.open ? openHistory.add(slug) : openHistory.delete(slug); };
+      }
       // 사이트별 배포 전 검증 / 배포 후 검수 버튼
       $('sitesBody').querySelectorAll('button[data-act="verify"], button[data-act="inspect"]').forEach(btn => {
         btn.onclick = async (e) => {
@@ -512,6 +543,7 @@ export function setupDashboard(services) {
     new ResizeObserver(() => { if (data) drawChart(data.queue.tasks); }).observe($('chart'));
     window.addEventListener('hashchange', () => navigate());
     setupBulk(services);
+    openDesign = setupDesigns({...services, getSites:() => data?.sites || []});
     setupTelegram(services.api);
     navigate(true);
   }

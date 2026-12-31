@@ -1,3 +1,4 @@
+import { saveDeploymentSummary } from './deployers/history.js';
 import { ROOT } from './env.js';
 import { TaskQueue } from './queue.js';
 import { runPipeline, runPlanner, runWriter, runQa, runDeployerSummary } from './agents/team.js';
@@ -64,7 +65,7 @@ queue.setHandler(async (task) => {
         },
       });
       const summary = await runDeployerSummary({ provider: task.payload.provider || site.provider, result });
-      saveSite({ ...site, deploy: { provider: task.payload.provider || site.provider, result, summary, at: new Date().toISOString() } });
+      saveDeploymentSummary(site.slug, result, summary);
       await recordSite(getSite(site.slug), { deploy: result, provider: task.payload.provider || site.provider });
       return { result, summary };
     }
@@ -201,7 +202,6 @@ queue.setHandler(async (task) => {
             distDir,
             options: { projectName: site.slug, siteName: site.slug, customDomain: site.customDomain },
           });
-          saveSite({ ...getSite(site.slug), deploy: { provider: provider || site.provider, result, at: new Date().toISOString() } });
           await recordSite(getSite(site.slug), { deploy: result, provider: provider || site.provider });
           results.push({ slug: site.slug, ok: true, result });
         } catch (e) {

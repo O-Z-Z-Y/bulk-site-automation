@@ -95,7 +95,6 @@ export async function reviseSite({ slug, instruction, pages, redeploy, provider,
         distDir: built.distDir,
         options: { projectName: slug, siteName: slug, customDomain: site.customDomain },
       });
-      saveSite({ ...getSite(slug), deploy: { provider: prov, result: deployResult, at: new Date().toISOString() } });
     } catch (e) {
       error = String(e.message || e);
       await recordDeployment({ slug, provider: provider || site.provider, error });

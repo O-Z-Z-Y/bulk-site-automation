@@ -329,3 +329,63 @@ dialog::backdrop,#shade { background:#0e162961; backdrop-filter:blur(3px) }
 #telegramModal .actions { position:static }
 #tgMessage { margin-bottom:0 }
 #tgMessage:empty { display:none }
+
+/* Site creation and the local design library */
+.new-grid,.design-layout { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
+.new-grid label { display:grid; gap:7px; font-size:13px; color:var(--text); font-weight:650; min-width:0 }
+.new-grid :is(input,select),#newKeywords { width:100%; font-size:14px; line-height:1.6; font-weight:400; min-height:42px; font-family:inherit }
+#newKeywords { min-height:70px; font:400 14px/1.55 system-ui,sans-serif }
+.new-grid small { font-weight:400; font-size:12px; color:var(--muted); overflow-wrap:anywhere }
+.new-grid .wide { grid-column:1/-1 }
+.publish-option,.design-links,.design-target,.preview-tools,.design-switch,.deployment-time div { display:flex; align-items:center; gap:9px }
+.design-links { flex-wrap:wrap; margin:16px 0 20px; font-size:12px }
+.publish-option { padding-top:15px; border-top:1px solid var(--line); font-weight:600; font-size:14px }
+#bulkTemplate { width:100%; margin:9px 0 }
+#designModal .modal { --width:1190px }
+.design-layout { grid-template-columns:264px minmax(0,1fr); gap:22px }
+.design-select,.design-preview { display:flex; flex-direction:column; gap:12px; min-width:0 }
+.design-switch { border-radius:9px; padding:3px; gap:3px; background:var(--bg); border:1px solid var(--line) }
+.design-switch button { white-space:nowrap; background:transparent; border:0; box-shadow:none; min-height:29px; padding:5px 12px; color:var(--muted); flex:1 }
+.design-switch button[aria-pressed=true] { color:var(--ink); background:var(--panel); box-shadow:0 1px 3px #2027341a }
+#designDrop { display:grid; gap:5px; width:100%; text-align:center; padding:20px 6px; border:1px dashed var(--faint); background:var(--sub); color:var(--accent) }
+#designDrop.drag,#designDrop:hover { background:var(--tint); border-color:var(--accent) }
+#designDrop span { color:var(--muted); font-size:12px; font-weight:400 }
+#designHelp { margin:0; font-size:12px; overflow-wrap:anywhere; line-height:1.65 }
+#designItems { display:grid; gap:6px; max-height:38dvh; overflow:auto; padding:2px }
+#designItems button { justify-content:start; text-align:left; white-space:normal; overflow-wrap:anywhere; padding:12px 10px; min-height:44px; gap:10px }
+#designItems small { font:600 11px system-ui; border-radius:5px; background:var(--sub); color:var(--muted); padding:4px 6px; flex:none }
+#designItems button[aria-pressed=true] { color:var(--accent); border-color:var(--accent); background:var(--tint) }
+.preview-tools .design-switch { flex:none }
+.preview-tools { justify-content:space-between; font-size:15px }
+.preview-tools strong { text-overflow:ellipsis; white-space:nowrap; overflow:hidden }
+#designStage { flex:auto; height:54dvh; min-height:280px; background:var(--bg); position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden; display:grid; place-items:center }
+#designFrame { position:absolute; top:0; border:0; transform-origin:top left; background:#fff; max-width:none }
+#designEmpty { padding:20px; font-size:14px; color:var(--muted) }
+.design-target select { flex:auto }
+#designStatus { margin-bottom:0; min-height:1.5em; overflow-wrap:anywhere }
+.deployment-time { font-size:12px; font-variant-numeric:tabular-nums; margin:12px 0; line-height:1.8 }
+.deployment-time summary { cursor:pointer; color:var(--text); font-weight:600 }
+.deployment-time div { border-bottom:1px solid var(--line); padding:8px 0 }
+.site-actions { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px }
+.site-actions button { font-size:12px; min-height:32px }
+@media(max-width:780px) {
+  .design-layout { grid-template-columns:minmax(0,1fr); gap:12px }
+  .design-select { gap:8px }
+  #designItems { display:flex; overflow-x:auto; max-height:110px }
+  #designItems button { max-width:220px; padding:8px }
+  #designDrop { padding:10px }
+  #designStage { height:36dvh; min-height:218px }
+  .design-target { flex-wrap:wrap }
+  .design-target select { flex:1; min-width:120px }
+  .preview-tools { font-size:13px }
+  .design-switch button { font-size:12px }
+  #designStatus:not(:empty) { position:sticky; bottom:0; background:var(--panel); padding-block:8px }
+}
+@media(max-width:600px) {
+  .page-heading .actions { gap:6px }
+  .page-heading .actions button { font-size:12px; padding:6px 3px; gap:3px; flex:1 0 auto }
+  .page-heading .actions button svg { width:15px }
+  .new-grid { gap:13px 9px }
+  .new-grid :is(input,select) { padding-inline:6px; font-size:13px }
+  #newSiteForm .actions { position:sticky }
+}

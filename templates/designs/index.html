@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+  <title>{{title}}</title>
+</head>
+<body id="top">
+  <header class="wrap">
+    <a class="brand" href="{{home}}">{{brand}}</a>
+    <nav>{{#navigation}}<a href="{{href}}">{{label}}</a>{{/navigation}}</nav>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="intro">
+        <div class="label">DESIGN_LABEL</div>
+        <h1>{{headline}}</h1>
+        <p class="lead">{{description}}</p>
+        {{#cta}}<a class="action" href="{{actionHref}}">{{cta}}</a>{{/cta}}
+      </div>
+      <figure><img src="cover.svg" alt=""></figure>
+    </div>
+    <div class="wrap" id="content">
+      {{#sections}}
+      <section class="story" id="{{id}}">
+        <span class="number">{{number}}</span>
+        <h2>{{heading}}</h2>
+        <div class="copy">{{{html}}}</div>
+      </section>
+      {{/sections}}
+    </div>
+    {{#faq.length}}
+    <section class="wrap faq" id="faq">
+      <h2>자주 묻는 질문</h2>
+      <div>{{#faq}}<details><summary>{{q}}</summary><p>{{a}}</p></details>{{/faq}}</div>
+    </section>
+    {{/faq.length}}
+  </main>
+  <footer class="wrap">
+    <span>© {{year}} {{siteName}}</span>
+    <a href="#top">맨 위로 ↑</a>
+  </footer>
+</body>
+</html>

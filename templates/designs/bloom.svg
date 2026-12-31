@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 280">
+ <defs>
+  <pattern id="p" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#612837"/></pattern>
+  <g id="star"><path d="M0-17Q2-2 14 0Q1 2 0 17Q-3 2-14 0Q-1-2 0-17" fill="#fff9d9"/></g>
+  <g id="daisy">
+   <g fill="#fff6da">
+    <ellipse rx="20" ry="47" cy="-37"/><ellipse rx="20" ry="47" cy="-37" transform="rotate(45)"/><ellipse rx="20" ry="47" cy="-37" transform="rotate(90)"/>
+    <ellipse rx="20" ry="47" cy="-37" transform="rotate(135)"/><ellipse rx="20" ry="47" cy="-37" transform="rotate(180)"/><ellipse rx="20" ry="47" cy="-37" transform="rotate(225)"/>
+    <ellipse rx="20" ry="47" cy="-37" transform="rotate(270)"/><ellipse rx="20" ry="47" cy="-37" transform="rotate(315)"/>
+   </g>
+   <circle r="34" fill="#ffc14a"/><circle r="31" fill="url(#p)" stroke="none"/>
+  </g>
+  <g id="orange">
+   <path d="M0-52Q-6-93 37-112Q33-74 0-52" fill="#427b56"/>
+   <path d="M0-50Q-10-112-72-92Q-48-47 0-50" fill="#6a9953"/>
+   <path d="M0-35Q5-69-23-90" fill="none"/>
+   <path d="M0-47C57-69 91 6 42 52Q0 81-43 51C-93 12-50-70 0-47Z" fill="#ff9142"/>
+   <path d="M-43 9q-4-20 17-34" fill="none" stroke="#fff4c2" stroke-width="9"/>
+   <path d="M53-17Q74 48 6 59Q55 33 53-17" fill="url(#p)" stroke="none"/>
+  </g>
+  <g id="leaf">
+   <path d="M0 0q15-90 109-77Q95 6 0 0" fill="#578c61"/>
+   <path d="M0 0q47-39 90-62M30-23l34 1m-13-14 10-23" fill="none"/>
+  </g>
+ </defs>
+ <g stroke="#582538" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M56 242Q200 215 302 231T581 227T884 228T1260 222" fill="none" stroke-width="2.5"/>
+  <path d="M92 233Q79 100 182 84M107 229q22-56 93-87M1195 218Q1144 89 1224 52" fill="none" stroke-width="5"/>
+  <use href="#leaf" transform="translate(93 221) rotate(-70) scale(.81)"/>
+  <use href="#leaf" transform="translate(1150 214) rotate(-96) scale(.88)"/>
+  <use href="#leaf" transform="translate(1169 186) rotate(-6) scale(1.04)"/>
+  <use href="#daisy" transform="translate(168 100) rotate(12) scale(.94)"/>
+  <use href="#orange" transform="translate(242 168) rotate(16) scale(1.07)"/>
+  <use href="#daisy" transform="translate(1216 77) rotate(22) scale(.74)"/>
+  <use href="#orange" transform="translate(1085 161) rotate(-19)"/>
+  <use href="#leaf" transform="translate(368 221) rotate(198) scale(.72)"/>
+  <path d="M388 224q-22-87 41-134M938 223q0-91 73-127" fill="none" stroke-width="5"/>
+  <use href="#leaf" transform="translate(383 184) rotate(-88) scale(.54)"/>
+  <use href="#leaf" transform="translate(943 182) rotate(-93) scale(.68)"/>
+  <path d="M391 113q-21-34 2-66l28 26 25-40 13 43 32-11q-10 74-100 48" fill="#d54952"/>
+  <path d="M975 122q-17-18-6-59l27 9 13-40 19 34 27-18q2 74-80 74" fill="#fc745f"/>
+  <use href="#daisy" transform="translate(910 173) scale(.63)"/>
+  <use href="#orange" transform="translate(486 176) rotate(31) scale(.82)"/>
+  <use href="#leaf" transform="translate(556 231) rotate(-6) scale(.61)"/>
+  <use href="#leaf" transform="translate(801 233) rotate(239) scale(.62)"/>
+  <use href="#daisy" transform="translate(667 145) rotate(16) scale(.83)"/>
+  <path d="M668 224v-24" fill="none" stroke-width="5"/>
+  <use href="#star" x="303" y="42"/><use href="#star" x="538" y="74"/><use href="#star" x="796" y="97"/><use href="#star" x="1120" y="44"/>
+ </g>
+</svg>

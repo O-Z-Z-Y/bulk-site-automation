@@ -99,10 +99,10 @@ export async function configureTelegram(body) {
 // Keep API/CLI jobs independent of outbound notifications. Serialize bursts to one private chat.
 let pending = Promise.resolve();
 let nextSend = 0;
-function enqueue(event, text) {
+function enqueue(event, text, time) {
   const config = settings();
   if (!config.enabled || !config[event] || !config.token || !config.chatId) return;
-  const at = new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false });
+  const at = new Date(time || Date.now()).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', hour12: false });
   pending = pending.then(async () => {
     for (let attempt = 0; attempt < 2; attempt++) {
       const delay = nextSend - Date.now();
@@ -143,5 +143,6 @@ export function notifyDeployment(slug, result) {
     if (['https:', 'http:'].includes(url.protocol)) origin = '\n' + url.origin;
   } catch { /* 공급자가 URL을 제공하지 않은 경우 */ }
   const label = status === 'failed' ? '배포 실패' : status === 'done' ? '사이트 발행 완료' : '배포 접수 · 완료 미확인';
-  return enqueue('deploys', `BulkSite · ${label}\n${siteId(slug)} · ${name}${origin}`);
+  const duration = result.timing ? '\n소요 ' + (result.timing.durationMs / 1000).toFixed(1) + '초' : '';
+  return enqueue('deploys', `BulkSite · ${label}\n${siteId(slug)} · ${name}${origin}${duration}`, result.timing?.at);
 }

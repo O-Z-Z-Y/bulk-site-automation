@@ -24,11 +24,11 @@ function buildJsonLd(site, canonical) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': site.meta?.schemaType || 'WebSite',
-    name: site.title,
+    name: site.businessName || site.title,
     description: site.description || '',
     url: canonical,
   };
-  return JSON.stringify(ld, null, 2);
+  return JSON.stringify(ld, null, 2).replaceAll("<","\\u003c");
 }
 
 const pagePath = page => '/' + page.slug.replace(/^\/+/, '');
@@ -51,7 +51,7 @@ function actionLink(href, page, pages) {
   return '#content';
 }
 
-export function renderPage(site, page, baseUrl) {
+export function renderPage(site, page, baseUrl, { preview = false } = {}) {
   const tplInfo = resolveTemplate(site.template || site.meta?.template || 'local');
   const tpl = fs.readFileSync(tplInfo.path, 'utf8');
   const slugPath = page.slug === '/' ? '' : page.slug.replace(/^\//, '');
@@ -65,7 +65,9 @@ export function renderPage(site, page, baseUrl) {
   }));
   return renderTemplate(tpl, {
     baseStyles: tpl.includes('{{{baseStyles}}}') ? fs.readFileSync(path.join(TEMPLATE_DIR, 'base.css'), 'utf8') : '',
-    brand: shortName(site.title || site.slug),
+    brand: site.businessName || shortName(site.title || site.slug),
+    businessName: site.businessName || shortName(site.title || site.slug),
+    primaryKeyword: site.meta?.primaryKeyword || '',
     home: pagePath(pages.find(p => p.slug === '/') || pages[0] || page),
     navigation: pages.length > 1 ? pages.map(p => ({
       label: p.navLabel || (p.slug === '/' ? '홈' : shortName(p.title || p.slug)),
@@ -82,11 +84,11 @@ export function renderPage(site, page, baseUrl) {
     sections,
     faq: page.faq || site.faq || [],
     year: new Date().getFullYear(),
-    siteName: site.title || site.slug,
+    siteName: site.businessName || site.title || site.slug,
     jsonLd: buildJsonLd(site, canonical),
     // 검색노출/분석: 사이트별 코드 우선, 없으면 전역 env
-    naverVerification: site.naverVerificationCode || cfg('NAVER_VERIFICATION_CODE', ''),
-    ga4Id: site.ga4Id || cfg('GA4_MEASUREMENT_ID', ''),
+    naverVerification: preview ? '' : site.naverVerificationCode || cfg('NAVER_VERIFICATION_CODE', ''),
+    ga4Id: preview ? '' : site.ga4Id || cfg('GA4_MEASUREMENT_ID', ''),
     template: tplInfo.name,
   });
 }
@@ -102,6 +104,7 @@ export function buildSite(slug, { baseUrl } = {}) {
   const site = getSite(slug);
   if (!site) throw new Error(`사이트 없음: ${slug}`);
 
+  resolveTemplate(site.template || site.meta?.template || 'local');
   const distDir = path.join(site.dir, 'dist');
   rmrf(distDir);
   ensureDir(distDir);

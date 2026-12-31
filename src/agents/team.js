@@ -1,3 +1,4 @@
+import { saveDeploymentSummary } from '../deployers/history.js';
 /**
  * 팀 에이전트 오케스트레이터
  *  [planner] → [writer] → [build] → [qa] → [deploy] → [deployer 해설]
@@ -14,6 +15,8 @@ import { deploy, PROVIDERS } from '../deployers/index.js';
 import { registerAll } from '../registrations.js';
 import { recordSite, recordDeployment, recordRegistration } from '../sheets.js';
 import { collectReferences, saveReferences, summarizeReferences, firstRefsSummaryText } from '../references.js';
+import { normalizedKeywords } from '../keywords.js';
+import { designPath } from '../design-library.js';
 import { listTemplates } from '../templates.js';
 import { createIssue } from '../issues.js';
 import { runDesignQa } from '../designqa.js';
@@ -75,7 +78,7 @@ export async function runWriter(plan) {
     model: ROLES.writer.model(),
     messages: [
       { role: 'system', content: ROLES.writer.system },
-      { role: 'user', content: JSON.stringify({ plan, references: plan.references || null, refsSummary: plan.refsSummary || null, availableTemplates: listTemplates().map((t) => ({ name: t.name, label: t.label })) }, null, 2) },
+      { role: 'user', content: JSON.stringify({ plan, references: plan.references || null, refsSummary: plan.refsSummary || null, availableTemplates: listTemplates().filter(t => !t.imported).map((t) => ({ name: t.name, label: t.label })) }, null, 2) },
     ],
     temperature: 0.7,
     maxTokens: 6000,
@@ -142,12 +145,32 @@ export async function runDeployerSummary({ provider, result, error }) {
  */
 export async function runPipeline({ brief, slug, skipDeploy = false, provider, deployOptions = {} }) {
   const startedAt = new Date().toISOString();
+  const businessName = String(brief?.businessName || brief?.name || '').trim();
+  const raw = brief?.keywords;
+  const targets = normalizedKeywords({keywords:typeof raw === 'string' ? raw.split(/[,，\n]/) : Array.isArray(raw) ? raw : []});
+  const keywords = targets.map(k => k.keyword);
+  brief = { ...brief, name:businessName, keywords };
+  const { template, designReference, createOnly, ...contentBrief } = brief;
+  if (template && !listTemplates().some(t => t.name === template)) throw new Error('지정한 템플릿이 없습니다.');
+  if (designReference) {
+    if (!/^ref-/.test(designReference)) throw new Error('레퍼런스 ID를 확인하세요.');
+    designPath(designReference);
+  }
   const targetSlug = normalizeSlug(slug || brief?.slug || brief?.name, brief?.name);
   const refUrls = brief?.referenceUrls || brief?.urls || brief?.references || [];
+  if (createOnly && (slug || brief.slug) && (targetSlug === '.' || targetSlug === '..' || getSite(targetSlug))) throw new Error('이미 등록된 사이트 ID입니다.');
 
   // 1) planner
-  const { plan, usage: planUsage } = await runPlanner({ ...brief, requestedSlug: targetSlug, referenceUrls: refUrls });
-  const finalSlug = normalizeSlug(plan.slug || targetSlug, targetSlug);
+  const { plan, usage: planUsage } = await runPlanner({ ...contentBrief, requestedSlug: targetSlug, referenceUrls: refUrls });
+  const finalSlug = normalizeSlug(slug || brief.slug || plan.slug || targetSlug, targetSlug);
+  if (finalSlug === '.' || finalSlug === '..') throw new Error('사이트 ID를 확인하세요.');
+  const existing = getSite(finalSlug);
+  if (existing && createOnly) throw new Error('이미 등록된 사이트 ID입니다. 다른 ID를 사용하세요.');
+  const locked = template || (existing?.template?.startsWith('zip-') ? existing.template : '');
+  if (keywords.length) plan.seo = {...plan.seo, primaryKeyword:keywords[0], secondaryKeywords:keywords.slice(1)};
+  if (businessName) plan.businessName = businessName;
+  plan.slug = finalSlug;
+  if (locked) delete plan.template;
   const chosenProvider = validProvider(provider || plan.provider || brief?.provider);
 
   // 레퍼런스 수집/요약 (사이트에 저장 → writer 에도 전달)
@@ -173,21 +196,25 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
   const planPages = Array.isArray(plan.pages) ? plan.pages : [];
   const pages = writtenPages.length ? writtenPages : planPages;
 
+  const current = getSite(finalSlug);
+  if (createOnly && current) throw new Error('이미 등록된 사이트 ID입니다.');
   const siteObj = {
+    ...current,
     slug: finalSlug,
+    businessName: businessName || current?.businessName,
+    designReference: designReference || current?.designReference,
     title: plan.title || brief?.name || finalSlug,
     description: plan.description || brief?.description || '',
     provider: chosenProvider,
-    baseUrl: brief?.baseUrl || '',
-    customDomain: brief?.domain || '',
+    baseUrl: brief?.baseUrl || current?.baseUrl || '',
+    customDomain: brief?.domain || current?.customDomain || '',
     pages,
     faq: pages[0]?.faq || [],
-    template: brief?.template || plan.template || 'local',
+    template: locked || (listTemplates().some(t => !t.imported && t.name === plan.template) ? plan.template : 'local'),
     // 타겟 키워드: 브리프 keywords 를 site.keywords 로 저장 (랭크체크/키워드 패널에서 사용)
-    keywords: (brief?.keywords || plan.seo?.secondaryKeywords || []).map((k) =>
-      typeof k === 'string' ? { keyword: k, priority: 'normal', required: false } : k
-    ),
+    keywords: targets.length ? targets : normalizedKeywords({keywords:plan.seo?.secondaryKeywords || []}),
     meta: {
+      ...current?.meta,
       primaryKeyword: plan.seo?.primaryKeyword || (brief?.keywords || [])[0] || '',
       secondaryKeywords: plan.seo?.secondaryKeywords || brief?.keywords || [],
       cta: pages[0]?.cta || '',
@@ -196,7 +223,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
       openrouterModels: { plan: ROLES.planner.model(), write: ROLES.writer.model() },
     },
     brief,
-    createdAt: startedAt,
+    createdAt: existing?.createdAt || startedAt,
   };
 
   // saver
@@ -234,7 +261,8 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
       preVerify = await verifyBeforeDeploy(finalSlug, { createIssues: true });
       log.info('배포 전 검증 결과', { slug: finalSlug, ok: preVerify?.ok, score: preVerify?.score });
     } catch (e) {
-      log.warn('배포 전 검증 오류(계속)', { slug: finalSlug, error: String(e.message || e) });
+      preVerify = {ok:false, issues:[String(e.message || e)]};
+      log.warn('배포 전 검증 오류(배포 보류)', { slug: finalSlug, error: String(e.message || e) });
     }
   }
   const blockedByPreVerify = preVerify && preVerify.ok === false && deployOptions?.skipPreVerify !== true;
@@ -253,11 +281,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
         },
       });
       deploySummary = await runDeployerSummary({ provider: chosenProvider, result: deployResult });
-      saveSite({
-        ...getSite(finalSlug),
-        dir: saved.dir,
-        deploy: { provider: chosenProvider, result: deployResult, summary: deploySummary, at: new Date().toISOString() },
-      });
+      saveDeploymentSummary(finalSlug, deployResult, deploySummary);
 
       // 5) 시트 기록
       sheet = await recordSite({ ...getSite(finalSlug), dir: saved.dir }, { deploy: deployResult, provider: chosenProvider });
@@ -296,11 +320,6 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
       }
     } catch (e) {
       deploySummary = await runDeployerSummary({ provider: chosenProvider, error: String(e.message || e) });
-      saveSite({
-        ...getSite(finalSlug),
-        dir: saved.dir,
-        deploy: { provider: chosenProvider, error: String(e.message || e), at: new Date().toISOString() },
-      });
       await recordDeployment({ slug: finalSlug, provider: chosenProvider, error: String(e.message || e) });
       createIssue({
         slug: finalSlug,

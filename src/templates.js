@@ -10,6 +10,8 @@ import { ROOT } from './env.js';
 import { chatJson } from './llm.js';
 import { log } from './logger.js';
 
+import { listDesigns, designPath } from './design-library.js';
+
 export const TEMPLATE_DIR = path.join(ROOT, 'templates', 'static-site');
 
 export const BUILTIN_TEMPLATES = {
@@ -39,13 +41,18 @@ export function listTemplates() {
     const name = f.replace(/\.html$/, '');
     out.push({ name, file: f, label: `커스텀: ${name}`, desc: `${f} (직접/자동 생성)`, builtin: false });
   }
+  for (const item of listDesigns()) {
+    if (item.kind === 'template') out.push({name:item.name, file:item.source, label:item.label, desc:'ZIP · ' + item.source, builtin:false, imported:true});
+  }
   return out;
 }
 
 export function resolveTemplate(name) {
   const dir = templateDir();
   if (!name) return { name: 'local', file: 'page.html', path: path.join(dir, 'page.html') };
-  const builtin = BUILTIN_TEMPLATES[name];
+  if (typeof name !== 'string' || /[\\/:]/.test(name)) throw new Error('템플릿 이름을 확인하세요.');
+  if (/^zip-[a-f0-9]{20}-/.test(name)) return { name, file:name+'.html', path:designPath(name), imported:true };
+  const builtin = Object.hasOwn(BUILTIN_TEMPLATES,name) && BUILTIN_TEMPLATES[name];
   if (builtin) {
     const p = path.join(dir, builtin.file);
     if (fs.existsSync(p)) return { name, file: builtin.file, path: p };

@@ -18,6 +18,7 @@ export const ROLES = {
   "seo": { "primaryKeyword": "...", "secondaryKeywords": ["..."], "sitemapUrls": ["/"] }
 }
 - 페이지는 최소 1개(홈), 권장 3개(홈/서비스/문의)이며 각 페이지 sections 는 2~5개.
+- name은 확정된 업체명이다. 이름을 바꾸지 말고 첫 번째 지정 키워드를 핵심 검색어로 사용한다.
 - keywords 에 맞는 자연스러운 한국어 카피를 설계한다.
 - provider 가 비어 있으면 "cloudflare-pages".`,
     // 1차 레퍼런스 요약을 시스템 프롬프트에 주입 (있을 때)
@@ -42,6 +43,7 @@ export const ROLES = {
     }
   ]
 }
+- businessName이 있으면 표기를 그대로 유지하고 지정한 키워드를 제목과 본문에 자연스럽게 반영한다.
 - 과장/허위 표현을 피하고, 검색 의도에 맞는 명확한 정보를 쓴다.
 - html 은 간단한 <p>/<ul>/<li>/<strong> 만 사용한다.`,
   },

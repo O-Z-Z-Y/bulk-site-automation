@@ -73,7 +73,7 @@ export async function triageIssue(issue, site) {
         content: JSON.stringify(
           {
             issue: { id: issue.id, source: issue.source, severity: issue.severity, title: issue.title, detail: issue.detail },
-            site: site ? { slug: site.slug, title: site.title, provider: site.provider, template: site.template || 'local', pages: (site.pages || []).map((p) => p.slug) } : null,
+            site: site ? { slug: site.slug, title: site.title, provider: site.provider, template: site.template?.startsWith('zip-') ? 'custom' : site.template || 'local', pages: (site.pages || []).map((p) => p.slug) } : null,
           },
           null,
           2
@@ -181,7 +181,8 @@ export async function respondToIssue({ issueId, redeploy = true, auto = false })
   let fix;
   try {
     if (triage.type === 'template') {
-      const tpls = listTemplates().map((t) => t.name);
+      if (site.template?.startsWith('zip-')) throw new Error('지정된 ZIP 템플릿은 디자인 보관함에서 직접 변경하세요.');
+      const tpls = listTemplates().filter(t => !t.imported).map((t) => t.name);
       const current = site.template || 'local';
       const next = tpls.find((t) => t !== current) || current;
       fix = { pages: site.pages, summary: `템플릿 교체: ${current} → ${next}`, changes: [`template: ${current} → ${next}`], template: next };
@@ -239,7 +240,6 @@ export async function respondToIssue({ issueId, redeploy = true, auto = false })
           distDir: built.distDir,
           options: { projectName: site.slug, siteName: site.slug, customDomain: site.customDomain },
         });
-        saveSite({ ...getSite(site.slug), deploy: { provider, result: deployResult, at: new Date().toISOString() } });
       } catch (e) {
         deployError = String(e.message || e);
         await recordDeployment({ slug: site.slug, provider, error: deployError });

@@ -20,8 +20,10 @@
     "monitor": "node src/cli.js monitor"
   },
   "dependencies": {
+    "@zip.js/zip.js": "2.15.0",
     "basic-ftp": "^6.2.8",
     "fast-xml-parser": "^4.5.0",
+    "parse5": "8.0.1",
     "playwright": "^1.66.1",
     "playwright-core": "^1.66.1",
     "ssh2-sftp-client": "^13.0.1",

@@ -128,7 +128,6 @@ async function main() {
         distDir: path.join(site.dir, 'dist'),
         options: { projectName: slug, siteName: slug, customDomain: site.customDomain },
       });
-      saveSite({ ...site, deploy: { provider, result, at: new Date().toISOString() } });
       console.log(JSON.stringify(result, null, 2));
       return;
     }
@@ -145,7 +144,6 @@ async function main() {
             distDir: path.join(site.dir, 'dist'),
             options: { projectName: site.slug, siteName: site.slug, customDomain: site.customDomain },
           });
-          saveSite({ ...getSite(site.slug), deploy: { provider: p, result, at: new Date().toISOString() } });
           out.push({ slug: site.slug, ok: true, url: result.url });
         } catch (e) {
           out.push({ slug: site.slug, ok: false, error: String(e.message || e) });

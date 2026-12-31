@@ -42,6 +42,7 @@ import { normalizedKeywords } from './keywords.js';
 import { firstRefsStatus } from './references.js';
 import { getSettings, applySettings, testSettings } from './settings.js';
 import { configureTelegram, telegramStatus } from './telegram.js';
+import { designRequest } from './design-api.js';
 import { deploymentStatus } from './deployers/status.js';
 import { generateFingerprint, getSiteFingerprint, regenerateFingerprint, FINGERPRINT_FIELDS } from './fingerprint.js';
 import { dolphinEnabled, listProfiles } from './dolphin.js';
@@ -118,6 +119,7 @@ function sseSend(res, event, data) {
 }
 
 function snapshot() {
+  const designLabels = new Map(listTemplates().map(t=>[t.name,t.label]));
   return {
     time: new Date().toISOString(),
     queue: { stats: queue.stats(), tasks: queue.list().slice(-100).reverse() },
@@ -126,14 +128,21 @@ function snapshot() {
       title: s.title,
       provider: s.provider,
       template: s.template || (s.meta && s.meta.template) || 'local',
+      businessName: s.businessName || s.brief?.name || '',
+      keywords: normalizedKeywords(s).map(k=>k.keyword),
+      designReference: s.designReference || null,
+      templateLabel: designLabels.get(s.template),
       builtAt: s.builtAt,
       url: s.deploy?.result?.url || s.baseUrl || '',
       deployAt: s.deploy?.at || null,
+      deployStartedAt: s.deploy?.startedAt || null,
+      deployDurationMs: s.deploy?.durationMs ?? null,
+      deployHistory: (s.deployHistory || []).slice(-20).reverse(),
       deployStatus: s.deploy?.error ? 'failed' : deploymentStatus(s.deploy?.result),
       deployError: s.deploy?.error || null,
       revisions: Array.isArray(s.revisions) ? s.revisions.length : 0,
       lastRevision: Array.isArray(s.revisions) && s.revisions.length ? s.revisions[s.revisions.length - 1] : null,
-      referencesCount: s.references?.count || 0,
+      referencesCount: (s.references?.count || 0) + Number(Boolean(s.designReference)),
       registration: s.registration ? { naver: s.registration.naver, ga4: s.registration.ga4 } : null,
     })),
     monitor: loadMonitorState(),
@@ -240,7 +249,8 @@ function accountsSnapshot() {
       url: dep.result?.url || s.baseUrl || '',
       deployProject: dep.result?.project || dep.result?.name || dep.result?.siteId || s.slug,
       deployId: dep.result?.deploymentId || dep.result?.deployId || '',
-      deployedAt: dep.at || null,
+      deployStatus: dep.error ? 'failed' : deploymentStatus(dep.result),
+      deployedAt: !dep.error && deploymentStatus(dep.result) === 'done' ? dep.at : null,
       deployError: dep.error || null,
       naver: reg.naver
         ? { verified: Boolean(reg.naver.verified), registered: Boolean(reg.naver.registered), sitemapOk: Boolean(reg.naver.sitemapOk), siteId: reg.naver.siteId }
@@ -270,7 +280,7 @@ function accountsSnapshot() {
         url: s.url,
         project: s.deployProject,
         deployed: Boolean(s.deployedAt),
-        status: s.deployError ? 'failed' : s.deployedAt ? 'done' : 'idle',
+        status: s.deployStatus,
       })),
     })),
     // 네이버 계정 관리: 사이트별 서치어드바이저 등록 상태 + 키 설정 여부
@@ -415,6 +425,8 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'OPTIONS') return json(res, 204, {});
     const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
     const pathname = url.pathname;
+
+    if (/^\/(ui|api)\/designs(?:\/|$)/.test(pathname)) return designRequest(req,res,url,json,authorized);
 
     // ---------- 정적 UI (인증 없이 파일 제공, API 호출은 토큰 필요) ----------
     if (req.method === 'GET' && (pathname === '/' || pathname === '/index.html' || pathname.startsWith('/public/'))) {
