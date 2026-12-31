@@ -189,10 +189,14 @@
     }
   },
   "brief": {
-    "name": "??? ??",
-    "industry": "??",
+    "name": "소액결제·콘텐츠이용료 현금화 안내 | 이용 전 확인사항",
+    "industry": "",
     "keywords": [
-      "?? ??"
+      "콘텐츠이용료 현금화",
+      "정보이용료 현금화",
+      "휴대폰 소액결제 한도",
+      "소액결제 수수료",
+      "다음 달 요금 확인"
     ],
     "pages": 1
   },
@@ -235,85 +239,35 @@
   },
   "keywords": [
     {
-      "keyword": "?? ??",
+      "keyword": "콘텐츠이용료 현금화",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "정보이용료 현금화",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "휴대폰 소액결제 한도",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "소액결제 수수료",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "다음 달 요금 확인",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "소액결제 현금화",
       "priority": "normal",
       "required": false
     }
   ],
-  "rankHistory": [
-    {
-      "at": "2026-12-31T04:48:05.270Z",
-      "engine": "naver",
-      "hosts": [
-        "test-deploy.pages.dev"
-      ],
-      "checked": 1,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "?? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:48:05.268Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    },
-    {
-      "at": "2026-12-31T04:48:59.924Z",
-      "engine": "naver",
-      "hosts": [
-        "test-deploy-66j.pages.dev",
-        "test-deploy.pages.dev"
-      ],
-      "checked": 1,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "?? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:48:59.922Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    },
-    {
-      "at": "2026-12-31T04:57:22.159Z",
-      "engine": "naver",
-      "hosts": [
-        "test-deploy-66j.pages.dev",
-        "test-deploy.pages.dev"
-      ],
-      "checked": 1,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "?? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:57:22.156Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    }
-  ]
+  "rankHistory": []
 }

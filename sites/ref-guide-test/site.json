@@ -209,8 +209,8 @@
     }
   },
   "brief": {
-    "tone": "???? ??? ???",
-    "industry": "????�?????? ??",
+    "tone": "",
+    "industry": "",
     "template": "landing",
     "referenceUrls": [
       "https://micropay24info.pages.dev",
@@ -218,11 +218,13 @@
       "https://googlecontents24.pages.dev",
       "https://appstorecontents24.pages.dev"
     ],
-    "name": "???? ??",
+    "name": "소액결제·콘텐츠이용료 현금화 절차 안내 | 24시 바로",
     "keywords": [
-      "???? ???",
-      "?????? ???",
-      "???? ?? ??"
+      "콘텐츠이용료 현금화",
+      "정보이용료 현금화",
+      "소액결제 한도 확인",
+      "콘텐츠이용료 한도",
+      "수수료 상담"
     ],
     "language": "ko",
     "provider": "netlify",
@@ -303,69 +305,35 @@
   },
   "keywords": [
     {
-      "keyword": "???? ???",
+      "keyword": "콘텐츠이용료 현금화",
       "priority": "normal",
       "required": false
     },
     {
-      "keyword": "?????? ???",
+      "keyword": "정보이용료 현금화",
       "priority": "normal",
       "required": false
     },
     {
-      "keyword": "???? ?? ??",
+      "keyword": "소액결제 한도 확인",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "콘텐츠이용료 한도",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "수수료 상담",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "소액결제 현금화",
       "priority": "normal",
       "required": false
     }
   ],
-  "rankHistory": [
-    {
-      "at": "2026-12-31T04:57:02.319Z",
-      "engine": "naver",
-      "hosts": [
-        "ref-guide-test.netlify.app"
-      ],
-      "checked": 3,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "???? ???",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 22,
-          "checkedAt": "2026-12-31T04:56:58.606Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "?????? ???",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:57:00.445Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "???? ?? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:57:02.317Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    }
-  ]
+  "rankHistory": []
 }

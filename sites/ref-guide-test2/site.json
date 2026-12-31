@@ -181,17 +181,27 @@
   "template": "landing",
   "keywords": [
     {
-      "keyword": "???? ???",
+      "keyword": "콘텐츠이용료 현금화",
       "priority": "normal",
       "required": false
     },
     {
-      "keyword": "?????? ???",
+      "keyword": "정보이용료 한도 확인",
       "priority": "normal",
       "required": false
     },
     {
-      "keyword": "???? ?? ??",
+      "keyword": "휴대폰 소액결제 한도",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "통신사별 결제 한도",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "소액결제 현금화",
       "priority": "normal",
       "required": false
     }
@@ -213,14 +223,15 @@
     }
   },
   "brief": {
-    "name": "???? ??",
-    "industry": "????�?????? ??",
+    "name": "모바일 결제 한도 길잡이 – 소액결제·콘텐츠이용료 안내",
+    "industry": "",
     "keywords": [
-      "???? ???",
-      "?????? ???",
-      "???? ?? ??"
+      "콘텐츠이용료 현금화",
+      "정보이용료 한도 확인",
+      "휴대폰 소액결제 한도",
+      "통신사별 결제 한도"
     ],
-    "tone": "???? ??? ???",
+    "tone": "",
     "language": "ko",
     "pages": 3,
     "provider": "netlify",
@@ -474,102 +485,5 @@
       "consoleErrors": []
     }
   },
-  "rankHistory": [
-    {
-      "at": "2026-12-31T04:34:51.843Z",
-      "engine": "naver",
-      "hosts": [
-        "ref-guide-test2.netlify.app"
-      ],
-      "checked": 3,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "???? ???",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 22,
-          "checkedAt": "2026-12-31T04:34:48.180Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "?????? ???",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:34:49.999Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "???? ?? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:34:51.840Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    },
-    {
-      "at": "2026-12-31T04:57:10.301Z",
-      "engine": "naver",
-      "hosts": [
-        "ref-guide-test2.netlify.app"
-      ],
-      "checked": 3,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "???? ???",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 22,
-          "checkedAt": "2026-12-31T04:57:06.806Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "?????? ???",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:57:08.506Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "???? ?? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:57:10.299Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    }
-  ]
+  "rankHistory": []
 }

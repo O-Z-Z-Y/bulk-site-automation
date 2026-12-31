@@ -142,13 +142,16 @@
     }
   },
   "brief": {
-    "name": "?? ??? ??",
-    "industry": "??/??",
+    "name": "부산 펜션 | 오션뷰 독채 펜션 객실·예약 안내",
+    "industry": "",
     "keywords": [
-      "??? ??",
-      "?? ??? ??"
+      "부산 오션뷰 펜션",
+      "부산 독채 펜션",
+      "해운대 근처 펜션",
+      "송정 바다 펜션",
+      "부산 가족 펜션"
     ],
-    "tone": "???? ????",
+    "tone": "",
     "pages": 2
   },
   "createdAt": "2026-12-31T03:24:57.671Z",
@@ -320,88 +323,35 @@
       "consoleErrors": []
     }
   },
-  "rankHistory": [
-    {
-      "at": "2026-12-31T03:25:34.733Z",
-      "engine": "naver",
-      "hosts": [
-        "busan-pension.netlify.app"
-      ],
-      "checked": 2,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "??? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T03:25:32.863Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "?? ??? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T03:25:34.731Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    },
-    {
-      "at": "2026-12-31T04:33:49.221Z",
-      "engine": "naver",
-      "hosts": [
-        "busan-pension.netlify.app"
-      ],
-      "checked": 2,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "??? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:33:47.355Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "?? ??? ??",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2026-12-31T04:33:49.218Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    }
-  ],
+  "rankHistory": [],
   "keywords": [
     {
-      "keyword": "??? ??",
+      "keyword": "부산 오션뷰 펜션",
       "priority": "normal",
       "required": false
     },
     {
-      "keyword": "?? ??? ??",
+      "keyword": "부산 독채 펜션",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "해운대 근처 펜션",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "송정 바다 펜션",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "부산 가족 펜션",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "부산 펜션",
       "priority": "normal",
       "required": false
     }

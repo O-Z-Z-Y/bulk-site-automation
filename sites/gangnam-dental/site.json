@@ -141,13 +141,15 @@
     }
   },
   "brief": {
-    "name": "?? ??? ??",
-    "industry": "??",
+    "name": "강남 치과 | 임플란트·교정 상담",
+    "industry": "",
     "keywords": [
-      "?? ????",
-      "???? ??? ?"
+      "강남역 치과",
+      "강남 임플란트",
+      "강남 교정치과",
+      "야간 진료 치과"
     ],
-    "tone": "???? ????",
+    "tone": "",
     "pages": 2
   },
   "createdAt": "2026-12-31T02:32:09.586Z",
@@ -172,12 +174,27 @@
   },
   "keywords": [
     {
-      "keyword": "?? ????",
+      "keyword": "강남역 치과",
       "priority": "normal",
       "required": false
     },
     {
-      "keyword": "???? ??? ?",
+      "keyword": "강남 임플란트",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "강남 교정치과",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "야간 진료 치과",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "강남 치과",
       "priority": "normal",
       "required": false
     }
