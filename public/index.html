@@ -204,6 +204,7 @@
           <input id="accNewPass" placeholder="닷홈: FTP 비밀번호 (선택)" type="password" style="padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;width:170px;" />
           <label style="font-size:12px;color:var(--muted)"><input id="accNewDefault" type="checkbox" /> 기본 계정</label>
           <button id="accNewSave" class="primary" style="padding:7px 12px;">저장</button>
+          <button id="accNewAuto" style="padding:7px 12px;" title="가상이메일 가입 → 인증 → API 토큰 발급까지 자동 시도">자동 생성 (가입+토큰)</button>
         </div>
       </details>
       <h4 style="margin:16px 0 6px;font-size:13px;color:var(--muted)">네이버 서치어드바이저 계정</h4>
@@ -795,6 +796,20 @@ import { setupDashboard } from '/public/dashboard.js?v=3';
       addLog('배포 계정 추가: ' + label, 'ok');
       await loadAccounts();
     } catch (e) { addLog('배포 계정 저장 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+  $('accNewAuto').onclick = async () => {
+    try {
+      const provider = $('accNewProvider').value;
+      const label = $('accNewLabel').value.trim() || undefined;
+      if (!confirm(`${provider} 계정을 가상이메일+캡차로 자동 생성(가입→토큰)합니다.\n계속할까요?`)) return;
+      $('accNewAuto').disabled = true; $('accNewAuto').textContent = '생성 중…';
+      addLog(`배포 계정 자동 생성 시작: ${provider}`);
+      const r = await api('/accounts/create', { method: 'POST', body: JSON.stringify({ provider, label, isDefault: $('accNewDefault').checked, wait: true, timeoutMs: 300000 }) });
+      const res = r.result || {};
+      addLog(`계정 생성: ${res.email} | 가입 ${res.signup?.ok ? 'OK' : '실패'} | 토큰 ${res.token?.issued ? '발급(' + res.token.masked + ')' : '미발급(' + (res.token?.note || '') + ')'}`, res.token?.issued ? 'ok' : 'err');
+      await loadAccounts();
+    } catch (e) { addLog('배포 계정 자동 생성 실패: ' + e.message, 'err'); alert(e.message); }
+    finally { $('accNewAuto').disabled = false; $('accNewAuto').textContent = '자동 생성 (가입+토큰)'; }
   };
   // ---------- 이슈 트래킹 ----------
   const sevColor = { critical: 'bad', high: 'bad', medium: 'warn', low: '' };

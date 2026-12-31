@@ -1,4 +1,4 @@
-﻿/**
+/**
  * 로컬 오케스트레이터 API 서버 (의존성 없이 node:http)
  *  - 팀 에이전트/봇/CI 어디서든 호출 가능
  *  - Authorization: Bearer <API_TOKEN>
@@ -47,6 +47,7 @@ import { generateFingerprint, getSiteFingerprint, regenerateFingerprint, FINGERP
 import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
 import { listAccounts, upsertAccount, deleteAccount, setDefaultAccount, assignSiteAccount, accountSummaries, PROVIDER_CRED_FIELDS } from './accounts.js';
+import { createDeployAccount } from './accountcreate.js';
 import { createAddress, listMessages, waitForVerification, emailConfigured, activeEmailProvider, extractAuth } from './emailbox.js';
 
 const PORT = Number(cfg('PORT', '8787'));
@@ -442,6 +443,13 @@ const server = http.createServer(async (req, res) => {
           if (body.action === 'assign' || body.action === 'set') return json(res, 200, assignSiteAccount(body.slug, body.accountId || ''));
           return json(res, 201, upsertAccount(body));
         } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
+      }
+      if (req.method === 'POST' && ui === '/accounts/create') {
+        const body = await readBody(req);
+        const task = queue.enqueue({ type: 'account-create', payload: { provider: body.provider, label: body.label, email: body.email, password: body.password, isDefault: Boolean(body.isDefault) }, priority: 1 });
+        if (body.wait === false) return json(res, 202, { task: task.id });
+        const done = await waitForTask(task.id, body.timeoutMs || 300000);
+        return json(res, done.status === 'done' ? 200 : 500, done);
       }
       if (req.method === 'GET' && ui === '/sheets/status') return json(res, 200, await sheetStatus());
       if (req.method === 'GET' && ui === '/settings') return json(res, 200, getSettings());
@@ -934,6 +942,13 @@ const server = http.createServer(async (req, res) => {
         if (body.action === 'assign' || body.action === 'set') return json(res, 200, assignSiteAccount(body.slug, body.accountId || ''));
         return json(res, 201, upsertAccount(body));
       } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
+    }
+    if (req.method === 'POST' && pathname === '/api/accounts/create') {
+      const body = await readBody(req);
+      const task = queue.enqueue({ type: 'account-create', payload: { provider: body.provider, label: body.label, email: body.email, password: body.password, isDefault: Boolean(body.isDefault) }, priority: 1 });
+      if (body.wait === false) return json(res, 202, { task: task.id });
+      const done = await waitForTask(task.id, body.timeoutMs || 300000);
+      return json(res, done.status === 'done' ? 200 : 500, done);
     }
     if (req.method === 'GET' && pathname === '/api/email/status') {
       return json(res, 200, { provider: activeEmailProvider(), configured: emailConfigured() });

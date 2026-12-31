@@ -22,6 +22,7 @@ import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
 import { signup } from './signup.js';
 import { verifyBeforeDeploy, inspectAfterDeploy, startPreview, stopPreview } from './preview.js';
+import { createDeployAccount } from './accountcreate.js';
 
 const CONCURRENCY = Number(process.env.MAX_CONCURRENCY || 4);
 export const queue = new TaskQueue({ concurrency: CONCURRENCY });
@@ -181,6 +182,10 @@ queue.setHandler(async (task) => {
     case 'inspect': {
       const { slug, createIssues = true } = task.payload || {};
       return inspectAfterDeploy(slug, { createIssues });
+    }
+    case 'account-create': {
+      const { provider, label, email, password, isDefault } = task.payload || {};
+      return createDeployAccount({ provider, label, email, password, isDefault });
     }
     case 'deploy-all': {
       const { provider, slugs } = task.payload;
