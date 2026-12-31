@@ -1,0 +1,170 @@
+/**
+ * 6단계: 검색/애널리틱스 등록
+ *  - 네이버 서치어드바이저: 소유확인 메타태그 기반 등록 + 사이트맵 제출
+ *  - Google Search Console: 사이트맵 제출(서비스 계정이 속성에 권한이 있을 때)
+ *  - GA4: 측정 ID를 사이트에 자동 주입(빌더에서 처리) + Data API 접근 확인
+ *
+ * 환경변수:
+ *   NAVER_SA_ACCESS_LICENSE   : 서치어드바이저 "Open API" 액세스 라이선스
+ *   NAVER_SA_SECRET_KEY       : 서치어드바이저 Open API 비밀키
+ *   NAVER_SA_SITE_ID          : 사이트별 지정이 없을 때 기본 사이트 ID (예: example.com)
+ *   GA4_MEASUREMENT_ID        : G-XXXXXXXXXX (빌더가 모든 페이지에 주입)
+ *   GA4_PROPERTY_ID           : Data API용 속성 ID (숫자, 예: 123456789)
+ */
+import { cfg } from './env.js';
+import { log } from './logger.js';
+import { createIssue } from './issues.js';
+
+const NAVER_SA_BASE = 'https://www.searchadvisor.naver.com/api';
+
+export function naverConfigured() {
+  return Boolean(cfg('NAVER_SA_ACCESS_LICENSE') && cfg('NAVER_SA_SECRET_KEY'));
+}
+
+export function ga4Configured() {
+  return Boolean(cfg('GA4_MEASUREMENT_ID'));
+}
+
+/** 사이트별 소유확인 코드 (site.json 의 naverVerificationCode 우선) */
+export function naverVerificationCode(site) {
+  if (site?.naverVerificationCode) return site.naverVerificationCode;
+  // 안정적인 해시 기반 코드 (사이트당 1회 생성 후 site.json에 저장 권장)
+  return null;
+}
+
+async function naverFetch(route, opts = {}) {
+  if (!naverConfigured()) throw new Error('NAVER_SA_ACCESS_LICENSE / NAVER_SA_SECRET_KEY 가 필요합니다.');
+  const headers = {
+    'X-Naver-Client-Id': cfg('NAVER_SA_ACCESS_LICENSE'),
+    'X-Naver-Client-Secret': cfg('NAVER_SA_SECRET_KEY'),
+    ...(opts.headers || {}),
+  };
+  const res = await fetch(`${NAVER_SA_BASE}${route}`, { ...opts, headers });
+  const text = await res.text();
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    data = { raw: text };
+  }
+  if (!res.ok) {
+    const err = new Error(`Naver Search Advisor ${res.status}: ${data?.message || text.slice(0, 400)}`);
+    err.status = res.status;
+    err.data = data;
+    throw err;
+  }
+  return data;
+}
+
+/**
+ * 네이버 서치어드바이저 등록
+ *  - siteId 예: "example.com" 또는 "https://example.com"
+ *  - 소유확인 메타태그가 배포된 상태여야 등록이 성공한다.
+ */
+export async function registerNaverSearchAdvisor({ siteId, url, verify, sitemap = '/sitemap.xml' }) {
+  const result = { siteId, registered: false, verified: false, sitemapOk: false, detail: null };
+  if (!naverConfigured()) {
+    result.detail = 'NAVER_SA_ACCESS_LICENSE/SECRET 미설정';
+    return result;
+  }
+  try {
+    const site = siteId || cfg('NAVER_SA_SITE_ID') || new URL(url).hostname;
+    result.siteId = site;
+
+    // 1) 소유확인(검증) — 사용 중인 코드
+    if (verify) {
+      const v = await naverFetch(`/site/verify?site=${encodeURIComponent(site)}&verification_code=${encodeURIComponent(verify)}`, {
+        method: 'GET',
+      });
+      result.detail = v;
+      result.verified = v?.result?.verified !== false;
+    }
+
+    // 2) 사이트 등록
+    const reg = await naverFetch('/site', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ site, url: url || `https://${site}`, sitemap: sitemap?.startsWith('http') ? sitemap : `https://${site.replace(/^https?:\/\//, '')}${sitemap || '/sitemap.xml'}` }),
+    });
+    result.registered = reg?.result?.registered !== false;
+    result.detail = reg;
+
+    // 3) 사이트맵 제출
+    try {
+      const sm = await naverFetch('/site/sitemap', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ site, url: sitemap?.startsWith('http') ? sitemap : `https://${site.replace(/^https?:\/\//, '')}${sitemap || '/sitemap.xml'}` }),
+      });
+      result.sitemapOk = sm?.result?.submitted !== false;
+    } catch (e) {
+      result.sitemapError = String(e.message || e);
+    }
+  } catch (e) {
+    result.detail = { error: String(e.message || e) };
+    log.warn('네이버 서치어드바이저 등록 실패', { error: String(e.message || e) });
+  }
+  return result;
+}
+
+/** Google Search Console 사이트맵 제출 (서비스 계정이 속성 편집자 권한 필요) */
+export async function submitGscSitemap({ siteUrl, sitemapUrl }) {
+  const { getGoogleToken, loadServiceAccount } = await import('./sheets.js');
+  const sa = loadServiceAccount();
+  if (!sa) return { skipped: 'GOOGLE_SERVICE_ACCOUNT 미설정' };
+  const token = await getGoogleToken(sa);
+  const site = siteUrl; // https://example.com/ 형식(sc-domain) 또는 https://example.com/
+  const sm = sitemapUrl || `${siteUrl.replace(/\/$/, '')}/sitemap.xml`;
+  const res = await fetch(
+    `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}/sitemaps/${encodeURIComponent(sm)}`,
+    { method: 'PUT', headers: { Authorization: `Bearer ${token}` } }
+  );
+  if (!res.ok) return { ok: false, status: res.status, error: (await res.text()).slice(0, 300) };
+  return { ok: true, site, sitemap: sm };
+}
+
+/** GA4 설정 상태 확인 (측정 ID만 있고 Data API는 선택) */
+export function ga4Status() {
+  return {
+    configured: ga4Configured(),
+    measurementId: cfg('GA4_MEASUREMENT_ID'),
+    propertyId: cfg('GA4_PROPERTY_ID') || null,
+  };
+}
+
+/**
+ * 전체 등록 파이프라인
+ * @param {object} site 사이트 매니페스트 (slug, baseUrl, customDomain, deploy.result.url, naverVerificationCode)
+ */
+export async function registerAll(site) {
+  const url = site.deploy?.result?.url || site.baseUrl || site.customDomain || '';
+  const siteId = site.naverSiteId || (url ? new URL(url).hostname : site.slug);
+
+  const naver = await registerNaverSearchAdvisor({
+    siteId,
+    url,
+    verify: site.naverVerificationCode,
+  });
+  if (naver.detail && !naver.registered) {
+    createIssue({
+      slug: site.slug,
+      source: 'register',
+      severity: 'medium',
+      title: '네이버 서치어드바이저 등록 실패',
+      detail: JSON.stringify(naver.detail).slice(0, 1500),
+      dedupeKey: `register:${site.slug}:naver`,
+    });
+  }
+
+  let gsc = null;
+  if (url && site.enableGsc !== false) {
+    try {
+      gsc = await submitGscSitemap({ siteUrl: url.endsWith('/') ? url : url + '/', sitemapUrl: `${url.replace(/\/$/, '')}/sitemap.xml` });
+    } catch (e) {
+      gsc = { ok: false, error: String(e.message || e) };
+    }
+  }
+
+  const ga4 = ga4Status();
+  return { url, siteId, naver, gsc, ga4 };
+}

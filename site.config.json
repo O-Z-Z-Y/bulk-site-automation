@@ -1,0 +1,43 @@
+{
+  "sites": [
+    {
+      "slug": "seoul-plumbing",
+      "provider": "cloudflare-pages",
+      "brief": {
+        "name": "서울 배관 24시",
+        "industry": "배관/누수 수리",
+        "keywords": ["서울 누수 수리", "강남 배관 막힘", "24시 출장 배관"],
+        "tone": "신뢰감 있고 간결한",
+        "language": "ko",
+        "pages": 3,
+        "domain": ""
+      }
+    },
+    {
+      "slug": "gangnam-dental",
+      "provider": "netlify",
+      "brief": {
+        "name": "강남 화이트 치과",
+        "industry": "치과",
+        "keywords": ["강남 임플란트", "치아교정 잘하는 곳", "화이트 치과"],
+        "tone": "친절하고 전문적인",
+        "language": "ko",
+        "pages": 3,
+        "domain": ""
+      }
+    },
+    {
+      "slug": "busan-pension",
+      "provider": "dothome",
+      "brief": {
+        "name": "부산 해운대 펜션",
+        "industry": "펜션/숙박",
+        "keywords": ["해운대 펜션", "부산 바다뷰 숙소", "해운대 가성비 펜션"],
+        "tone": "따뜻하고 감성적인",
+        "language": "ko",
+        "pages": 3,
+        "domain": ""
+      }
+    }
+  ]
+}

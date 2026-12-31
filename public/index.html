@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>대량배포 작업 모니터</title>
+<style>
+  :root {
+    --bg: #0b1220; --panel: #111a2e; --panel2: #16213a; --line: #22304d;
+    --ink: #e6edf8; --muted: #8ea0bf; --accent: #3b82f6; --accent2: #22d3ee;
+    --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444; --idle: #64748b;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans KR", sans-serif; font-size: 14px; }
+  /* ---------- 커스텀 스크롤바 (다크 테마) ---------- */
+  * { scrollbar-width: thin; scrollbar-color: #2f3f5f var(--bg); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #2a3a57; border-radius: 999px; border: 2px solid var(--bg); }
+  ::-webkit-scrollbar-thumb:hover { background: #3d5b8c; }
+  ::-webkit-scrollbar-corner { background: transparent; }
+  .tbl-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
+  .tbl-wrap::-webkit-scrollbar-thumb { background: #33486b; border: 2px solid transparent; background-clip: padding-box; }
+  .tbl-wrap::-webkit-scrollbar-thumb:hover { background: #4a6fa5; background-clip: padding-box; }
+  .logs::-webkit-scrollbar { width: 8px; }
+  header { display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 10; }
+  header { flex-wrap: wrap; row-gap: 8px; }
+  header h1, header .pill, header button, header .dot { white-space: nowrap; flex-shrink: 0; }
+  header .pill { white-space: nowrap; }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: -0.02em; }
+  header .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--idle); }
+  header .dot.on { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  header .dot.off { background: var(--danger); }
+  header .spacer { flex: 1; }
+  header .pill { font-size: 12px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+  button { background: var(--panel2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 13px; }
+  button:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  main { max-width: 1360px; margin: 0 auto; padding: 18px 22px 60px; }
+  .grid { display: grid; gap: 14px; }
+  .kpis { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+  .kpi .label { color: var(--muted); font-size: 12px; }
+  .kpi .val { font-size: 26px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi.run .val { color: var(--accent2); }
+  .kpi.done .val { color: var(--ok); }
+  .kpi.fail .val { color: var(--danger); }
+  .kpi.wait .val { color: var(--warn); }
+  .row { display: grid; grid-template-columns: 1.35fr 1fr; gap: 14px; margin-top: 14px; }
+  /* 같은 행의 카드 높이를 서로 맞추고, 내용이 적은 쪽 카드가 억지로 늘어나지 않게 */
+  .row { align-items: start; }
+  .row > .card { display: flex; flex-direction: column; min-height: 0; }
+  .row > .card .tbl-wrap { flex: 1 1 auto; min-height: 0; }
+  /* 작업 큐: 행이 적어도 카드 자체는 컴팩트하게 (공간 낭비 방지) */
+  #queueTable tbody tr:last-child td { border-bottom: 0; }
+  .row > .card:has(#queueTable) { align-self: start; }
+  /* 큐 표는 행 수만큼 자연스러운 높이(최대 60vh) — 빈 공간/잘림 방지 */
+  .row > .card:has(#queueTable) .tbl-wrap { max-height: 60vh; }
+  .row > .card:has(#queueTable) .tbl-wrap:not(:has(tbody tr:nth-child(10))) { max-height: none; }
+  /* 사이트 카드도 높이를 제한하고 내부 스크롤 */
+  #sitesBody { max-height: 60vh; overflow-y: auto; }
+  /* 모니터링/로그 카드는 내용만큼만 */
+  .row > .card:has(#monBody) .tbl-wrap { max-height: 46vh; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .card h2 { font-size: 13.5px; margin: 0; padding: 11px 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; font-weight: 700; }
+  .card h2 small { color: var(--muted); font-weight: 500; }
+  .card h2 .right { margin-left: auto; display: flex; gap: 6px; }
+  .body-pad { padding: 12px 14px; }
+  .tbl-wrap { max-height: 460px; overflow-y: auto; overflow-x: hidden; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  th { position: sticky; top: 0; background: var(--panel2); color: var(--muted); font-weight: 600; z-index: 1; }
+  /* 고정 레이아웃: 카드 폭에 맞춰 컬럼 폭 지정 (가로 스크롤 없음, 긴 내용은 말줄임) */
+  #queueTable th:nth-child(1), #queueTable td:nth-child(1) { width: 68px; }
+  #queueTable th:nth-child(2), #queueTable td:nth-child(2) { width: 74px; }
+  #queueTable th:nth-child(3), #queueTable td:nth-child(3) { width: 15%; }
+  #queueTable th:nth-child(4), #queueTable td:nth-child(4) { width: 24%; }
+  #queueTable th:nth-child(5), #queueTable td:nth-child(5) { width: 96px; }
+  #queueTable th:nth-child(6), #queueTable td:nth-child(6) { width: 62px; }
+  #queueTable th:nth-child(7), #queueTable td:nth-child(7) { width: auto; }
+  td.wrap { white-space: nowrap; word-break: normal; }
+  /* 행 높이 일정하게 */
+  #queueTable tbody tr { height: 36px; }
+  #queueTable tbody td { height: 36px; padding: 0 8px; line-height: 36px; }
+  #queueTable tbody td .st { vertical-align: middle; }
+  tr:hover td { background: rgba(59,130,246,.06); }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 12px; padding: 2px 8px; border-radius: 999px; }
+  .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .st.queued { color: var(--warn); background: rgba(245,158,11,.12); }
+  .st.running { color: var(--accent2); background: rgba(34,211,238,.12); }
+  .st.done { color: var(--ok); background: rgba(34,197,94,.12); }
+  .st.failed { color: var(--danger); background: rgba(239,68,68,.12); }
+  .mono { font-family: var(--mono); font-size: 11.8px; color: var(--muted); }
+  .bar { height: 6px; background: var(--panel2); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); width: 0%; transition: width .4s; }
+  .site { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--panel2); }
+  .site + .site { margin-top: 9px; }
+  .site .top { display: flex; align-items: center; gap: 8px; }
+  .site .top b { font-size: 13.5px; }
+  .site .top .prov { font-size: 11px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+  .site .meta { color: var(--muted); font-size: 12px; margin-top: 5px; }
+  .site a { color: var(--accent2); text-decoration: none; }
+  .site a:hover { text-decoration: underline; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip { font-size: 11px; border-radius: 999px; padding: 2px 8px; border: 1px solid var(--line); color: var(--muted); background: var(--panel); }
+  .chip.ok { color: var(--ok); border-color: rgba(34,197,94,.4); }
+  .chip.bad { color: var(--danger); border-color: rgba(239,68,68,.4); }
+  .chip.warn { color: var(--warn); border-color: rgba(245,158,11,.4); }
+  .empty { color: var(--muted); padding: 18px; text-align: center; font-size: 12.8px; }
+  .logs { max-height: 230px; overflow: auto; font-family: var(--mono); font-size: 11.8px; }
+  .logs .log { display: flex; gap: 8px; padding: 5px 14px; border-bottom: 1px dashed var(--line); }
+  .logs .log .t { color: var(--muted); flex: none; }
+  .logs .log.err { color: #fca5a5; }
+  .logs .log.ok { color: #86efac; }
+  .envs { display: flex; flex-wrap: wrap; gap: 6px; padding: 11px 14px; }
+  .env { font-size: 11.5px; border-radius: 7px; padding: 3px 8px; border: 1px solid var(--line); color: var(--muted); }
+  .env.ok { color: var(--ok); border-color: rgba(34,197,94,.35); }
+  .env.no { color: var(--muted); opacity: .7; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(4,8,18,.72); display: none; align-items: center; justify-content: center; z-index: 50; }
+  .modal-bg.show { display: flex; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; width: min(640px, 92vw); padding: 18px 20px; }
+  .modal h3 { margin: 0 0 10px; }
+  .modal textarea { width: 100%; min-height: 170px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-family: var(--mono); font-size: 12px; }
+  .modal .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .login { position: fixed; inset: 0; background: var(--bg); display: none; align-items: center; justify-content: center; z-index: 60; }
+  .login.show { display: flex; }
+  .login .box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; width: 340px; }
+  .login input { width: 100%; margin: 10px 0; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  @media (max-width: 1000px) { .kpis { grid-template-columns: repeat(3, 1fr); } .row { grid-template-columns: 1fr; } }
+  /* ---------- 모바일: 큐 테이블을 카드 리스트로 ---------- */
+  @media (max-width: 640px) {
+    header { padding: 10px 12px; gap: 8px; }
+    header h1 { font-size: 15px; }
+    main { padding: 12px 10px 50px; }
+    .kpis { grid-template-columns: repeat(2, 1fr) !important; gap: 8px; }
+    .kpi { padding: 10px 12px; }
+    .kpi .val { font-size: 21px; }
+    .card h2 { font-size: 12.5px; padding: 9px 10px; }
+    .tbl-wrap { max-height: none; overflow: visible; }
+    #queueTable thead { display: none; }
+    #queueTable, #queueTable tbody, #queueTable tr, #queueTable td { display: block; width: 100% !important; }
+    #queueTable { table-layout: auto; }
+    #queueTable tbody tr { height: auto; border: 1px solid var(--line); border-radius: 10px; margin: 8px 10px; padding: 8px 10px; background: var(--panel2); }
+    #queueTable tbody td { height: auto; line-height: 1.5; padding: 3px 0; border: 0; white-space: normal; overflow: visible; text-overflow: clip; display: flex; gap: 8px; align-items: baseline; }
+    #queueTable tbody td::before { content: attr(data-label); flex: none; width: 64px; color: var(--muted); font-size: 11px; }
+    #queueTable tbody td[data-label="결과"] { display: block; }
+    #queueTable tbody td[data-label="결과"]::before { display: block; width: auto; margin-bottom: 2px; }
+    #queueTable tbody td.empty-cell { display: block; }
+    #queueTable tbody td.empty-cell::before { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="connDot"></span>
+  <h1>대량배포 작업 모니터</h1>
+  <span class="pill" id="lastUpdate">연결 중…</span>
+  <span class="spacer"></span>
+  <span class="pill" id="sseMode">SSE</span>
+  <button id="btnToken" title="API 토큰 설정">토큰</button>
+  <button id="btnSettings" title="환경설정 (.env)">환경설정</button>
+  <button id="btnAccounts" title="계정/등록 현황">계정 현황</button>
+  <button id="btnIssues" title="이슈 트래킹">이슈</button>
+  <button id="btnKeywords" title="타겟 키워드 · 노출 체크">키워드</button>
+  <button id="btnCards" title="카드뉴스 생성">카드뉴스</button>
+  <button id="btnRefs" title="1차 템플릿 레퍼런스">1차 레퍼런스</button>
+  <button id="btnRefresh">새로고침</button>
+  <button class="primary" id="btnMonitor">모니터링 실행</button>
+</header>
+
+<main>
+  <!-- KPI -->
+  <div class="grid kpis">
+    <div class="kpi"><div class="label">대기 (queued)</div><div class="val" id="kQueued">-</div></div>
+    <div class="kpi run"><div class="label">실행 중 (running)</div><div class="val" id="kRunning">-</div></div>
+    <div class="kpi done"><div class="label">완료 (done)</div><div class="val" id="kDone">-</div></div>
+    <div class="kpi fail"><div class="label">실패 (failed)</div><div class="val" id="kFailed">-</div></div>
+    <div class="kpi"><div class="label">사이트 수</div><div class="val" id="kSites">-</div></div>
+    <div class="kpi wait"><div class="label">모니터링 이상</div><div class="val" id="kMonitor">-</div></div>
+    <div class="kpi fail"><div class="label">열린 이슈</div><div class="val" id="kIssues">-</div></div>
+  </div>
+
+  <div class="row">
+    <!-- 작업 큐 -->
+    <div class="card">
+      <h2>
+        작업 큐 <small id="queueSub"></small>
+        <span class="right">
+          <button id="btnBulk" class="primary" style="padding:4px 10px;font-size:12px;">대량 등록</button>
+        </span>
+      </h2>
+      <div class="bar" style="margin:0 14px 10px;"><i id="progBar"></i></div>
+      <div class="tbl-wrap">
+        <table id="queueTable">
+          <thead><tr><th>상태</th><th>유형</th><th>사이트</th><th>진행</th><th>시작</th><th>경과</th><th>결과/오류</th></tr></thead>
+          <tbody id="queueBody"><tr><td colspan="7"><div class="empty">작업이 없습니다.</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 사이트 -->
+    <div class="card">
+      <h2>사이트 상태 <small id="sitesSub"></small>
+        <span class="right">
+          <button id="btnRefCollect" style="padding:4px 10px;font-size:12px;">레퍼런스</button>
+          <button id="btnTpl" style="padding:4px 10px;font-size:12px;">템플릿</button>
+          <button id="btnRevise" style="padding:4px 10px;font-size:12px;">본문 수정</button>
+        </span>
+      </h2>
+      <div class="body-pad" id="sitesBody"><div class="empty">사이트가 없습니다.</div></div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- 모니터링 -->
+    <div class="card">
+      <h2>모니터링 <small id="monSub"></small></h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>사이트</th><th>상태</th><th>HTTP</th><th>응답(ms)</th><th>title</th><th>sitemap</th><th>robots</th><th>GA4</th><th>이슈</th></tr></thead>
+          <tbody id="monBody"><tr><td colspan="9"><div class="empty">아직 모니터링 기록이 없습니다.</div></td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 로그/환경 -->
+    <div class="card">
+      <h2>이벤트 로그</h2>
+      <div class="logs" id="logs"><div class="empty">이벤트가 없습니다.</div></div>
+      <h2 style="border-top:1px solid var(--line);">환경 설정</h2>
+      <div class="envs" id="envs"></div>
+    </div>
+  </div>
+
+  <!-- 계정/등록 현황 (별도 뷰: 헤더 메뉴로 전환) -->
+  <div class="card" id="accountsView" style="display:none;">
+    <h2>계정 · 등록 현황 <small id="accSub"></small>
+      <span class="right"><button id="accClose" style="padding:4px 10px;font-size:12px;">← 대시보드로</button></span>
+    </h2>
+    <div class="body-pad">
+      <div id="accMissing"></div>
+      <div id="accSheets" style="margin-top:8px;"></div>
+      <div class="grid c2" style="margin-top:10px;">
+        <div>
+          <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">호스팅 계정</h4>
+          <div id="accProviders"></div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 6px;font-size:13px;color:var(--muted)">검색 · 분석 · 에이전트</h4>
+          <div id="accIntegrations"></div>
+        </div>
+      </div>
+      <h4 style="margin:16px 0 6px;font-size:13px;color:var(--muted)">사이트별 등록 상태</h4>
+      <div class="tbl-wrap" style="max-height:340px;">
+        <table>
+          <thead><tr><th>사이트</th><th>호스팅</th><th>배포 URL / 프로젝트</th><th>네이버</th><th>GA4</th><th>등록 시각</th></tr></thead>
+          <tbody id="accSites"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 이슈 트래킹 모달 -->
+<div class="modal-bg" id="issModal">
+  <div class="modal" style="width:min(1080px,95vw);max-height:88vh;overflow:auto;">
+    <h3>이슈 트래킹 <small class="hint" id="issSub" style="font-weight:400;"></small></h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <select id="issFilter" style="padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;">
+        <option value="">전체</option>
+        <option value="open">open</option>
+        <option value="in_progress">in_progress</option>
+        <option value="resolved">resolved</option>
+      </select>
+      <input id="issTitle" placeholder="수동 이슈 제목 (예: ooo 사이트 카피 검수 필요)" style="flex:1;min-width:200px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;" />
+      <input id="issSlugInput" placeholder="slug(선택)" style="width:140px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;" />
+      <button id="issCreate" class="primary" style="padding:8px 12px;">이슈 등록</button>
+      <button id="issRespondAll" style="padding:8px 12px;" title="열린 이슈 전체를 에이전트 팀으로 해결">열린 이슈 전체 자동 해결</button>
+    </div>
+    <div class="tbl-wrap" style="max-height:60vh;">
+      <table>
+        <thead><tr><th>ID</th><th>상태</th><th>심각도</th><th>사이트</th><th>출처</th><th>제목</th><th>발생</th><th>최근</th><th>작업</th></tr></thead>
+        <tbody id="issBody"><tr><td colspan="9"><div class="empty">이슈가 없습니다.</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="actions"><button id="issClose">닫기</button></div>
+  </div>
+</div>
+
+<!-- 타겟 키워드 모달 -->
+<div class="modal-bg" id="kwModal">
+  <div class="modal" style="width:min(1000px,95vw);max-height:88vh;overflow:auto;">
+    <h3>타겟 키워드 · 노출 체크 <small class="hint" id="kwSub" style="font-weight:400;"></small></h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <select id="kwSlug" style="padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;"></select>
+      <input id="kwInput" placeholder="키워드 (예: 서울 누수 수리)" style="flex:1;min-width:200px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;" />
+      <button id="kwAdd" class="primary" style="padding:8px 12px;">추가</button>
+      <button id="kwSet" style="padding:8px 12px;" title="입력값(쉼표 구분)으로 키워드 목록 전체를 설정">목록 설정</button>
+      <button id="kwCheck" style="padding:8px 12px;">노출 체크 (네이버)</button>
+    </div>
+    <div class="tbl-wrap" style="max-height:55vh;">
+      <table>
+        <thead><tr><th>키워드</th><th>필수</th><th>엔진</th><th>순위</th><th>노출</th><th>URL</th><th>체크 시각</th><th>작업</th></tr></thead>
+        <tbody id="kwBody"><tr><td colspan="8"><div class="empty">키워드가 없습니다.</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="actions"><button id="kwClose">닫기</button></div>
+  </div>
+</div>
+
+<!-- 카드뉴스 모달 -->
+<div class="modal-bg" id="cardsModal">
+  <div class="modal" style="width:min(900px,95vw);max-height:88vh;overflow:auto;">
+    <h3>카드뉴스 <small class="hint" id="cardsSub" style="font-weight:400;"></small></h3>
+    <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+      <select id="cardSlug" style="padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;"></select>
+      <input id="cardTopic" placeholder="주제 (예: 겨울철 배관 동파 예방 5가지)" style="flex:1;min-width:200px;padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;" />
+      <select id="cardStyle" style="padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;">
+        <option value="bold">bold</option><option value="clean">clean</option><option value="warm">warm</option><option value="green">green</option>
+      </select>
+      <input id="cardCount" type="number" value="5" min="3" max="10" style="width:70px;padding:8px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;" />
+      <button id="cardCreate" class="primary" style="padding:8px 12px;">카드뉴스 생성</button>
+    </div>
+    <div class="tbl-wrap" style="max-height:50vh;">
+      <table>
+        <thead><tr><th>이름</th><th>제목</th><th>스타일</th><th>장수</th><th>생성</th></tr></thead>
+        <tbody id="cardsBody"><tr><td colspan="5"><div class="empty">카드뉴스가 없습니다.</div></td></tr></tbody>
+      </table>
+    </div>
+    <div class="actions"><button id="cardsClose">닫기</button></div>
+  </div>
+</div>
+
+<!-- 1차 레퍼런스 모달 -->
+<div class="modal-bg" id="refsModal">
+  <div class="modal" style="width:min(900px,95vw);max-height:88vh;overflow:auto;">
+    <h3>1차 템플릿 레퍼런스 <small class="hint" id="refsSub" style="font-weight:400;"></small></h3>
+    <div class="body-pad" id="refsBody" style="padding:0;"><div class="empty">수집 기록이 없습니다.</div></div>
+    <div class="actions" style="justify-content:space-between;">
+      <button id="refsCollect">추가 수집</button>
+      <button id="refsClose">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 환경설정 모달 -->
+<div class="modal-bg" id="settingsModal">
+  <div class="modal" style="width:min(760px,94vw);max-height:88vh;overflow:auto;">
+    <h3>환경설정 <span class="hint" id="settingsFile" style="font-weight:400;"></span></h3>
+    <p class="hint">값을 바꾸고 <b>저장</b>을 누르면 서버의 <code>.env</code>에 반영되고 즉시 적용됩니다(재시작 불필요). 비밀값은 마스킹되어 표시되며, 변경하지 않으면 그대로 유지됩니다.</p>
+    <div id="settingsBody" style="margin-top:10px;"></div>
+    <div class="actions" style="justify-content:space-between;position:sticky;bottom:0;background:var(--panel);padding-top:10px;">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="settingsTest" class="primary">연결 테스트</button>
+        <span id="settingsTestResult" class="hint"></span>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="settingsClose">닫기</button>
+        <button id="settingsSave" class="primary">저장</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 토큰 모달 -->
+<div class="modal-bg" id="tokenModal">
+  <div class="modal">
+    <h3>API 토큰</h3>
+    <p class="hint">서버의 <code>API_TOKEN</code> 값을 입력하세요. 브라우저에만 저장됩니다. (비어 있으면 서버가 인증 없이 동작 중)</p>
+    <input id="tokenInput" type="password" placeholder="API_TOKEN" style="width:100%;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:8px 0;" />
+    <div class="actions">
+      <button id="tokenClear">지우기</button>
+      <button class="primary" id="tokenSave">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 대량 등록 모달 -->
+<div class="modal-bg" id="bulkModal">
+  <div class="modal">
+    <h3>대량 등록 (pipeline 작업)</h3>
+    <p class="hint">JSON 배열 또는 <code>{ "sites": [...] }</code> 형식. 각 항목: <code>{ "slug": "...", "provider": "...", "brief": { "name": "...", "keywords": [...] } }</code></p>
+    <textarea id="bulkInput" placeholder='{"provider":"cloudflare-pages","sites":[{"slug":"site-a","brief":{"name":"A 업체","industry":"카페","keywords":["강남 카페"],"pages":2}}]}'></textarea>
+    <div class="actions">
+      <button id="bulkCancel">취소</button>
+      <button class="primary" id="bulkSend">큐에 등록</button>
+    </div>
+  </div>
+</div>
+
+<!-- 로그인 (API_TOKEN이 있으면 UI 프록시 대신 /api 사용 시) -->
+<!-- 본문 수정 모달 -->
+<div class="modal-bg" id="reviseModal">
+  <div class="modal">
+    <h3>본문 수정 (revise)</h3>
+    <p class="hint">LLM이 지시대로 본문을 수정 → 빌드 → (배포 중이면) 재배포합니다.</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <select id="reviseSlug" style="flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);"></select>
+      <input id="revisePages" placeholder="대상 페이지 (예: / 또는 /service,/contact)" style="flex:1.4;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);" />
+    </div>
+    <textarea id="reviseInstruction" placeholder="예) 가격 안내 섹션 추가하고 CTA를 '무료 상담 신청'으로 변경해줘"></textarea>
+    <div class="actions">
+      <button id="reviseCancel">취소</button>
+      <button class="primary" id="reviseSend">수정 실행</button>
+    </div>
+  </div>
+</div>
+
+<!-- 레퍼런스 수집 모달 -->
+<div class="modal-bg" id="refModal">
+  <div class="modal">
+    <h3>레퍼런스 수집 (references)</h3>
+    <p class="hint">URL을 한 줄에 하나씩 입력하세요. 제목·메타·헤딩을 수집해 사이트의 references.json 에 저장합니다.</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <select id="refSlug" style="flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);"></select>
+    </div>
+    <textarea id="refUrls" placeholder="https://example.com&#10;https://another.com"></textarea>
+    <div class="actions">
+      <button id="refCancel">취소</button>
+      <button class="primary" id="refSend">수집 시작</button>
+    </div>
+  </div>
+</div>
+
+<!-- 템플릿 모달 -->
+<div class="modal-bg" id="tplModal">
+  <div class="modal">
+    <h3>템플릿</h3>
+    <p class="hint">사이트의 템플릿을 변경하면 재빌드가 필요합니다. 새 템플릿은 이름만 입력하면 LLM이 HTML을 생성합니다(또는 HTML 붙여넣기).</p>
+    <div id="tplList" style="margin-bottom:10px;"></div>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+      <select id="tplSlug" style="flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);"></select>
+      <select id="tplName" style="flex:1;padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);"></select>
+    </div>
+    <div class="actions" style="justify-content:space-between;">
+      <div style="display:flex;gap:8px;">
+        <input id="tplNewName" placeholder="새 템플릿 이름 (영문)" style="padding:9px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:160px;" />
+        <button id="tplCreate">LLM 생성</button>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button id="tplCancel">닫기</button>
+        <button class="primary" id="tplApply">적용 + 재빌드</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 로그인 (API_TOKEN이 있으면 UI 프록시 대신 /api 사용 시) -->
+<div class="login" id="loginOverlay">
+  <div class="box">
+    <h3 style="margin:0 0 4px;">인증</h3>
+    <p class="hint">API_TOKEN을 입력하면 실시간 스트림(SSE)에 연결됩니다.</p>
+    <input id="loginToken" type="password" placeholder="API_TOKEN" />
+    <button class="primary" id="loginSave" style="width:100%;">연결</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get token() { return localStorage.getItem('bsa_token') || ''; },
+    set token(v) { v ? localStorage.setItem('bsa_token', v) : localStorage.removeItem('bsa_token'); },
+  };
+
+  // API 요청 (토큰이 있으면 /api, 없으면 /ui 프록시)
+  async function api(path, opts = {}) {
+    const useApi = Boolean(store.token);
+    const url = (useApi ? '/api' + path : '/ui' + path);
+    const headers = { ...(opts.headers || {}) };
+    if (useApi) headers.Authorization = 'Bearer ' + store.token;
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    const res = await fetch(url, { ...opts, headers });
+    if (!res.ok) {
+      const text = await res.text();
+      throw new Error(`${res.status} ${text.slice(0, 200)}`);
+    }
+    return res.json();
+  }
+
+  // ---------- 렌더 ----------
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmtMs = (ms) => ms == null ? '-' : (ms < 1000 ? ms + 'ms' : (ms / 1000).toFixed(1) + 's');
+  const fmtTime = (iso) => { if (!iso) return '-'; const d = new Date(iso); return d.toLocaleTimeString('ko-KR', { hour12: false }); };
+
+  function elapsed(task) {
+    if (!task.startedAt) return '-';
+    const end = task.finishedAt ? new Date(task.finishedAt) : new Date();
+    return fmtMs(end - new Date(task.startedAt));
+  }
+
+  function taskProgress(task) {
+    const p = task.payload || {};
+    if (task.status === 'done') {
+      const r = task.result || {};
+      if (task.type === 'pipeline') return r.slug ? '완료 · ' + (r.deploy?.url || r.built?.files + ' files') : '완료';
+      if (task.type === 'monitor') return `${r.ok ?? 0}/${r.checked ?? 0} 정상`;
+      if (task.type === 'register') return (r.naver?.registered ? '네이버 등록' : '네이버 미등록');
+      return '완료';
+    }
+    if (task.status === 'failed') return '실패';
+    if (task.status === 'running') return '처리 중…';
+    return p.slug || (p.brief && p.brief.name) || '-';
+  }
+
+  function resultCell(task) {
+    if (task.error) return `<span style="color:#fca5a5" title="${esc(task.error)}">${esc(task.error.split('\n')[0].slice(0, 60))}</span>`;
+    if (task.status === 'done') {
+      const r = task.result || {};
+      const url = r.deploy?.url || r.url || r.slug || '';
+      if (url && /^https?:/.test(url)) return `<a href="${esc(url)}" target="_blank" rel="noopener" style="color:var(--accent2)">${esc(url)}</a>`;
+      return esc(url || 'ok');
+    }
+    return '<span class="mono">-</span>';
+  }
+
+  function render(data) {
+    lastSites = data.sites || [];
+    const stats = data.queue.stats;
+    $('kQueued').textContent = stats.queued ?? 0;
+    $('kRunning').textContent = stats.running ?? 0;
+    $('kDone').textContent = stats.done ?? 0;
+    $('kFailed').textContent = stats.failed ?? 0;
+    $('kSites').textContent = (data.sites || []).length;
+
+    const tasks = data.queue.tasks || [];
+    $('queueSub').textContent = `총 ${tasks.length}개`;
+    const total = tasks.length || 1;
+    $('progBar').style.width = Math.round(((stats.done || 0) + (stats.failed || 0)) / total * 100) + '%';
+
+    $('queueBody').innerHTML = tasks.length
+      ? tasks.map((t) => `<tr>
+          <td data-label="상태"><span class="st ${t.status}">${t.status}</span></td>
+          <td class="mono" data-label="유형">${esc(t.type)}</td>
+          <td data-label="사이트">${esc(t.payload?.slug || t.payload?.brief?.name || '-')}</td>
+          <td data-label="진행">${esc(taskProgress(t))}</td>
+          <td class="mono" data-label="시작">${fmtTime(t.startedAt || t.createdAt)}</td>
+          <td class="mono" data-label="경과">${elapsed(t)}</td>
+          <td class="wrap" data-label="결과">${resultCell(t)}</td>
+        </tr>`).join('')
+      : '<tr><td colspan="7" class="empty-cell"><div class="empty">작업이 없습니다.</div></td></tr>';
+
+    // 사이트
+    const sites = data.sites || [];
+    $('sitesSub').textContent = `${sites.length}개`;
+    $('sitesBody').innerHTML = sites.length
+      ? sites.map((s) => {
+          const mon = data.monitor?.results?.[s.slug];
+          const monChip = mon ? (mon.ok ? '<span class="chip ok">모니터링 정상</span>' : '<span class="chip bad">모니터링 이상</span>') : '<span class="chip">모니터링 없음</span>';
+          const depChip = s.deployError ? '<span class="chip bad">배포 실패</span>' : s.url ? '<span class="chip ok">배포됨</span>' : '<span class="chip">미배포</span>';
+          const reg = s.registration;
+          const naverChip = reg ? (reg.naver?.registered ? '<span class="chip ok">네이버 등록</span>' : '<span class="chip warn">네이버 미등록</span>') : '';
+          const tplChip = `<span class="chip">템플릿 ${esc(s.template || 'local')}</span>`;
+          const revChip = s.revisions ? `<span class="chip warn">수정 ${s.revisions}회</span>` : '';
+          const refChip = s.referencesCount ? `<span class="chip ok">레퍼런스 ${s.referencesCount}</span>` : '';
+          const urlHtml = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : '<span class="mono">URL 없음</span>';
+          return `<div class="site">
+            <div class="top"><b>${esc(s.slug)}</b><span class="prov">${esc(s.provider || '-')}</span></div>
+            <div class="meta">${esc(s.title || '')}</div>
+            <div class="meta">${urlHtml}</div>
+            <div class="chips">${depChip}${monChip}${naverChip}${tplChip}${revChip}${refChip}</div>
+          </div>`;
+        }).join('')
+      : '<div class="empty">사이트가 없습니다.</div>';
+
+    // 모니터링
+    const monResults = Object.entries(data.monitor?.results || {});
+    const bad = monResults.filter(([, r]) => !r.ok).length;
+    $('kMonitor').textContent = bad;
+    if (data.issues) $('kIssues').textContent = (data.issues.open || 0) + (data.issues.in_progress || 0);
+    $('monSub').textContent = data.monitor?.lastRun ? `마지막 실행 ${fmtTime(data.monitor.lastRun)}` : '실행 기록 없음';
+    $('monBody').innerHTML = monResults.length
+      ? monResults.map(([slug, r]) => `<tr>
+          <td>${esc(slug)}</td>
+          <td><span class="st ${r.ok ? 'done' : 'failed'}">${r.ok ? '정상' : '이상'}</span></td>
+          <td class="mono">${r.checks?.httpStatus ?? '-'}</td>
+          <td class="mono">${r.checks?.responseMs ?? '-'}</td>
+          <td>${r.checks?.titleOk ? '✓' : '✗'}</td>
+          <td>${r.checks?.sitemapOk ? '✓' : '✗'}</td>
+          <td>${r.checks?.robotsOk ? '✓' : '✗'}</td>
+          <td class="mono">${r.ga4 ? `${r.ga4.pageViews}/${r.ga4.sessions}/${r.ga4.users}` : '-'}</td>
+          <td class="wrap">${esc((r.issues || []).join(' | '))}</td>
+        </tr>`).join('')
+      : '<tr><td colspan="9"><div class="empty">아직 모니터링 기록이 없습니다.</div></td></tr>';
+
+    $('lastUpdate').textContent = '업데이트 ' + fmtTime(data.time);
+  }
+
+  function renderEnv(h) {
+    const env = h.env || {};
+    const items = [
+      ['openrouter', env.openrouter], ['cloudflare', env.cloudflare], ['netlify', env.netlify],
+      ['dothome', env.dothome], ['sheets', env.sheets], ['naver', env.naver], ['ga4', env.ga4],
+    ];
+    $('envs').innerHTML = items.map(([k, v]) => `<span class="env ${v ? 'ok' : 'no'}">${v ? '●' : '○'} ${k}</span>`).join('')
+      + `<span class="env">모니터링 주기 ${env.monitorIntervalMin ?? 0}분</span>`;
+  }
+
+  // 로그
+  const logs = [];
+  function addLog(text, kind = '') {
+    logs.unshift({ at: new Date(), text, kind });
+    if (logs.length > 80) logs.pop();
+    $('logs').innerHTML = logs.map((l) => `<div class="log ${l.kind}"><span class="t">${fmtTime(l.at)}</span><span>${esc(l.text)}</span></div>`).join('');
+  }
+
+  // ---------- SSE ----------
+  let es = null;
+  let pollTimer = null;
+  function connect() {
+    if (es) { es.close(); es = null; }
+    let failCount = 0;
+    function startStream() {
+      const tokenQs = store.token ? `?token=${encodeURIComponent(store.token)}` : '';
+      // 토큰이 없으면 SSE 대신 /ui 폴링으로 (토큰이 있어야 SSE 인증 가능)
+      if (!store.token) { $('sseMode').textContent = '폴링 모드 (10초)'; startPolling(); return; }
+      es = new EventSource('/api/events' + tokenQs);
+      es.onopen = () => { failCount = 0; $('connDot').className = 'dot on'; $('sseMode').textContent = 'SSE 연결됨'; };
+      es.onmessage = (e) => { try { render(JSON.parse(e.data)); } catch {} };
+      es.addEventListener('update', (e) => { try { render(JSON.parse(e.data)); } catch {} });
+      es.onerror = () => {
+        $('connDot').className = 'dot off'; $('sseMode').textContent = 'SSE 재연결…';
+        startPolling();
+        failCount++;
+        if (failCount >= 4) {
+          // SSE 가 막힌 경우 → 폴링 모드로 전환
+          if (es) { es.close(); es = null; }
+          $('sseMode').textContent = '폴링 모드 (10초)';
+        }
+      };
+    }
+    startStream();
+  }
+  function startPolling() {
+    if (!pollTimer) pollTimer = setInterval(async () => { if ($('sseMode').textContent !== 'SSE 연결됨') await loadAll(); }, 10000);
+  }
+
+  async function loadAll() {
+    try {
+      const [snap, health] = await Promise.all([api('/snapshot'), api('/health')]);
+      render(snap); renderEnv(health);
+      $('connDot').className = 'dot on';
+    } catch (e) {
+      $('connDot').className = 'dot off';
+      addLog('로드 실패: ' + e.message, 'err');
+    }
+  }
+
+  async function loadSnapshots() {
+    // /ui/snapshot 이 있으면 사용, 없으면 /api 모드
+    try {
+      const snap = await api('/snapshot'); render(snap); return;
+    } catch {}
+    try {
+      const [q, sites, mon] = await Promise.all([api('/queue'), api('/sites'), api('/monitor')]);
+      render({ time: new Date().toISOString(), queue: q, sites, monitor: mon });
+    } catch (e) { addLog('로드 실패: ' + e.message, 'err'); }
+  }
+
+  // ---------- 이벤트 ----------
+  $('btnRefresh').onclick = async () => { await loadAll(); addLog('수동 새로고침'); };
+  $('btnMonitor').onclick = async () => {
+    $('btnMonitor').disabled = true;
+    try {
+      const r = await api('/monitor/run', { method: 'POST', body: JSON.stringify({}) });
+      addLog(`모니터링 실행: ${r.ok}/${r.checked} 정상`, r.ok === r.checked ? 'ok' : 'err');
+      await loadAll();
+    } catch (e) { addLog('모니터링 실패: ' + e.message, 'err'); }
+    finally { $('btnMonitor').disabled = false; }
+  };
+  $('btnToken').onclick = () => { $('tokenInput').value = store.token; $('tokenModal').classList.add('show'); };
+  $('tokenClear').onclick = () => { store.token = ''; $('tokenModal').classList.remove('show'); connect(); loadAll(); addLog('토큰 삭제'); };
+  $('tokenSave').onclick = () => { store.token = $('tokenInput').value.trim(); $('tokenModal').classList.remove('show'); connect(); loadAll(); addLog('토큰 저장'); };
+  $('tokenModal').addEventListener('click', (e) => { if (e.target === $('tokenModal')) $('tokenModal').classList.remove('show'); });
+
+  $('btnBulk').onclick = () => $('bulkModal').classList.add('show');
+  $('bulkCancel').onclick = () => $('bulkModal').classList.remove('show');
+  $('bulkModal').addEventListener('click', (e) => { if (e.target === $('bulkModal')) $('bulkModal').classList.remove('show'); });
+  $('bulkSend').onclick = async () => {
+    try {
+      let data = JSON.parse($('bulkInput').value || '{}');
+      const sites = Array.isArray(data) ? data : data.sites || [];
+      if (!sites.length) throw new Error('sites 배열이 비어 있습니다');
+      const r = await api('/enqueue', { method: 'POST', body: JSON.stringify({ sites, provider: data.provider }) });
+      addLog(`대량 등록: ${r.count}개 작업`, 'ok');
+      $('bulkModal').classList.remove('show');
+      await loadAll();
+    } catch (e) { addLog('등록 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+
+  // ---------- 템플릿/레퍼런스/수정 ----------
+  let lastSites = [];
+  let templatesCache = [];
+
+  function fillSiteSelect(id) {
+    const el = $(id);
+    if (!el) return;
+    const cur = el.value;
+    el.innerHTML = lastSites.map((s) => `<option value="${esc(s.slug)}">${esc(s.slug)}</option>`).join('');
+    if (cur && lastSites.some((s) => s.slug === cur)) el.value = cur;
+  }
+
+  async function refreshTemplates() {
+    try {
+      const r = await api('/templates');
+      templatesCache = r.templates || [];
+      $('tplName').innerHTML = templatesCache.map((t) => `<option value="${esc(t.name)}">${esc(t.name)} — ${esc(t.label)}</option>`).join('');
+      $('tplList').innerHTML = templatesCache.map((t) => `<div class="chip ${t.builtin ? '' : 'ok'}" style="margin:3px 4px 0 0">${esc(t.name)} · ${esc(t.label)}</div>`).join('');
+    } catch (e) { addLog('템플릿 목록 실패: ' + e.message, 'err'); }
+  }
+
+  $('btnRevise').onclick = async () => { await loadAll(); fillSiteSelect('reviseSlug'); $('reviseModal').classList.add('show'); };
+  $('reviseCancel').onclick = () => $('reviseModal').classList.remove('show');
+  $('reviseModal').addEventListener('click', (e) => { if (e.target === $('reviseModal')) $('reviseModal').classList.remove('show'); });
+  $('reviseSend').onclick = async () => {
+    try {
+      const slug = $('reviseSlug').value;
+      const instruction = $('reviseInstruction').value.trim();
+      if (!slug || !instruction) throw new Error('사이트와 지시를 입력하세요');
+      const pages = $('revisePages').value.trim() ? $('revisePages').value.split(',').map((s) => s.trim()) : undefined;
+      const r = await api('/revise', { method: 'POST', body: JSON.stringify({ slug, instruction, pages }) });
+      addLog(`본문 수정 등록: ${slug} (task ${String(r.task).slice(0, 8)})`, 'ok');
+      $('reviseModal').classList.remove('show');
+      await loadAll();
+    } catch (e) { addLog('본문 수정 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+
+  $('btnRefCollect').onclick = async () => { await loadAll(); fillSiteSelect('refSlug'); $('refModal').classList.add('show'); };
+  $('refCancel').onclick = () => $('refModal').classList.remove('show');
+  $('refModal').addEventListener('click', (e) => { if (e.target === $('refModal')) $('refModal').classList.remove('show'); });
+  $('refSend').onclick = async () => {
+    try {
+      const slug = $('refSlug').value;
+      const urls = $('refUrls').value.split(/\n+/).map((s) => s.trim()).filter(Boolean);
+      if (!slug || !urls.length) throw new Error('사이트와 URL을 입력하세요');
+      const r = await api('/references', { method: 'POST', body: JSON.stringify({ slug, urls }) });
+      addLog(`레퍼런스 수집 등록: ${slug} (${urls.length}개)`, 'ok');
+      $('refModal').classList.remove('show');
+      await loadAll();
+    } catch (e) { addLog('레퍼런스 수집 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+
+  $('btnTpl').onclick = async () => { await loadAll(); fillSiteSelect('tplSlug'); await refreshTemplates(); $('tplModal').classList.add('show'); };
+  $('tplCancel').onclick = () => $('tplModal').classList.remove('show');
+  $('tplModal').addEventListener('click', (e) => { if (e.target === $('tplModal')) $('tplModal').classList.remove('show'); });
+
+  // ---------- 계정/등록 현황 ----------
+  function renderAccounts(a) {
+    $('accSub').textContent = '업데이트 ' + fmtTime(a.time);
+    $('accMissing').innerHTML = a.missing && a.missing.length
+      ? `<div class="callout" style="border-left:4px solid var(--warn);background:rgba(245,158,11,.12);border-radius:0 10px 10px 0;padding:10px 12px;font-size:12.8px;">미설정: ${a.missing.map(esc).join(' · ')}</div>`
+      : '<div class="callout" style="border-left:4px solid var(--ok);background:rgba(34,197,94,.12);border-radius:0 10px 10px 0;padding:10px 12px;font-size:12.8px;">모든 계정/키가 설정되어 있습니다.</div>';
+    const cardHtml = (x) => `<div class="site">
+        <div class="top"><b>${esc(x.label)}</b><span class="chip ${x.configured ? 'ok' : 'bad'}">${x.configured ? '설정됨' : '미설정'}</span>
+          <a href="${esc(x.console)}" target="_blank" rel="noopener" style="margin-left:auto;font-size:11px;color:var(--accent2)">콘솔 ↗</a></div>
+        <div class="meta" style="margin-top:6px;font-family:var(--mono);font-size:11.4px;">
+          ${Object.entries(x.fields || {}).map(([k, v]) => `<div>${esc(k)} = ${esc(v || '(비어있음)')}</div>`).join('')}
+        </div>
+      </div>`;
+    $('accProviders').innerHTML = (a.providers || []).map(cardHtml).join('');
+    $('accIntegrations').innerHTML = (a.integrations || []).map(cardHtml).join('');
+    $('accSites').innerHTML = (a.sites || []).length
+      ? a.sites.map((s) => {
+          const naver = s.naver
+            ? `<span class="chip ${s.naver.registered ? 'ok' : 'warn'}">${s.naver.registered ? '등록' : '미등록'}${s.naver.verified ? '·검증' : ''}${s.naver.sitemapOk ? '·사이트맵' : ''}</span>`
+            : '<span class="chip">미등록</span>';
+          const ga = `<span class="chip ${s.ga4.configured ? 'ok' : 'bad'}">${esc(s.ga4.measurementId || '미설정')}</span>`;
+          const url = s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.url)}</a>` : '<span class="mono">-</span>';
+          return `<tr>
+            <td>${esc(s.slug)}</td>
+            <td><span class="chip">${esc(s.provider)}</span></td>
+            <td class="wrap">${url}<div class="mono">${esc(s.deployProject || '')}</div></td>
+            <td>${naver}</td>
+            <td>${ga}</td>
+            <td class="mono">${fmtTime(s.registrationAt)}</td>
+          </tr>`;
+        }).join('')
+      : '<tr><td colspan="6"><div class="empty">사이트가 없습니다.</div></td></tr>';
+  }
+
+  async function loadAccounts() {
+    try {
+      const a = await api('/accounts');
+      renderAccounts(a);
+      // 구글 시트 연결 상태
+      try {
+        const st = await api('/sheets/status');
+        $('accSheets').innerHTML = `<div class="site">
+            <div class="top"><b>Google Sheets 기록</b><span class="chip ${st.ok ? 'ok' : 'bad'}">${st.ok ? '연결됨' : '미연결'}</span>
+              ${st.url ? `<a href="${esc(st.url)}" target="_blank" rel="noopener" style="margin-left:auto;font-size:11px;color:var(--accent2)">시트 열기 ↗</a>` : ''}
+              <button id="btnSheetCreate" style="${st.url ? '' : 'margin-left:auto;'}padding:2px 8px;font-size:11.5px;">새 시트 생성</button>
+            </div>
+            <div class="meta" style="margin-top:6px;font-family:var(--mono);font-size:11.4px;">
+              <div>spreadsheetId = ${esc(st.spreadsheetId || '(미설정)')}</div>
+              <div>auth = ${esc(st.auth || '(없음)')}</div>
+              ${st.tabs ? `<div>tabs = ${esc(st.tabs.existing.join(', '))}${st.tabs.missing.length ? ` / 누락: ${esc(st.tabs.missing.join(', '))}` : ''}</div>` : ''}
+              ${st.error ? `<div style="color:#fca5a5">error = ${esc(st.error)}</div>` : ''}
+            </div>
+          </div>`;
+        $('btnSheetCreate').onclick = async () => {
+          try {
+            const r = await api('/sheets/create', { method: 'POST', body: JSON.stringify({ title: 'Bulk Site Automation' }) });
+            addLog(`시트 생성: ${r.spreadsheetId}`, 'ok');
+            alert(`시트가 생성되었습니다.\n\n${r.url}\n\n.env 에 추가:\nGOOGLE_SHEETS_ID=${r.spreadsheetId}\n그 후 docker compose restart`);
+            await loadAccounts();
+          } catch (e) { addLog('시트 생성 실패: ' + e.message, 'err'); alert(e.message); }
+        };
+      } catch (e) { $('accSheets').innerHTML = `<div class="hint">시트 상태 조회 실패: ${esc(e.message)}</div>`; }
+    } catch (e) { addLog('계정 현황 로드 실패: ' + e.message, 'err'); }
+  }
+  // 계정 현황: 별도 뷰 전환 (대시보드 <-> 계정 뷰)
+  function setView(view) {
+    const main = document.querySelector('main');
+    const dash = document.querySelectorAll('main > *');
+    dash.forEach((el) => {
+      if (el.id === 'accountsView') return;
+      el.style.display = view === 'accounts' ? 'none' : '';
+    });
+    $('accountsView').style.display = view === 'accounts' ? '' : 'none';
+    $('btnAccounts').textContent = view === 'accounts' ? '← 대시보드' : '계정 현황';
+  }
+  $('btnAccounts').onclick = () => {
+    const inView = $('accountsView').style.display !== 'none';
+    if (inView) { setView('dashboard'); return; }
+    setView('accounts');
+    loadAccounts();
+  };
+  $('accClose').onclick = () => setView('dashboard');
+
+  // ---------- 이슈 트래킹 ----------
+  const sevColor = { critical: 'bad', high: 'bad', medium: 'warn', low: '' };
+  const statusChip = {
+    open: '<span class="st failed">open</span>',
+    in_progress: '<span class="st running">in_progress</span>',
+    resolved: '<span class="st done">resolved</span>',
+    wontfix: '<span class="st queued">wontfix</span>',
+  };
+  async function loadIssues() {
+    try {
+      const status = $('issFilter').value;
+      const r = await api('/issues' + (status ? `?status=${encodeURIComponent(status)}` : ''));
+      const st = r.stats || {};
+      $('issSub').textContent = `open ${st.open || 0} · 진행 ${st.in_progress || 0} · 해결 ${st.resolved || 0} · 전체 ${st.total || 0}`;
+      $('issBody').innerHTML = (r.issues || []).length
+        ? r.issues.map((i) => `<tr>
+            <td class="mono">${esc(i.id)}</td>
+            <td>${statusChip[i.status] || esc(i.status)}</td>
+            <td><span class="chip ${sevColor[i.severity] || ''}">${esc(i.severity || '')}</span></td>
+            <td>${esc(i.slug || '-')}</td>
+            <td class="mono">${esc(i.source || '')}</td>
+            <td class="wrap" title="${esc(i.detail || '')}">${esc(i.title)}${i.occurrences > 1 ? ` <span class="chip">${i.occurrences}x</span>` : ''}</td>
+            <td class="mono">${fmtTime(i.createdAt)}</td>
+            <td class="mono">${fmtTime(i.lastSeenAt)}</td>
+            <td>
+              ${i.status !== 'resolved' ? `<button data-act="respond" data-id="${esc(i.id)}" class="primary" style="padding:2px 7px;font-size:11.5px;" title="분류→수정→심사5명→과반수 통과 시 배포">에이전트 해결</button>` : ''}
+              ${i.status === 'resolved' ? `<button data-act="reopen" data-id="${esc(i.id)}" style="padding:2px 7px;font-size:11.5px;">재오픈</button>`
+                : `<button data-act="resolve" data-id="${esc(i.id)}" style="padding:2px 7px;font-size:11.5px;">해결</button>
+                   <button data-act="progress" data-id="${esc(i.id)}" style="padding:2px 7px;font-size:11.5px;">진행중</button>`}
+            </td>
+          </tr>`).join('')
+        : '<tr><td colspan="9"><div class="empty">이슈가 없습니다.</div></td></tr>';
+      $('issBody').querySelectorAll('button[data-act]').forEach((b) => {
+        b.onclick = async () => {
+          const id = b.dataset.id;
+          const act = b.dataset.act;
+          try {
+            if (act === 'resolve') await api('/issues', { method: 'POST', body: JSON.stringify({ id, action: 'resolve', resolution: 'UI에서 해결 처리' }) });
+            else if (act === 'reopen') await api('/issues', { method: 'POST', body: JSON.stringify({ id, action: 'reopen' }) });
+            else if (act === 'respond') {
+              const r = await api('/issues/respond', { method: 'POST', body: JSON.stringify({ issueId: id }) });
+              const res = r.result || {};
+              addLog(`이슈 ${id} 에이전트 해결: ${res.ok ? '통과 ' + res.passes + '/5 → ' + (res.url || '배포') : '반려 ' + (res.passes ?? 0) + '/5'}`, res.ok ? 'ok' : 'err');
+            }
+            else await api('/issues', { method: 'POST', body: JSON.stringify({ id, status: 'in_progress' }) });
+            addLog(`이슈 ${id} ${act}`, 'ok');
+            await loadIssues();
+            await loadAll();
+          } catch (e) { addLog('이슈 처리 실패: ' + e.message, 'err'); }
+        };
+      });
+    } catch (e) { addLog('이슈 로드 실패: ' + e.message, 'err'); }
+  }
+  $('btnIssues').onclick = () => { $('issModal').classList.add('show'); loadIssues(); };
+  $('issClose').onclick = () => $('issModal').classList.remove('show');
+  $('issModal').addEventListener('click', (e) => { if (e.target === $('issModal')) $('issModal').classList.remove('show'); });
+  $('issFilter').onchange = () => loadIssues();
+  $('issCreate').onclick = async () => {
+    try {
+      const title = $('issTitle').value.trim();
+      if (!title) throw new Error('제목을 입력하세요');
+      await api('/issues', { method: 'POST', body: JSON.stringify({ title, slug: $('issSlugInput').value.trim() || undefined, source: 'manual', severity: 'medium' }) });
+      $('issTitle').value = ''; $('issSlugInput').value = '';
+      addLog('이슈 등록: ' + title, 'ok');
+      await loadIssues();
+      await loadAll();
+    } catch (e) { addLog('이슈 등록 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+  $('issRespondAll').onclick = async () => {
+    try {
+      addLog('열린 이슈 전체 자동 해결 시작');
+      const r = await api('/issues/respond-auto', { method: 'POST', body: JSON.stringify({}) });
+      addLog('자동 해결 완료: ' + JSON.stringify(r.result || {}).slice(0, 200), 'ok');
+      await loadIssues(); await loadAll();
+    } catch (e) { addLog('자동 해결 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+
+  // ---------- 타겟 키워드 / 노출 체크 ----------
+  async function loadKeywords() {
+    try {
+      const slug = $('kwSlug').value;
+      if (!slug) return;
+      const r = await api('/keywords/' + encodeURIComponent(slug));
+      const hist = r.history || [];
+      const last = hist.length ? hist[hist.length - 1] : null;
+      const byKw = {};
+      for (const h of (last?.results || [])) byKw[h.keyword] = h;
+      $('kwSub').textContent = `${(r.keywords || []).length}개 · 마지막 체크 ${last ? fmtTime(last.at || last.checkedAt) : '없음'}`;
+      $('kwBody').innerHTML = (r.keywords || []).length
+        ? r.keywords.map((k) => {
+            const h = byKw[k.keyword];
+            const rank = h ? (h.rank == null ? '-' : h.rank) : '-';
+            const appeared = h ? (h.appeared ? '<span class="chip ok">노출</span>' : h.error ? '<span class="chip bad">오류</span>' : '<span class="chip bad">미노출</span>') : '<span class="chip">-</span>';
+            return `<tr>
+              <td>${esc(k.keyword)}</td>
+              <td>${k.required ? '<span class="chip warn">필수</span>' : ''}</td>
+              <td class="mono">${esc(h?.engine || '')}</td>
+              <td class="mono">${rank}</td>
+              <td>${appeared}</td>
+              <td class="wrap">${h?.topUrl ? `<a href="${esc(h.topUrl)}" target="_blank" rel="noopener" style="color:var(--accent2)">${esc(h.topUrl)}</a>` : ''}</td>
+              <td class="mono">${h ? fmtTime(h.checkedAt) : ''}</td>
+              <td><button data-kwdel="${esc(k.keyword)}" style="padding:2px 7px;font-size:11.5px;">삭제</button></td>
+            </tr>`;
+          }).join('')
+        : '<tr><td colspan="8"><div class="empty">키워드가 없습니다.</div></td></tr>';
+      $('kwBody').querySelectorAll('button[data-kwdel]').forEach((b) => {
+        b.onclick = async () => {
+          await api('/keywords', { method: 'POST', body: JSON.stringify({ slug, action: 'remove', keyword: b.dataset.kwdel }) });
+          await loadKeywords();
+        };
+      });
+    } catch (e) { addLog('키워드 로드 실패: ' + e.message, 'err'); }
+  }
+  $('btnKeywords').onclick = () => { fillSiteSelect('kwSlug'); $('kwModal').classList.add('show'); loadKeywords(); };
+  $('kwClose').onclick = () => $('kwModal').classList.remove('show');
+  $('kwModal').addEventListener('click', (e) => { if (e.target === $('kwModal')) $('kwModal').classList.remove('show'); });
+  $('kwSlug').onchange = () => loadKeywords();
+  $('kwAdd').onclick = async () => {
+    try {
+      const slug = $('kwSlug').value; const keyword = $('kwInput').value.trim();
+      if (!slug || !keyword) throw new Error('사이트와 키워드를 입력하세요');
+      await api('/keywords', { method: 'POST', body: JSON.stringify({ slug, action: 'add', keyword }) });
+      $('kwInput').value = '';
+      await loadKeywords();
+    } catch (e) { alert(e.message); }
+  };
+  $('kwSet').onclick = async () => {
+    try {
+      const slug = $('kwSlug').value;
+      const keywords = $('kwInput').value.split(',').map((s) => s.trim()).filter(Boolean);
+      if (!slug || !keywords.length) throw new Error('쉼표로 구분된 키워드를 입력하세요');
+      await api('/keywords', { method: 'POST', body: JSON.stringify({ slug, action: 'set', keywords }) });
+      $('kwInput').value = '';
+      await loadKeywords();
+    } catch (e) { alert(e.message); }
+  };
+  $('kwCheck').onclick = async () => {
+    try {
+      const slug = $('kwSlug').value;
+      $('kwCheck').disabled = true;
+      addLog('노출 체크 시작: ' + slug);
+      const r = await api('/rankcheck', { method: 'POST', body: JSON.stringify({ slug, engine: 'naver' }) });
+      const res = r.result || {};
+      addLog(`노출 체크 완료: ${res.appeared}/${res.checked} 노출`, 'ok');
+      await loadKeywords();
+    } catch (e) { addLog('노출 체크 실패: ' + e.message, 'err'); alert(e.message); }
+    finally { $('kwCheck').disabled = false; }
+  };
+
+  // ---------- 카드뉴스 ----------
+  async function loadCards() {
+    try {
+      const slug = $('cardSlug').value;
+      if (!slug) return;
+      const r = await api('/cards/' + encodeURIComponent(slug));
+      const cards = r.cards || [];
+      $('cardsSub').textContent = `${cards.length}개`;
+      $('cardsBody').innerHTML = cards.length
+        ? cards.map((c) => `<tr>
+            <td class="mono">${esc(c.name)}</td>
+            <td>${esc(c.title)}</td>
+            <td><span class="chip">${esc(c.style)}</span></td>
+            <td>${c.count}</td>
+            <td class="mono">${fmtTime(c.createdAt)}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="5"><div class="empty">카드뉴스가 없습니다.</div></td></tr>';
+    } catch (e) { addLog('카드뉴스 로드 실패: ' + e.message, 'err'); }
+  }
+  $('btnCards').onclick = () => { fillSiteSelect('cardSlug'); $('cardsModal').classList.add('show'); loadCards(); };
+  $('cardsClose').onclick = () => $('cardsModal').classList.remove('show');
+  $('cardsModal').addEventListener('click', (e) => { if (e.target === $('cardsModal')) $('cardsModal').classList.remove('show'); });
+  $('cardSlug').onchange = () => loadCards();
+  $('cardCreate').onclick = async () => {
+    try {
+      const slug = $('cardSlug').value;
+      const topic = $('cardTopic').value.trim();
+      if (!slug) throw new Error('사이트를 선택하세요');
+      $('cardCreate').disabled = true;
+      addLog(`카드뉴스 생성 시작: ${slug} / ${topic || '(주제 자동)'}`);
+      const r = await api('/cards', { method: 'POST', body: JSON.stringify({ slug, topic, style: $('cardStyle').value, count: Number($('cardCount').value || 5) }) });
+      const res = r.result || {};
+      addLog(`카드뉴스 생성 완료: ${res.name} (${res.count}장)`, 'ok');
+      await loadCards();
+    } catch (e) { addLog('카드뉴스 생성 실패: ' + e.message, 'err'); alert(e.message); }
+    finally { $('cardCreate').disabled = false; }
+  };
+
+  // ---------- 1차 템플릿 레퍼런스 ----------
+  async function loadFirstRefs() {
+    try {
+      const f = await api('/firstrefs');
+      if (!f.exists) {
+        $('refsSub').textContent = '수집 전';
+        $('refsBody').innerHTML = '<div class="empty">아직 수집하지 않았습니다. 「추가 수집」을 누르세요.</div>';
+        return;
+      }
+      $('refsSub').textContent = `전체 ${f.totalInList} · 수집 ${f.sampled} · 성공 ${f.ok} · 실패 ${f.failed} (dead ${f.dead})`;
+      $('refsBody').innerHTML = `
+        <div class="chips">
+          <span class="chip ok">성공 ${f.ok}</span>
+          <span class="chip bad">dead ${f.dead}</span>
+          ${f.httpFail ? `<span class="chip warn">HTTP 실패 ${f.httpFail}</span>` : ''}
+          <span class="chip">마지막 수집 ${fmtTime(f.collectedAt)}</span>
+        </div>
+        <div style="margin-top:10px;font-size:12.8px;line-height:1.7;">
+          <b>대표 제목</b><br/>${(f.sampleTitles || []).map((t) => `<div>· ${esc(t)}</div>`).join('') || '-'}
+        </div>
+        <div style="margin-top:12px;font-size:12.8px;line-height:1.7;">
+          <b>자주 쓰인 헤딩/구조</b><br/>
+          <div class="chips">${(f.topHeadings || []).slice(0, 20).map((h) => `<span class="chip">${esc(h.text)} <b>${h.count}</b></span>`).join('') || '-'}</div>
+        </div>`;
+    } catch (e) { addLog('1차 레퍼런스 로드 실패: ' + e.message, 'err'); }
+  }
+  $('btnRefs').onclick = () => { $('refsModal').classList.add('show'); loadFirstRefs(); };
+  $('refsClose').onclick = () => $('refsModal').classList.remove('show');
+  $('refsModal').addEventListener('click', (e) => { if (e.target === $('refsModal')) $('refsModal').classList.remove('show'); });
+  $('refsCollect').onclick = async () => {
+    try {
+      $('refsCollect').disabled = true;
+      addLog('1차 레퍼런스 추가 수집 시작 (sample 40)');
+      const r = await api('/firstrefs/collect', { method: 'POST', body: JSON.stringify({ sample: 40 }) });
+      const p = r.result || {};
+      addLog(`수집 완료: 성공 ${p.ok} / dead ${p.dead}`, 'ok');
+      await loadFirstRefs();
+    } catch (e) { addLog('수집 실패: ' + e.message, 'err'); alert(e.message); }
+    finally { $('refsCollect').disabled = false; }
+  };
+
+  // ---------- 환경설정 (.env) ----------
+  let settingsSpecs = [];
+  async function loadSettings() {
+    try {
+      const s = await api('/settings');
+      settingsSpecs = s.items || [];
+      $('settingsFile').textContent = s.file || '';
+      const groups = {};
+      for (const it of settingsSpecs) (groups[it.group] = groups[it.group] || []).push(it);
+      $('settingsBody').innerHTML = Object.entries(groups).map(([g, items]) => `
+        <div style="margin:14px 0 6px;font-size:12.5px;font-weight:700;color:var(--muted);">${esc(g)}</div>
+        ${items.map((it) => `
+          <div style="display:flex;gap:8px;align-items:center;margin:5px 0;">
+            <label style="width:210px;font-size:12.5px;flex:none;" title="${esc(it.key)}">${esc(it.label)} <span class="mono" style="font-size:10.5px;">${esc(it.key)}</span></label>
+            <input data-key="${esc(it.key)}" data-secret="${it.secret ? '1' : '0'}" type="text" value="${esc(it.value || '')}" placeholder="${esc(it.placeholder || '')}"
+              style="flex:1;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;" />
+            <span class="chip ${it.set ? 'ok' : 'bad'}" style="width:56px;text-align:center;">${it.set ? '설정됨' : '미설정'}</span>
+          </div>`).join('')}
+      `).join('');
+      // 비밀값 마스킹 표시는 value 그대로(마스킹된 문자열) — 수정 시 새 값 입력
+    } catch (e) { addLog('설정 로드 실패: ' + e.message, 'err'); }
+  }
+  $('btnSettings').onclick = () => { loadSettings(); $('settingsModal').classList.add('show'); $('settingsTestResult').textContent = ''; };
+  $('settingsClose').onclick = () => $('settingsModal').classList.remove('show');
+  $('settingsModal').addEventListener('click', (e) => { if (e.target === $('settingsModal')) $('settingsModal').classList.remove('show'); });
+  $('settingsSave').onclick = async () => {
+    try {
+      const patch = {};
+      $('settingsBody').querySelectorAll('input[data-key]').forEach((inp) => {
+        const orig = (settingsSpecs.find((s) => s.key === inp.dataset.key) || {}).value || '';
+        if (inp.value !== orig) patch[inp.dataset.key] = inp.value;
+      });
+      if (!Object.keys(patch).length) { $('settingsTestResult').textContent = '변경된 값이 없습니다.'; return; }
+      const r = await api('/settings', { method: 'POST', body: JSON.stringify({ patch }) });
+      addLog(`환경설정 저장: ${(r.changed || []).join(', ')}`, 'ok');
+      $('settingsTestResult').textContent = `${(r.changed || []).length}개 저장됨`;
+      await loadSettings();
+      await loadAll();
+    } catch (e) { addLog('설정 저장 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+  $('settingsTest').onclick = async () => {
+    try {
+      const el = $('settingsTestResult');
+      el.textContent = '테스트 중…';
+      const r = await api('/settings/test', { method: 'POST', body: JSON.stringify({ which: 'all' }) });
+      const lines = Object.entries(r || {}).map(([k, v]) => `${v.ok ? '✅' : '❌'} ${k}: ${v.detail}`);
+      el.innerHTML = lines.map((l) => `<div style="font-size:11.5px;text-align:left;">${esc(l)}</div>`).join('');
+      addLog('연결 테스트: ' + lines.filter((l) => l.startsWith('✅')).length + '/' + lines.length + ' 성공', 'ok');
+    } catch (e) { $('settingsTestResult').textContent = '실패: ' + e.message; }
+  };
+  $('tplCreate').onclick = async () => {
+    try {
+      const name = $('tplNewName').value.trim();
+      if (!name) throw new Error('템플릿 이름을 입력하세요');
+      addLog(`템플릿 생성 요청: ${name}`);
+      await api('/templates', { method: 'POST', body: JSON.stringify({ name }) });
+      addLog(`템플릿 생성 완료: ${name}`, 'ok');
+      $('tplNewName').value = '';
+      await refreshTemplates();
+    } catch (e) { addLog('템플릿 생성 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+  $('tplApply').onclick = async () => {
+    try {
+      const slug = $('tplSlug').value;
+      const template = $('tplName').value;
+      if (!slug || !template) throw new Error('사이트와 템플릿을 선택하세요');
+      const r = await api('/template-set', { method: 'POST', body: JSON.stringify({ slug, template }) });
+      addLog(`템플릿 적용: ${slug} → ${template} (${r.result?.files ?? '?'} files)`, 'ok');
+      $('tplModal').classList.remove('show');
+      await loadAll();
+    } catch (e) { addLog('템플릿 적용 실패: ' + e.message, 'err'); alert(e.message); }
+  };
+
+  // ---------- 시작 ----------
+  connect();
+  loadAll();
+  refreshTemplates();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, cfg } from './env.js';
+import { renderTemplate } from './template.js';
+import { ensureDir, rmrf, writeProjectFile, escapeHtml } from './files.js';
+import { getSite, saveSite } from './sites.js';
+import { resolveTemplate } from './templates.js';
+
+const TEMPLATE_DIR = path.join(ROOT, 'templates', 'static-site');
+
+function buildSitemapXml(site, baseUrl) {
+  const pages = site.pages || [{ slug: '/', title: site.title }];
+  const urls = pages
+    .map((p) => {
+      const loc = `${baseUrl.replace(/\/$/, '')}${p.slug === '/' ? '/' : '/' + p.slug.replace(/^\//, '')}`;
+      return `  <url><loc>${escapeHtml(loc)}</loc></url>`;
+    })
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+function buildJsonLd(site, canonical) {
+  if (site.meta?.jsonLd === false) return null;
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': site.meta?.schemaType || 'WebSite',
+    name: site.title,
+    description: site.description || '',
+    url: canonical,
+  };
+  return JSON.stringify(ld, null, 2);
+}
+
+function renderPage(site, page, baseUrl) {
+  const tplInfo = resolveTemplate(site.template || site.meta?.template || 'local');
+  const tpl = fs.readFileSync(tplInfo.path, 'utf8');
+  const slugPath = page.slug === '/' ? '' : page.slug.replace(/^\//, '');
+  const canonical = `${baseUrl.replace(/\/$/, '')}/${slugPath}`.replace(/\/$/, '/');
+  const sections = (page.sections || []).map((s) => ({
+    heading: s.heading,
+    html: /<[a-z][\s\S]*>/i.test(s.body || '') ? s.body : `<p>${escapeHtml(s.body || '')}</p>`,
+  }));
+  return renderTemplate(tpl, {
+    title: page.title || site.title,
+    description: page.description || site.description || '',
+    canonical,
+    cta: page.cta || site.meta?.cta || '',
+    ctaHref: page.ctaHref || site.meta?.ctaHref || '#',
+    sections,
+    faq: page.faq || site.faq || [],
+    year: new Date().getFullYear(),
+    siteName: site.title || site.slug,
+    jsonLd: buildJsonLd(site, canonical),
+    // 검색노출/분석: 사이트별 코드 우선, 없으면 전역 env
+    naverVerification: site.naverVerificationCode || cfg('NAVER_VERIFICATION_CODE', ''),
+    ga4Id: site.ga4Id || cfg('GA4_MEASUREMENT_ID', ''),
+    template: tplInfo.name,
+  });
+}
+
+/**
+ * 사이트의 src/ + templates/ 로 정적 사이트 dist/ 생성
+ * dist/ 구조:
+ *   index.html
+ *   <slug>/index.html
+ *   404.html, robots.txt, sitemap.xml, _headers(Netlify/CF)
+ */
+export function buildSite(slug, { baseUrl } = {}) {
+  const site = getSite(slug);
+  if (!site) throw new Error(`사이트 없음: ${slug}`);
+
+  const distDir = path.join(site.dir, 'dist');
+  rmrf(distDir);
+  ensureDir(distDir);
+
+  const siteBaseUrl = (baseUrl || site.baseUrl || `https://${slug}.site`).replace(/\/$/, '');
+
+  // 1) 사용자 원본 파일 복사 (sites/<slug>/src/**) - 존재 시 우선
+  const srcDir = path.join(site.dir, 'src');
+  if (fs.existsSync(srcDir)) {
+    copyDir(srcDir, distDir);
+  }
+
+  // 2) 페이지 렌더링
+  const pages = site.pages || [{ slug: '/', title: site.title, description: site.description, sections: site.sections || [] }];
+  for (const page of pages) {
+    const rel = page.slug === '/' ? 'index.html' : path.join(page.slug.replace(/^\//, ''), 'index.html');
+    const html = renderPage(site, page, siteBaseUrl);
+    writeProjectFile(distDir, rel, html);
+  }
+
+  // 3) 404
+  if (!fs.existsSync(path.join(distDir, '404.html'))) {
+    writeProjectFile(
+      distDir,
+      '404.html',
+      `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>404</title></head><body><h1>404</h1><p>페이지를 찾을 수 없습니다.</p><p><a href="/">홈으로</a></p></body></html>`
+    );
+  }
+  // 4) robots + sitemap
+  writeProjectFile(distDir, 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${siteBaseUrl}/sitemap.xml\n`);
+  writeProjectFile(distDir, 'sitemap.xml', buildSitemapXml(site, siteBaseUrl));
+
+  // 5) 캐시 헤더 (Cloudflare Pages / Netlify 공통 지원)
+  const headersTxt = [
+    '/*',
+    '  X-Content-Type-Options: nosniff',
+    '  Referrer-Policy: strict-origin-when-cross-origin',
+    '',
+    '/assets/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '',
+  ].join('\n');
+  writeProjectFile(distDir, '_headers', headersTxt);
+
+  // 6) 커스텀 도메인 파일
+  if (site.customDomain) {
+    writeProjectFile(distDir, 'CNAME', site.customDomain);
+  }
+
+  const builtAt = new Date().toISOString();
+  saveSite({ ...site, dir: site.dir, builtAt, distDir });
+  return { slug, distDir, builtAt, pages: pages.length };
+}
+
+function copyDir(src, dest) {
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, e.name);
+    const to = path.join(dest, e.name);
+    if (e.isDirectory()) {
+      ensureDir(to);
+      copyDir(from, to);
+    } else {
+      fs.copyFileSync(from, to);
+    }
+  }
+}
+
+export function listBuiltFiles(slug) {
+  const site = getSite(slug);
+  if (!site) throw new Error(`사이트 없음: ${slug}`);
+  const dir = path.join(site.dir, 'dist');
+  if (!fs.existsSync(dir)) return [];
+  const out = [];
+  const walk = (d) => {
+    for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) walk(f);
+      else out.push(path.relative(dir, f).split(path.sep).join('/'));
+    }
+  };
+  walk(dir);
+  return out.sort();
+}

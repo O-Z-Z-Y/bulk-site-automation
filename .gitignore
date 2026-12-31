@@ -1,0 +1,18 @@
+node_modules/
+.env
+logs/*.log
+state/*.tmp
+sites/*/dist/
+bulk-sites.tar.gz
+*.zip
+secrets/
+
+# 런타임 데이터 / 대용량 산출물
+state/
+logs/
+sites/*/shots/
+sites/*/cards/
+sites/*/references.json
+sites/*/dist/
+references/*.results.json
+references/sources-1차.txt

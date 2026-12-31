@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="{{canonical}}" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{canonical}}" />
+  {{#naverVerification}}<meta name="naver-site-verification" content="{{naverVerification}}" />{{/naverVerification}}
+  {{#ga4Id}}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ga4Id}}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ga4Id}}');
+  </script>
+  {{/ga4Id}}
+  <style>
+    :root { --fg:#1a1a1a; --accent:#e11d48; --bg:#ffffff; --soft:#fff1f2; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif; color:var(--fg); line-height:1.7; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
+    header { text-align:center; padding: 64px 20px 40px; background: linear-gradient(180deg, var(--soft), #fff); }
+    header h1 { font-size: 2.3rem; margin: 0 0 12px; line-height:1.25; }
+    .lead { color:#555; font-size:1.1rem; }
+    .cta { display:inline-block; margin-top:20px; padding:14px 28px; border-radius:999px; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; }
+    section { margin: 36px 0; padding: 24px; background:#fff; border:1px solid #f1dada; border-radius:14px; }
+    h2 { font-size:1.35rem; margin:0 0 10px; color:var(--accent); }
+    .box { background:var(--soft); }
+    footer { margin-top:48px; text-align:center; color:#777; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div class="hero-wrap"><header>
+      <h1>{{title}}</h1>
+      <p class="lead">{{description}}</p>
+      {{#cta}}<a class="cta" href="{{ctaHref}}">{{cta}}</a>{{/cta}}
+    </header></div><main class="wrap">
+      {{#sections}}
+      <section>
+        <h2>{{heading}}</h2>
+        <div>{{{html}}}</div>
+      </section>
+      {{/sections}}
+      {{#faq.length}}
+      <section class="box">
+        <h2>자주 묻는 질문</h2>
+        {{#faq}}
+        <div>
+          <h3>{{q}}</h3>
+          <p>{{a}}</p>
+        </div>
+        {{/faq}}
+      </section>
+      {{/faq.length}}
+    </main>
+    <footer>
+      <p>© {{year}} {{siteName}}</p>
+    </footer>
+  </div>
+  {{#jsonLd}}
+  <script type="application/ld+json">{{{jsonLd}}}</script>
+  {{/jsonLd}}
+</body>
+</html>
+
+

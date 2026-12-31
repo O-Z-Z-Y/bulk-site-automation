@@ -1,0 +1,11 @@
+﻿{
+  "name": "서울 배관 24시",
+  "industry": "배관/누수 수리",
+  "keywords": ["서울 누수 수리", "강남 배관 막힘", "24시 출장 배관"],
+  "tone": "신뢰감 있고 간결한",
+  "language": "ko",
+  "pages": 3,
+  "provider": "cloudflare-pages",
+  "domain": "",
+  "baseUrl": "https://seoul-plumbing.pages.dev"
+}

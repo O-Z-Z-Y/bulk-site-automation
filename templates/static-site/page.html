@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="{{canonical}}" />
+  <meta property="og:title" content="{{title}}" />
+  <meta property="og:description" content="{{description}}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="{{canonical}}" />
+  {{#naverVerification}}<meta name="naver-site-verification" content="{{naverVerification}}" />{{/naverVerification}}
+  {{#ga4Id}}
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ga4Id}}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ga4Id}}');
+  </script>
+  {{/ga4Id}}
+  <style>
+    :root { --fg:#111827; --muted:#4b5563; --accent:#2563eb; --bg:#ffffff; --soft:#f3f4f6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans KR", sans-serif; color:var(--fg); background:var(--bg); line-height:1.65; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 48px 20px; }
+    header h1 { font-size: 2rem; line-height:1.25; margin:0 0 12px; }
+    .lead { color:var(--muted); font-size:1.05rem; }
+    section { margin: 32px 0; }
+    h2 { font-size:1.3rem; margin:24px 0 8px; }
+    .cta { display:inline-block; margin-top:16px; padding:12px 20px; border-radius:10px; background:var(--accent); color:#fff; text-decoration:none; font-weight:600; }
+    ul { padding-left: 1.2rem; }
+    li { margin: 6px 0; }
+    .box { background:var(--soft); border-radius:12px; padding:18px 20px; }
+    footer { margin-top:48px; padding-top:20px; border-top:1px solid #e5e7eb; color:var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>{{title}}</h1>
+      <p class="lead">{{description}}</p>
+      {{#cta}}<a class="cta" href="{{ctaHref}}">{{cta}}</a>{{/cta}}
+    </header>
+    <main>
+      {{#sections}}
+      <section>
+        <h2>{{heading}}</h2>
+        <div>{{{html}}}</div>
+      </section>
+      {{/sections}}
+      {{#faq.length}}
+      <section class="box">
+        <h2>자주 묻는 질문</h2>
+        {{#faq}}
+        <div>
+          <h3>{{q}}</h3>
+          <p>{{a}}</p>
+        </div>
+        {{/faq}}
+      </section>
+      {{/faq.length}}
+    </main>
+    <footer>
+      <p>© {{year}} {{siteName}}</p>
+    </footer>
+  </div>
+  {{#jsonLd}}
+  <script type="application/ld+json">{{{jsonLd}}}</script>
+  {{/jsonLd}}
+</body>
+</html>

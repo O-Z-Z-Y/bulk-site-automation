@@ -1,0 +1,337 @@
+{
+  "slug": "seoul-plumbing",
+  "title": "서울 배관 24시",
+  "description": "서울 전 지역 24시간 출장 누수 수리·배관 막힘 해결. 강남·송파·서초 빠른 방문 상담.",
+  "provider": "cloudflare-pages",
+  "baseUrl": "",
+  "customDomain": "",
+  "pages": [
+    {
+      "slug": "/",
+      "title": "서울 배관 24시 — 24시간 누수 수리 출장",
+      "description": "서울 전 지역 24시간 출장 누수 수리·배관 막힘 해결.",
+      "sections": [
+        {
+          "heading": "24시간 긴급 출장",
+          "body": "누수, 배관 막힘, 수도꼭지 교체까지 서울 전 지역 24시간 출장합니다. 전화 한 통이면 30분 내 방문합니다."
+        },
+        {
+          "heading": "투명한 견적",
+          "body": "방문 전 전화 상담으로 대략적인 비용을 안내하고, 작업 전 최종 견적을 확인받은 뒤 진행합니다."
+        }
+      ],
+      "cta": "지금 전화 상담",
+      "ctaHref": "tel:010-0000-0000",
+      "faq": [
+        {
+          "q": "야간에도 출장 가능한가요?",
+          "a": "네, 24시간 상담 및 출장이 가능합니다."
+        },
+        {
+          "q": "견적은 무료인가요?",
+          "a": "전화 상담과 방문 견적은 무료입니다."
+        }
+      ]
+    },
+    {
+      "slug": "/service",
+      "title": "서비스 안내 — 서울 배관 24시",
+      "description": "누수 탐지, 배관 막힘, 수도꼭지·변기 교체 등 주요 서비스를 안내합니다.",
+      "sections": [
+        {
+          "heading": "주요 서비스",
+          "body": "<ul><li>누수 탐지 및 수리</li><li>하수구·배관 막힘 뚫기</li><li>수도꼭지·변기 교체</li><li>보일러 배관 점검</li></ul>"
+        }
+      ],
+      "cta": "서비스 문의",
+      "ctaHref": "tel:010-0000-0000"
+    },
+    {
+      "slug": "/contact",
+      "title": "문의 — 서울 배관 24시",
+      "description": "전화 상담으로 빠르게 예약하세요.",
+      "sections": [
+        {
+          "heading": "상담 안내",
+          "body": "전화 010-0000-0000 로 연락 주시면 위치와 증상을 확인한 뒤 가장 가까운 기사를 배정합니다."
+        }
+      ],
+      "cta": "전화하기",
+      "ctaHref": "tel:010-0000-0000"
+    }
+  ],
+  "meta": {
+    "primaryKeyword": "서울 누수 수리",
+    "secondaryKeywords": [
+      "강남 배관 막힘",
+      "24시 출장 배관"
+    ],
+    "cta": "지금 전화 상담",
+    "ctaHref": "tel:010-0000-0000"
+  },
+  "builtAt": "2026-12-30T08:50:50.843Z",
+  "distDir": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\bulk-site-automation\\sites\\seoul-plumbing\\dist",
+  "template": "local",
+  "references": {
+    "file": "C:\\Users\\admin\\Documents\\deepseek-harness\\default-workspace\\bulk-site-automation\\sites\\seoul-plumbing\\references.json",
+    "count": 1,
+    "summary": {
+      "count": 1,
+      "topHeadings": [],
+      "titles": [
+        "Example Domain"
+      ]
+    },
+    "updatedAt": "2026-12-30T07:31:22.849Z"
+  },
+  "keywords": [
+    {
+      "keyword": "서울 누수 수리",
+      "priority": "normal",
+      "required": false
+    },
+    {
+      "keyword": "강남 배관 막힘",
+      "priority": "normal",
+      "required": true,
+      "intent": ""
+    },
+    {
+      "keyword": "24시 출장 배관",
+      "priority": "normal",
+      "required": false
+    }
+  ],
+  "rankHistory": [
+    {
+      "at": "2026-12-30T09:41:25.087Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-30T09:41:23.460Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-30T09:41:24.099Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24? ?? ??",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-30T09:41:25.086Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "fingerprint": {
+    "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "platform": "MacIntel",
+    "vendor": "Google Inc.",
+    "locale": "ko-KR",
+    "acceptLanguage": "ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7",
+    "timezone": "Asia/Seoul",
+    "viewport": {
+      "width": 1536,
+      "height": 864
+    },
+    "screen": {
+      "width": 1366,
+      "height": 768,
+      "availWidth": 1366,
+      "availHeight": 728
+    },
+    "deviceScaleFactor": 1,
+    "hardwareConcurrency": 16,
+    "deviceMemory": 16,
+    "webgl": {
+      "vendor": "Google Inc. (Intel)",
+      "renderer": "ANGLE (Intel, Intel(R) UHD Graphics 620 Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "canvasNoiseSeed": 443200898,
+    "audioNoiseSeed": 7225,
+    "doNotTrack": null,
+    "colorScheme": "dark",
+    "touch": false,
+    "webrtc": "disable",
+    "plugins": [
+      {
+        "name": "PDF Viewer",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Chrome PDF Viewer",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Chromium PDF Viewer",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "Microsoft Edge PDF Viewer",
+        "filename": "internal-pdf-viewer"
+      },
+      {
+        "name": "WebKit built-in PDF",
+        "filename": "internal-pdf-viewer"
+      }
+    ],
+    "createdAt": "2026-12-31T01:21:28.713Z"
+  },
+  "designQa": [
+    {
+      "at": "2026-12-31T02:30:40.765Z",
+      "score": 92,
+      "passed": 11,
+      "total": 12,
+      "issues": [
+        "본문 텍스트 충분: 298자"
+      ]
+    }
+  ],
+  "lastDesignQa": {
+    "slug": "seoul-plumbing",
+    "url": "http://host.docker.internal:8099",
+    "checkedAt": "2026-12-31T02:30:40.765Z",
+    "score": 92,
+    "passed": 11,
+    "total": 12,
+    "checks": [
+      {
+        "name": "HTTP 200",
+        "ok": true,
+        "detail": "status 200"
+      },
+      {
+        "name": "title 존재",
+        "ok": true,
+        "detail": "\"서울 배관 24시 — 24시간 누수 수리 출장\""
+      },
+      {
+        "name": "meta description",
+        "ok": true,
+        "detail": "len 31"
+      },
+      {
+        "name": "h1 1개",
+        "ok": true,
+        "detail": "1개"
+      },
+      {
+        "name": "h2 존재",
+        "ok": true,
+        "detail": "3개"
+      },
+      {
+        "name": "viewport 메타",
+        "ok": true,
+        "detail": "meta[name=viewport]"
+      },
+      {
+        "name": "반응형(@media)",
+        "ok": true,
+        "detail": "감지 실패(인라인 스타일/외부 css 확인)"
+      },
+      {
+        "name": "img alt",
+        "ok": true,
+        "detail": "alt 없는 이미지 0/0"
+      },
+      {
+        "name": "빈 링크",
+        "ok": true,
+        "detail": "0/1"
+      },
+      {
+        "name": "모바일 가로 오버플로 없음",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "name": "콘솔 에러 없음",
+        "ok": true,
+        "detail": "0개"
+      },
+      {
+        "name": "본문 텍스트 충분",
+        "ok": false,
+        "detail": "298자"
+      }
+    ],
+    "issues": [
+      "본문 텍스트 충분: 298자"
+    ],
+    "shots": [
+      "shots/2026-12-31/desktop-1280.png",
+      "shots/2026-12-31/mobile-375.png"
+    ],
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "status": 200,
+      "title": "서울 배관 24시 — 24시간 누수 수리 출장",
+      "desc": "서울 전 지역 24시간 출장 누수 수리·배관 막힘 해결.",
+      "h1": 1,
+      "h2": 3,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "links": 1,
+      "emptyLinks": 0,
+      "viewportMeta": true,
+      "overflow": false,
+      "hasMedia": false,
+      "textLen": 298,
+      "consoleErrors": []
+    },
+    "mobile": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "status": 200,
+      "title": "서울 배관 24시 — 24시간 누수 수리 출장",
+      "desc": "서울 전 지역 24시간 출장 누수 수리·배관 막힘 해결.",
+      "h1": 1,
+      "h2": 3,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "links": 1,
+      "emptyLinks": 0,
+      "viewportMeta": true,
+      "overflow": false,
+      "hasMedia": false,
+      "textLen": 298,
+      "consoleErrors": []
+    }
+  }
+}

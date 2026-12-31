@@ -1,0 +1,27 @@
+services:
+  automation:
+    build: .
+    image: bulk-site-automation:latest
+    container_name: bulk-site-automation
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PORT=8787
+      - HOST=0.0.0.0
+    ports:
+      - "127.0.0.1:8787:8787"   # 로컬 테스트용. 외부 노출 시 0.0.0.0:8787 + 리버스프록시/방화벽
+    volumes:
+      - ./sites:/app/sites
+      - ./state:/app/state
+      - ./logs:/app/logs
+      - ./references:/app/references
+      # 대시보드 환경설정(.env 편집)을 호스트 .env 에 바로 반영하기 위한 마운트
+      - ./.env:/app/.env
+      # Google 서비스 계정 JSON (호스트 ./secrets/sheets-key.json → 컨테이너 /app/secrets/sheets-key.json)
+      - ./secrets:/app/secrets:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

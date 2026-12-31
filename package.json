@@ -1,0 +1,30 @@
+{
+  "name": "bulk-site-automation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "닷홈 / Cloudflare Pages / Netlify 대량 배포 자동화 + OpenRouter 팀 에이전트 오케스트레이터",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "cli": "node src/cli.js",
+    "init": "node src/cli.js init",
+    "deploy:one": "node src/cli.js deploy --site",
+    "deploy:all": "node src/cli.js deploy-all",
+    "build:site": "node src/cli.js build",
+    "validate": "node src/cli.js validate",
+    "register": "node src/cli.js register",
+    "monitor": "node src/cli.js monitor"
+  },
+  "dependencies": {
+    "basic-ftp": "^6.2.8",
+    "fast-xml-parser": "^4.5.0",
+    "playwright": "^1.66.1",
+    "playwright-core": "^1.66.1",
+    "ssh2-sftp-client": "^13.0.1",
+    "tar": "^7.4.3"
+  }
+}

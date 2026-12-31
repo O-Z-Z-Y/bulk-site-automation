@@ -1,0 +1,233 @@
+{
+  "slug": "example-test",
+  "title": "Example Page (Netlify 자동배포 테스트)",
+  "description": "가상이메일 계정으로 가입한 Netlify에 자동 배포된 예제 페이지입니다.",
+  "provider": "netlify",
+  "baseUrl": "https://bsa-example-20261231-s83.netlify.app",
+  "customDomain": "",
+  "template": "clean",
+  "pages": [
+    {
+      "slug": "/",
+      "title": "Example Page",
+      "description": "Netlify 자동 배포 예제",
+      "sections": [
+        {
+          "heading": "자동 배포 성공",
+          "body": "이 페이지는 bulk-site-automation 파이프라인이 가상이메일 계정으로 가입한 Netlify 사이트에 자동으로 배포한 결과입니다."
+        },
+        {
+          "heading": "무엇이 증명됐나",
+          "body": "가상이메일 발급 → Netlify 가입 → API 토큰 → 배포 → 모니터링 → 시트 기록 전 단계가 자동으로 이어졌습니다."
+        }
+      ],
+      "cta": "파이프라인 보기",
+      "ctaHref": "#"
+    }
+  ],
+  "meta": {
+    "primaryKeyword": "netlify 자동 배포"
+  },
+  "keywords": [
+    "netlify 자동 배포 테스트"
+  ],
+  "createdAt": "2026-12-31T03:21:05.111Z",
+  "builtAt": "2026-12-31T03:21:10.025Z",
+  "distDir": "/app/sites/example-test/dist",
+  "deploy": {
+    "provider": "netlify",
+    "result": {
+      "provider": "netlify",
+      "siteId": "bbc300ad-8e95-4cca-b809-9b3261710f50",
+      "name": "bsa-example-20261231-s83",
+      "deployId": "6b35ca27e225b6a52b378001",
+      "state": "ready",
+      "url": "https://bsa-example-20261231-s83.netlify.app",
+      "uploaded": 5,
+      "files": 5
+    },
+    "at": "2026-12-31T03:21:15.186Z"
+  },
+  "rankHistory": [
+    {
+      "at": "2026-12-31T03:21:28.498Z",
+      "engine": "naver",
+      "hosts": [
+        "bsa-example-20261231-s83.netlify.app",
+        "example-test.netlify.app"
+      ],
+      "checked": 1,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "netlify 자동 배포 테스트",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T03:21:28.496Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2026-12-31T03:21:56.488Z",
+      "engine": "naver",
+      "hosts": [
+        "bsa-example-20261231-s83.netlify.app",
+        "example-test.netlify.app"
+      ],
+      "checked": 1,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "netlify 자동 배포 테스트",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2026-12-31T03:21:56.485Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "designQa": [
+    {
+      "at": "2026-12-31T03:22:04.385Z",
+      "score": 83,
+      "passed": 10,
+      "total": 12,
+      "issues": [
+        "meta description: len 16",
+        "본문 텍스트 충분: 244자"
+      ]
+    }
+  ],
+  "lastDesignQa": {
+    "slug": "example-test",
+    "url": "https://bsa-example-20261231-s83.netlify.app",
+    "checkedAt": "2026-12-31T03:22:04.385Z",
+    "score": 83,
+    "passed": 10,
+    "total": 12,
+    "checks": [
+      {
+        "name": "HTTP 200",
+        "ok": true,
+        "detail": "status 200"
+      },
+      {
+        "name": "title 존재",
+        "ok": true,
+        "detail": "\"Example Page\""
+      },
+      {
+        "name": "meta description",
+        "ok": false,
+        "detail": "len 16"
+      },
+      {
+        "name": "h1 1개",
+        "ok": true,
+        "detail": "1개"
+      },
+      {
+        "name": "h2 존재",
+        "ok": true,
+        "detail": "2개"
+      },
+      {
+        "name": "viewport 메타",
+        "ok": true,
+        "detail": "meta[name=viewport]"
+      },
+      {
+        "name": "반응형(@media)",
+        "ok": true,
+        "detail": "감지 실패(인라인 스타일/외부 css 확인)"
+      },
+      {
+        "name": "img alt",
+        "ok": true,
+        "detail": "alt 없는 이미지 0/0"
+      },
+      {
+        "name": "빈 링크",
+        "ok": true,
+        "detail": "1/1"
+      },
+      {
+        "name": "모바일 가로 오버플로 없음",
+        "ok": true,
+        "detail": "ok"
+      },
+      {
+        "name": "콘솔 에러 없음",
+        "ok": true,
+        "detail": "0개"
+      },
+      {
+        "name": "본문 텍스트 충분",
+        "ok": false,
+        "detail": "244자"
+      }
+    ],
+    "issues": [
+      "meta description: len 16",
+      "본문 텍스트 충분: 244자"
+    ],
+    "shots": [
+      "shots/2026-12-31/desktop-1280.png",
+      "shots/2026-12-31/mobile-375.png"
+    ],
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "status": 200,
+      "title": "Example Page",
+      "desc": "Netlify 자동 배포 예제",
+      "h1": 1,
+      "h2": 2,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "links": 1,
+      "emptyLinks": 1,
+      "viewportMeta": true,
+      "overflow": false,
+      "hasMedia": false,
+      "textLen": 244,
+      "consoleErrors": []
+    },
+    "mobile": {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "status": 200,
+      "title": "Example Page",
+      "desc": "Netlify 자동 배포 예제",
+      "h1": 1,
+      "h2": 2,
+      "imgs": 0,
+      "imgsNoAlt": 0,
+      "links": 1,
+      "emptyLinks": 1,
+      "viewportMeta": true,
+      "overflow": false,
+      "hasMedia": false,
+      "textLen": 244,
+      "consoleErrors": []
+    }
+  }
+}
