@@ -161,7 +161,9 @@ function compile(files, source, kind, budget) {
 export function listDesigns(dir = LIBRARY) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).filter(id => packId.test(id))
-    .flatMap(id => JSON.parse(fs.readFileSync(path.join(dir,id,'index.json'),'utf8')))
+    // A ZIP index records the full upload, including items reused from earlier ZIPs.
+    .flatMap(id => JSON.parse(fs.readFileSync(path.join(dir,id,'index.json'),'utf8'))
+      .filter(item => item.name.startsWith(id + '-')))
     .sort((a,b) => b.createdAt.localeCompare(a.createdAt));
 }
 
@@ -178,7 +180,7 @@ export async function importDesigns(bytes, kind, dir = LIBRARY) {
   if (bytes.length > ZIP_LIMIT) fail('ZIP은 20MB까지 지원합니다.');
   const id = prefix + createHash('sha256').update(bytes).digest('hex').slice(0,20);
   const destination = path.join(dir,id);
-  const existing = () => ({duplicate:true, items:JSON.parse(fs.readFileSync(path.join(destination,'index.json'),'utf8'))});
+  const existing = () => ({duplicate:true, added:0, items:JSON.parse(fs.readFileSync(path.join(destination,'index.json'),'utf8'))});
   if (fs.existsSync(destination)) return existing();
   const files = await unpack(bytes);
   const entries = [...files.keys()].filter(f => /\.html?$/i.test(f) || (kind === 'reference' && (image(f) || /\.(txt|md)$/i.test(f))));
@@ -187,6 +189,8 @@ export async function importDesigns(bytes, kind, dir = LIBRARY) {
   const tmp = fs.mkdtempSync(path.join(dir,'.import-'));
   try {
     const budget = { bytes:0 }, createdAt = new Date().toISOString();
+    const known = listDesigns(dir).filter(d => d.kind === kind);
+    let added = 0;
     const items = entries.map((source,i) => {
       const name = id + '-' + i;
       const data = files.get(source);
@@ -200,15 +204,20 @@ export async function importDesigns(bytes, kind, dir = LIBRARY) {
       } else {
         ({html,mode} = compile(files,source,kind,budget));
       }
+      // Compare the compiled output so changes in linked styles and images are preserved.
+      const match = known.find(d => d.source === source && fs.readFileSync(designPath(d.name,dir),'utf8') === html);
+      if (match) return match;
+      added++;
       const label = (/^index\.html?$/i.test(posix.basename(source)) && posix.dirname(source) !== '.'
         ? posix.basename(posix.dirname(source)) : posix.basename(source,posix.extname(source))).slice(0,90);
       fs.writeFileSync(path.join(tmp,name+'.html'),html);
       return {name,label,kind,mode,createdAt,source};
     });
+    if (!added) return {duplicate:true, added, items};
     fs.writeFileSync(path.join(tmp,'index.json'),JSON.stringify(items));
     if (fs.existsSync(destination)) return existing();
     fs.renameSync(tmp,destination);
-    return {duplicate:false, items};
+    return {duplicate:false, added, items};
   } finally {
     if (fs.existsSync(tmp)) fs.rmSync(tmp,{recursive:true,force:true});
   }

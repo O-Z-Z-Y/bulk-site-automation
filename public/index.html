@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>배포 대시보드 · BulkSite</title>
   <link rel="icon" href="/public/mark.svg">
-  <link rel="stylesheet" href="/public/dashboard.css?v=4">
+  <link rel="stylesheet" href="/public/dashboard.css?v=5">
   <script>if (localStorage.getItem('bsa_theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>
 </head>
 <body>
@@ -511,7 +511,7 @@
 </dialog>
 
 <script type="module">
-import { setupDashboard } from '/public/dashboard.js?v=6';
+import { setupDashboard } from '/public/dashboard.js?v=7';
   const $ = (id) => document.getElementById(id);
   const store = {
     get token() { return localStorage.getItem('bsa_token') || ''; },

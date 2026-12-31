@@ -64,6 +64,7 @@ try {
       }));
       assert.deepEqual(info,{width,linked:true,before:'hero',stories:8,cards:9,questions:6},key+' '+width);
       if (kind) {
+        if (kind === 'PC') previews.at(-1).cover = (await page.screenshot({type:'jpeg',quality:78})).toString('base64');
         const jpg = await page.screenshot({type:'jpeg',quality:90,fullPage:true});
         refs.push([name+' · '+kind+'.jpg',jpg]);
         await page.screenshot({path:path.join(output,key+'-'+kind+'.png')});
@@ -85,18 +86,23 @@ try {
   }
   assert.deepEqual(errors,[]);
   const screenshots = await archive(refs,'Guide_References');
-  assert.equal((await importDesigns(screenshots,'reference',tmp)).items.length,6);
+  assert.equal((await importDesigns(screenshots,'reference',tmp)).items.length,editions.length * 2);
   const collection = read('gallery.html').replace('/*PAGES*/',JSON.stringify(previews));
   fs.writeFileSync(path.join(output,'index.html'),collection);
   await page.setContent(collection);
   const frame = page.frameLocator('iframe');
-  for (let i=0;i<3;i++) {
-    await page.locator('nav button').nth(i).click();
+  for (let i=0;i<editions.length;i++) {
+    await page.locator('.tile button').nth(i).click();
     await frame.locator('body.'+editions[i].key).waitFor({timeout:3000});
     await frame.locator('.topic-card').first().click();
     await page.frames()[1].waitForFunction(()=>location.hash==='#section-1',null,{timeout:3000});
     assert.equal(await frame.locator('.story').count(),8);
+    await page.locator('#phone').click();
+    assert.equal(await frame.locator('body').evaluate(()=>innerWidth),390);
+    await page.locator('#back').click();
   }
+  assert.deepEqual(errors,[]);
+  console.log('Gallery OK ·',editions.length,'templates');
 } finally {
   await browser.close();
   fs.rmSync(tmp,{recursive:true,force:true});

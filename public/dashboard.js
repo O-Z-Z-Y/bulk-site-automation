@@ -1,4 +1,4 @@
-import { setupDesigns } from './designs.js?v=2';
+import { setupDesigns } from './designs.js?v=3';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const time = iso => iso ? new Date(iso).toTimeString().slice(0, 8) : '–';

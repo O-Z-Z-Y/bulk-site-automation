@@ -41,6 +41,26 @@ test('ZIP imports Korean paths, shared styles and image files as portable templa
   assert.match(output,/rel="canonical"/);
   assert.doesNotMatch(output,/\{\{|ga4Id|googletagmanager/);
 });
+test('Overlapping ZIPs reuse matching entries while retaining modified editions',async t=>{
+  const dir = temporary(t);
+  const a = ['A/index.html','<link rel="stylesheet" href="style.css">'+slot];
+  const style = ['A/style.css','body{color:red}'];
+  const b = ['B/index.html',slot];
+  const first = await importDesigns(await archive([a,style]),'template',dir);
+  const pack = await archive([a,style,b]);
+  const expanded = await importDesigns(pack,'template',dir);
+  assert.equal(expanded.added,1);
+  assert.deepEqual(expanded.items[0],first.items[0]);
+  assert.deepEqual((await importDesigns(pack,'template',dir)).items,expanded.items);
+  assert.equal((await importDesigns(await archive([b]),'template',dir)).added,0);
+  assert.equal(listDesigns(dir).length,2);
+  const modified = await importDesigns(await archive([a,[style[0],'body{color:blue}']]),'template',dir);
+  assert.equal(modified.added,1);
+  assert.notEqual(modified.items[0].name,first.items[0].name);
+  assert.match(fs.readFileSync(designPath(first.items[0].name,dir),'utf8'),/color:red/);
+  assert.equal(listDesigns(dir).length,3);
+});
+
 test('Bad paths, active content, template expansion, broken files and oversize archives leave no partial imports',async t=>{
   const dir = temporary(t);
   const bad = [['../evil.html',slot],['bad.js','alert(1)'],['none.html','<p>no slot</p>'],['active.html',slot+'<script>bad()</script>'],

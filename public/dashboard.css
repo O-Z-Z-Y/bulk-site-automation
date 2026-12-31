@@ -353,6 +353,8 @@ dialog::backdrop,#shade { background:#0e162961; backdrop-filter:blur(3px) }
 #designHelp { margin:0; font-size:12px; overflow-wrap:anywhere; line-height:1.65 }
 #designItems { display:grid; gap:6px; max-height:38dvh; overflow:auto; padding:2px }
 #designItems button { justify-content:start; text-align:left; white-space:normal; overflow-wrap:anywhere; padding:12px 10px; min-height:44px; gap:10px }
+#designItems button:has(img) { padding:7px; gap:9px }
+#designItems img { width:46px; height:38px; object-fit:contain; flex:none; border-radius:6px }
 #designItems small { font:600 11px system-ui; border-radius:5px; background:var(--sub); color:var(--muted); padding:4px 6px; flex:none }
 #designItems button[aria-pressed=true] { color:var(--accent); border-color:var(--accent); background:var(--tint) }
 .preview-tools .design-switch { flex:none }

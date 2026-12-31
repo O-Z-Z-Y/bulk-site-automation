@@ -23,6 +23,14 @@ export function setupDesigns({ api, loadAll, addLog, getSites }) {
   async function refresh() {
     catalog = await api('/designs');
     catalog.templates.sort((a,b) => Number(!!b.imported)-Number(!!a.imported));
+    // Keep a series together when a later ZIP adds more editions.
+    for (const list of [catalog.templates,catalog.references]) {
+      const rank = item => item.guide?.order || item.order;
+      const first = list.findIndex(rank);
+      if (first < 0) continue;
+      const guides = list.filter(rank).sort((a,b) => rank(a)-rank(b));
+      list.splice(first,list.length-first,...guides,...list.slice(first).filter(item=>!rank(item)));
+    }
     fill($('newTemplate'),catalog.templates);
     fill($('newReference'),catalog.references,'선택 안 함');
     fill($('bulkTemplate'),catalog.templates,'항목별 템플릿 사용');
@@ -95,7 +103,14 @@ export function setupDesigns({ api, loadAll, addLog, getSites }) {
       b.title = item.source || item.file;
       const type = document.createElement('small');
       type.textContent = reference() ? item.mode.toUpperCase() : item.imported ? 'ZIP' : item.builtin ? '기본' : '직접';
-      b.append(type,document.createTextNode(item.label));
+      if (item.guide) {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.src = item.guide.src;
+        img.style.backgroundColor = item.guide.background;
+        b.append(img);
+      } else b.append(type);
+      b.append(document.createTextNode(item.label));
       b.onclick = () => { status(); show(item); };
       return b;
     }));
@@ -152,7 +167,9 @@ export function setupDesigns({ api, loadAll, addLog, getSites }) {
       await refresh();
       if (modal.open && type === kind) {
         draw(result.items[0].name);
-        status((result.duplicate ? '이미 등록된 ZIP입니다. ' : '보관함에 추가했습니다. ') + result.items.length + '개 항목');
+        const reused = result.items.length - result.added;
+        status(result.duplicate ? '모두 보관함에 있습니다. ' + reused + '개 항목'
+          : result.added + '개 추가 완료' + (reused ? ' · 기존 ' + reused + '개 유지' : ''));
       }
     } catch (e) { status(e.message,true); }
     finally { drop.disabled = uploading = false; if (!frame.hidden) use.disabled = false; }

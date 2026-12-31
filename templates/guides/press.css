@@ -1,0 +1,51 @@
+:root{--guide-width:min(90%,1260px);--paper:#fbf7eb;--ink:#192f3d;--sub:#45515a;--accent:#a54429;--btn:#fffaf0;--soft:#efeada;--line:#b4b1a0}
+h1,h2,.logo,.press .topic-head h2,.press .topic-card strong{font-family:Georgia,"Noto Serif KR",Batang,serif}
+.mast{border-block:4px double var(--ink);margin-top:19px;min-height:65px;padding-block:10px}
+.logo i{border:2px solid;background:repeating-linear-gradient(to bottom,transparent 0 4px,var(--ink) 4px 6px);height:26px;transform:rotate(-4deg)}
+.logo i:before{background:var(--accent);width:13px;height:14px;border:2px solid var(--paper);left:1px;top:0}
+.logo{font-weight:800}
+.utility{background:none;padding:0}
+.stage{display:block;text-align:center}
+.intro{padding:35px 0 0}
+.kicker{justify-content:center;gap:13px;margin-bottom:16px}
+.kicker:before,.kicker:after{content:"";display:block;width:31px;height:1px;background:currentColor;border-radius:0}
+h1{font-size:clamp(37px,4.45vw,64px);font-weight:600}
+h1 em{display:inline-block;margin-left:.28em;color:inherit}
+.lead{margin:19px auto 0;max-width:44em;font-size:16px}
+.action{border-radius:0}
+.hero .action{color:var(--accent);background:none;padding:5px 0;border-bottom:1px solid;margin-top:14px;gap:12px}
+figure{position:relative;aspect-ratio:1400/215;margin-top:-36px;z-index:-1}
+figure img{width:100%;object-fit:fill}
+.press .topic-rail{--rail-gap:0px;padding-top:26px}
+.press .topic-rail button{border-radius:0;width:36px;height:34px}
+.press .topic-head{margin:0 0 12px}
+.press .topic-list{padding:18px 0;border-block:1px solid var(--ink)}
+.press .topic-card{padding:4px 22px 9px;border-right:1px solid var(--line);background:none;border-radius:0}
+.press .topic-card:first-child{padding-left:0}
+.press .topic-top:before{content:"No. " attr(data-number);color:var(--accent);font:italic 18px Georgia,serif}
+.press .topic-icon{display:none}
+.press .topic-card:hover strong{text-decoration:underline}
+.press .topic-progress{display:none}
+.reading{display:block;width:min(90%,1000px);margin-top:30px}
+.press aside{position:static;border-bottom:3px solid;padding-bottom:12px}
+aside h2{margin:0}
+.toc{display:none}
+.press .story{display:grid;grid-template-columns:30% 1fr;gap:6%;padding:38px 0;margin:0}
+.title{display:block}
+.title h2{margin-top:11px;font-size:25px}
+.num{font:italic 29px Georgia,serif}
+.copy{margin:0}
+.outro{background:var(--ink);border-radius:0}
+@media(max-width:740px){
+ .mast{margin-top:10px;min-height:56px}
+ .logo{font-size:18px}
+ .intro{padding-top:28px}
+ h1{font-size:clamp(28px,8.6vw,45px)}
+ h1 em{display:block;margin:0}
+ .lead{font-size:15px}
+ figure{height:auto;margin-top:14px}
+ .press .topic-card{padding:5px 17px 10px}
+ .press .story{display:block;padding:25px 0}
+ .title{display:flex;margin-bottom:12px}
+ .title h2{margin:0;font-size:21px}
+}

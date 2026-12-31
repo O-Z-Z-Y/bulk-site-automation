@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480">
+<defs>
+ <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#251c17"/></pattern>
+ <path id="pop" d="M-20-18-8-12 0-36 9-13 32-18 17-3 35 15 12 12 6 33-4 14-28 23-18 3-39-10-17-10Z"/>
+</defs>
+<circle cx="278" cy="252" r="205" fill="url(#dots)"/>
+<g stroke="#211d28" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+ <g transform="rotate(-7 278 255)">
+  <path d="M92 146q0-17 17-17H211l33 35h195q16 0 16 16v204q0 18-18 18H109q-17 0-17-17Z" fill="#211d28" transform="translate(9 11)"/>
+  <path d="M92 146q0-17 17-17H211l33 35h195q16 0 16 16v204q0 18-18 18H109q-17 0-17-17Z" fill="#2854f5"/>
+  <path d="M112 175h319v207H112Z" fill="#153ab7"/>
+  <g transform="rotate(18 295 180)"><rect x="238" y="99" width="197" height="223" rx="10" fill="#ff9568"/><path d="M261 134h135m-135 29h74"/></g>
+  <g transform="rotate(-3 254 198)">
+   <rect x="143" y="80" width="229" height="256" rx="11" fill="#fffcf2"/>
+   <rect x="145" y="81" width="226" height="36" rx="9" fill="#fcadb9"/>
+   <path d="M144 117h228"/><circle cx="163" cy="98" r="4"/><circle cx="180" cy="98" r="4"/><circle cx="197" cy="98" r="4"/>
+   <rect x="166" y="142" width="30" height="30" rx="5" fill="#ffda45"/><path d="m174 154 8 9 19-23M214 154h118m-118 26h68m-116 28h162M166 233h117"/>
+  </g>
+  <path d="M94 385 124 230q3-16 19-16h324q23 0 18 24l-31 148q-4 16-22 16H110q-20 0-16-17Z" fill="#406fff"/>
+  <path d="m116 365 25-129h148" fill="none" stroke="#99c4ff"/>
+  <rect x="153" y="304" width="113" height="58" rx="10" fill="#fffbf0" transform="skewX(-6)"/>
+  <path d="M162 324h60m-60 17h36" stroke-width="5"/>
+ </g>
+ <g transform="translate(420 334) rotate(-14)">
+  <path d="M-47-60 69 28 9 33 27 104H-13L-29 40-76 65Z" fill="#201c28" transform="translate(9 10)"/>
+  <path d="M-47-60 69 28 9 33 27 104H-13L-29 40-76 65Z" fill="white"/>
+ </g>
+ <path d="m362 253-8-25m-19 48-24-7m76-15 13-23" fill="none" stroke="#fff" stroke-width="8"/>
+ <g transform="translate(448 97) rotate(12)">
+  <circle r="61" fill="#201c28" cx="6" cy="6"/><circle r="61" fill="#b4f780"/>
+  <circle r="21" cx="-6" cy="-6" fill="#fff"/><path d="M10 11 31 32" stroke-width="13"/>
+ </g>
+ <use href="#pop" x="86" y="97" fill="#ff725b" stroke-width="4"/><use href="#pop" transform="translate(523 244) scale(.65)" fill="#fff" stroke-width="6"/>
+</g>
+</svg>

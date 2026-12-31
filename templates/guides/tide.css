@@ -1,0 +1,36 @@
+:root{--paper:#fbfefe;--ink:#0b3443;--sub:#385b68;--line:#cde2e7;--accent:#006d80;--btn:#fff;--soft:#e5f5f5}
+.logo i{border-radius:50%;background:#005c70;overflow:hidden}
+.logo i:before,.logo i:after{width:140%;height:90%;background:#59d5c4;top:50%;left:-19%;border-radius:50%;transform:rotate(-22deg)}
+.logo i:after{background:#a1edf0;top:68%;transform:rotate(15deg)}
+.hero{overflow:hidden;background:linear-gradient(#b6e6f0,#daf4f3)}
+.mast{min-height:70px}
+.utility{background:none;padding-inline:0}
+.stage{min-height:clamp(402px,35vw,550px);grid-template-columns:49% 51%}
+.stage figure{position:absolute;right:min(-7vw,calc((1180px - 100vw)/2));inset-block:0;width:64%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 30%)}
+.stage img{width:100%;object-fit:cover;object-position:54% 60%}
+h1{font-size:clamp(35px,4vw,60px);font-weight:760}
+.kicker{font-size:14px}
+.lead{max-width:22em}
+.action{border-radius:50px;padding-inline:26px;background:#064459}
+.tide .topic-card{--card-ink:#0b3443;border-radius:0 28px 28px 28px;background:linear-gradient(130deg,#ecf9f8,#def3f1);border:1px solid #cdebe9}
+.tide .topic-card:nth-child(even){background:linear-gradient(130deg,#f1f8ff,#e2f2fc);border-color:#d7e8f8}
+.tide .topic-goto{transform:rotate(-33deg)}
+.tide .topic-progress{height:2px}
+.reading{grid-template-columns:1fr 28%;gap:8%}
+.reading aside{grid-column:2;grid-row:1;background:var(--soft);border-radius:28px;padding:28px}
+.chapters{grid-column:1;grid-row:1}
+.toc{margin-top:17px}
+.num{width:43px;height:43px;background:#ceefee;border-radius:0 50% 50% 50%;display:grid;place-items:center;flex:none}
+.faq-inner{max-width:900px;display:block}
+.faq-inner>div:first-child{text-align:center;margin-bottom:28px}
+.outro{background:#064459;border-radius:0 42px 42px 42px}
+@media(min-width:1700px){.stage figure{width:60vw;right:calc((1180px - 100vw)/2)}.stage img{object-position:center 52%}}
+@media(max-width:740px){
+ .stage{min-height:0;width:100%;text-align:center}
+ .intro{padding-inline:6%;background:linear-gradient(#d3eff7,#a7e1ed)}
+ .intro p{margin-inline:auto}
+ .kicker{justify-content:center}
+ .stage figure{position:relative;mask-image:none;width:100%;right:0;height:61vw;max-height:400px}
+ .stage img{object-fit:cover}
+ .reading aside{background:none;padding:0}
+}

@@ -45,9 +45,16 @@ const questions = [
 ];
 
 export const editions = [
-  {key:'pocket',name:'01 포켓 · 모바일 가이드',brand:'포켓가이드',headline:'휴대폰 결제 내역,|어디부터 볼까요?',description:'소액결제와 콘텐츠이용료 구분부터 정기 구독 확인까지. 청구서에서 궁금했던 내용을 순서대로 살펴보세요.'},
-  {key:'ledger',name:'02 일지 · 에디토리얼',brand:'결제일지',headline:'이번 달 청구서를|읽는 여덟 가지 방법',description:'낯선 결제처와 반복되는 구독료, 취소한 주문까지. 영수증과 청구서를 나란히 놓고 한 줄씩 확인해 보세요.'},
-  {key:'momo',name:'03 모모 · 상담센터',brand:'모모도움방',headline:'알쏭달쏭한 결제,|같이 찾아봐요!',description:'이 금액이 어디서 나왔는지 궁금하셨죠? 휴대폰 요금 속 결제 내역을 찾고 확인하는 방법을 모았어요.'},
+  {key:'pocket',color:'#c8e1ff',name:'01 포켓 · 모바일 가이드',brand:'포켓가이드',headline:'휴대폰 결제 내역,|어디부터 볼까요?',description:'소액결제와 콘텐츠이용료 구분부터 정기 구독 확인까지. 청구서에서 궁금했던 내용을 순서대로 살펴보세요.'},
+  {key:'ledger',color:'#153f36',name:'02 일지 · 에디토리얼',brand:'결제일지',headline:'이번 달 청구서를|읽는 여덟 가지 방법',description:'낯선 결제처와 반복되는 구독료, 취소한 주문까지. 영수증과 청구서를 나란히 놓고 한 줄씩 확인해 보세요.'},
+  {key:'momo',color:'#ffe395',name:'03 모모 · 상담센터',brand:'모모도움방',headline:'알쏭달쏭한 결제,|같이 찾아봐요!',description:'이 금액이 어디서 나왔는지 궁금하셨죠? 휴대폰 요금 속 결제 내역을 찾고 확인하는 방법을 모았어요.'},
+  {key:'aurora',name:'04 오로라 · 다크 테크',brand:'오로라페이',headline:'휴대폰 결제의 흐름을|한눈에 살펴보세요',description:'구매한 날부터 청구서에 표시되기까지, 흩어져 있던 결제 기록을 하나씩 연결해 보세요.',color:'#171532'},
+  {key:'button',name:'05 단추 · 팝 매뉴얼',brand:'단추 가이드',headline:'내가 찾던 결제 기록,|여기서 시작!',description:'어디에서 결제했는지 기억이 흐릿할 때, 날짜와 금액을 실마리로 주문 한 건을 찾아보세요.',color:'#ffda45'},
+  {key:'press',name:'06 페이퍼 · 신문형',brand:'생활결제신문',headline:'청구서의 작은 글씨를|함께 읽는 시간',description:'매달 받는 명세서를 펼쳐 놓고 낯선 항목의 뜻과 정기 구독 내역을 차근차근 짚어봅니다.',color:'#f4ecdd'},
+  {key:'tide',name:'07 물결 · 풍경형',brand:'물결안내소',headline:'복잡했던 결제 내역,|차근차근 한 줄씩',description:'지금 보고 있는 결제 화면에서 어떤 항목을 살펴야 할지, 필요한 주제를 골라 시작하세요.',color:'#b7e5ed'},
+  {key:'note',name:'08 노트 · 체크리스트',brand:'오늘의 결제노트',headline:'이번 달 결제 목록,|같이 정리해요',description:'구독 날짜와 청구 항목을 나란히 적어 보세요. 다음 달에도 꺼내 볼 수 있는 확인 목록이 완성됩니다.',color:'#ded5ff'},
+  {key:'signal',name:'09 시그널 · 데이터형',brand:'시그널 리포트',headline:'결제 내역을 읽는|세 가지 기준',description:'어디서, 언제, 얼마를 결제했는지부터 확인하세요. 월별 내역과 주문 기록을 비교하는 순서를 정리했습니다.',color:'#163add'},
+  {key:'shelf',name:'10 책방 · 캐릭터형',brand:'고양이 책방',headline:'궁금한 결제 이야기,|한 장씩 펼쳐봐요',description:'매달 반복되는 구독부터 취소한 주문까지. 가장 궁금한 질문부터 골라 읽어도 좋아요.',color:'#ffb492'},
 ];
 
 export function sampleSite(edition = editions[0], brand = '', keyword = '') {

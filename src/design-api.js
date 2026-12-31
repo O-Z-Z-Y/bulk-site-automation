@@ -9,6 +9,20 @@ import { listTemplates } from './templates.js';
 import { renderPage } from './builder.js';
 import { designPath, importDesigns, listDesigns, ZIP_LIMIT } from './design-library.js';
 
+const guideCovers = new Map(editions.map(({key,name,color},index) => {
+  const file = new URL('../templates/guides/' + key + '.svg',import.meta.url);
+  return [name,{order:index+1,background:color,src:'data:image/svg+xml;base64,' + fs.readFileSync(file).toString('base64')}];
+}));
+
+function catalog() {
+  const templates = listTemplates().map(t => ({...t,guide:guideCovers.get(t.label)}));
+  const references = listDesigns().filter(d => d.kind === 'reference').map(d => {
+    const name = d.label.replace(/ · (PC|Mobile)$/, '');
+    return {...d,order:guideCovers.get(name)?.order};
+  });
+  return {templates,references};
+}
+
 async function readZip(req) {
   if (!req.headers['content-type']?.startsWith('application/zip')) throw new Error('ZIP 파일을 선택하세요.');
   if (Number(req.headers['content-length']) > ZIP_LIMIT) throw new Error('ZIP은 20MB까지 지원합니다.');
@@ -90,7 +104,7 @@ export async function designRequest(req, res, url, json, authorized) {
   const action = url.pathname.split('/')[3];
   const params = url.searchParams;
   try {
-    if (!action && req.method === 'GET') return json(res,200,{templates:listTemplates(),references:listDesigns().filter(d=>d.kind==='reference')});
+    if (!action && req.method === 'GET') return json(res,200,catalog());
     if (action === 'preview' && req.method === 'GET') return json(res,200,{html:preview(params)});
     if (action === 'attach' && req.method === 'POST') {
       const site = findSite(params.get('slug'));

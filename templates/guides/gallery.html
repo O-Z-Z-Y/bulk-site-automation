@@ -3,43 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BulkSite · 모바일 결제 가이드 3종</title>
+<title>BulkSite · 안내 페이지 디자인</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#e7ebf1;font:14px/1.5 "Noto Sans KR",system-ui,sans-serif;color:#141c2e;letter-spacing:-.04em;height:100dvh;display:flex;flex-direction:column}
-header,nav,aside{display:flex;align-items:center;gap:8px}header{padding:13px 2%;background:#fff;border-bottom:1px solid #d9dee7;flex-wrap:wrap;justify-content:space-between}
-strong{font:750 17px Arial,sans-serif;margin-right:10px}strong span{font:600 11px Arial,sans-serif;letter-spacing:.04em;color:#657594;margin-left:6px}
-button,a{font:inherit;font-weight:640;text-decoration:none;color:#465068;background:white;border:1px solid #dae0e9;border-radius:9px;padding:9px 15px;cursor:pointer}
-button:hover,a:hover{background:#f2f5f9}
-button[aria-pressed=true]{background:#17223e;color:#fff;border-color:#17223e}
-main{flex:1;overflow:hidden;min-height:0;display:flex;justify-content:center}
-iframe{border:none;max-width:100%;width:100%;background:white}
-.phone{width:390px;box-shadow:0 7px 45px #1c325b28}
-@media(max-width:940px){strong{display:none}nav{flex:auto}button,a{font-size:13px;padding:8px 10px}}
-@media(max-width:690px){header{gap:10px;padding:8px}nav{width:100%;gap:4px}nav button{flex:1}aside{width:100%;justify-content:space-between}button,a{font-size:12px;padding:7px}aside button{display:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f8;font:15px/1.6 "Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:#182239;letter-spacing:-.04em;word-break:keep-all}
+[hidden]{display:none!important}
+button,a{font:inherit;letter-spacing:inherit;cursor:pointer;border:1px solid #d6dce8;text-decoration:none;color:inherit;font-weight:640;background:white;border-radius:10px;padding:10px 15px}
+button:hover,a:hover{background:#eff4fe;color:#2547c7}
+:focus-visible{outline:3px solid #4065ff;outline-offset:3px}
+header,.tile div,nav,.actions,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,nav,.tile div{justify-content:space-between}
+main{width:min(92%,1460px);margin:auto;padding:clamp(32px,4vw,68px) 0}
+header{margin-bottom:32px;gap:22px}
+small{font:bold 13px/1.6 Arial,sans-serif;letter-spacing:.07em;color:#355cce}
+h1{font-size:clamp(28px,2.6vw,41px);line-height:1.32;margin:7px 0 10px;letter-spacing:-.06em}
+p{margin:0;color:#596580}
+.actions a:first-child,button[aria-pressed=true]{background:#1b2d50;border-color:#1b2d50;color:white}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.tile{background:white;border:1px solid #dfe4ef;border-radius:18px;overflow:hidden;box-shadow:0 3px 6px #222d4510;transition:box-shadow .2s}
+.tile:hover{box-shadow:0 6px 18px #12245820}
+.tile button{display:block;padding:0;width:100%;border:0;border-radius:0;position:relative}
+.tile button:focus-visible{outline-offset:-4px}
+.tile button:hover:after{content:'자세히 보기  ↗';background:#1b2d50e8;color:white;position:absolute;bottom:14px;right:14px;padding:8px 15px;border-radius:24px}
+.tile img{display:block;width:100%;aspect-ratio:1440/965}
+.tile div{padding:14px 18px;border-top:1px solid #edf0f6;font-size:16px}
+.tile a{font-size:13px;padding:6px 11px}
+#viewer{height:100dvh;display:flex;flex-direction:column;background:#e3e8f0}
+nav{padding:12px 2%;background:white;border-bottom:1px solid #ccd6e6}
+nav button,nav a{padding:8px 13px;font-size:14px}
+iframe{display:block;margin:auto;border:0;width:100%;flex:1;min-height:0;background:white;max-width:100%}
+iframe.phone{width:390px}
+@media(max-width:1080px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){#list{grid-template-columns:1fr;gap:19px}.tile div{padding:12px}nav{justify-content:center;padding:8px;gap:6px}nav button,nav a{padding:7px 9px;font-size:13px}.group{gap:5px}#label{font-size:14px}.actions a{font-size:14px;padding:9px}}
 </style>
-</head><body>
+</head>
+<body>
+<main>
 <header>
-<strong>BulkSite <span>GUIDES / 02</span></strong>
-<nav aria-label="디자인"><button>01 포켓</button><button>02 일지</button><button>03 모모</button></nav>
-<aside><button id="wide" aria-pressed="true">PC</button><button id="narrow" aria-pressed="false">모바일</button>
-<a href="Guide_Templates.zip" download>템플릿 ZIP ↓</a><a href="Guide_References.zip" download>레퍼런스 ZIP ↓</a><a id="full" target="_blank" rel="noopener">새 창 ↗</a></aside>
+<div><small>BULKSITE &nbsp; / &nbsp; DESIGN LIBRARY</small><h1>안내 페이지 템플릿 <span id="count"></span>종</h1>
+<p>화면을 눌러 PC와 모바일에서 주제별 카드, 본문 8개와 FAQ 6개를 확인하세요.</p></div>
+<div class="actions"><a href="Guide_Templates.zip" download>전체 템플릿 ZIP ↓</a><a href="Guide_References.zip" download>참고 이미지 ZIP ↓</a></div>
 </header>
-<main><iframe title="반응형 홈페이지 미리보기"></iframe></main>
+<div id="list"></div>
+</main>
+<div id="viewer" hidden>
+<nav><div class="group"><button id="back">← 목록</button><b id="label" aria-live="polite"></b></div>
+<div class="group"><button id="desktop" aria-pressed="true">PC</button><button id="phone" aria-pressed="false">모바일</button></div>
+<div class="group"><button id="prev" aria-label="이전 디자인">←</button><button id="next" aria-label="다음 디자인">→</button><a id="single" target="_blank" rel="noopener">새 창 ↗</a><a id="zip" download>ZIP ↓</a></div></nav>
+<iframe title="안내 페이지 미리보기"></iframe>
+</div>
 <script>
 const pages=/*PAGES*/;
-const frame=document.querySelector('iframe');
-const tabs=[...document.querySelectorAll('nav button')];
-function show(index){
- const {key,html}=pages[index];
- tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===index));
- if(frame.src)URL.revokeObjectURL(frame.src);
- frame.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(html),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
- document.querySelector('#full').href=key+'.html';
+const byId=id=>document.getElementById(id);
+const frame=document.querySelector('iframe'), main=document.querySelector('main');
+let active=0, address, scroll=0;
+function resize(mobile){
+ frame.classList.toggle('phone',mobile);
+ byId('phone').setAttribute('aria-pressed',String(mobile));
+ byId('desktop').setAttribute('aria-pressed',String(!mobile));
 }
-tabs.forEach((b,i)=>b.onclick=()=>show(i));
-for(const b of document.querySelectorAll('aside button'))b.onclick=()=>{
- frame.classList.toggle('phone',b.id==='narrow');
- for(const control of document.querySelectorAll('aside button'))control.setAttribute('aria-pressed',control===b);
-};
-show(0);
-</script></body></html>
+function openPage(index){
+ if(!main.hidden){scroll=window.scrollY; main.hidden=true; byId('viewer').hidden=false; resize(false); byId('back').focus();}
+ active=(index+pages.length)%pages.length;
+ const {key,name,html}=pages[active];
+ byId('label').textContent=name;
+ byId('single').href=key+'.html';
+ byId('zip').href=key+'.zip';
+ if(address) URL.revokeObjectURL(address);
+ address=URL.createObjectURL(new Blob([Uint8Array.from(atob(html),c=>c.charCodeAt(0))],{type:'text/html;charset=utf-8'}));
+ frame.src=address;
+}
+function closePage(){
+ byId('viewer').hidden=true;
+ frame.src='about:blank';
+ URL.revokeObjectURL(address); address=null;
+ main.hidden=false;
+ window.scrollTo(0,scroll);
+ byId('list').children[active].querySelector('button').focus({preventScroll:true});
+}
+byId('count').textContent=pages.length;
+pages.forEach(({key,name,cover},index)=>{
+ const tile=document.createElement('article'), button=document.createElement('button'), image=new Image();
+ const label=document.createElement('div'), title=document.createElement('b'), link=document.createElement('a');
+ tile.className='tile';
+ image.src='data:image/jpeg;base64,'+cover;
+ image.alt=name+' 미리보기';
+ button.append(image);
+ button.onclick=()=>openPage(index);
+ title.textContent=name;
+ link.href=key+'.zip'; link.download=''; link.textContent='ZIP ↓'; link.setAttribute('aria-label',name+' ZIP 다운로드');
+ label.append(title,link); tile.append(button,label); byId('list').append(tile);
+});
+byId('back').onclick=closePage;
+byId('next').onclick=()=>openPage(active+1);
+byId('prev').onclick=()=>openPage(active-1);
+byId('phone').onclick=()=>resize(true);
+byId('desktop').onclick=()=>resize(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&main.hidden)closePage()});
+</script>
+</body>
+</html>
