@@ -1,4 +1,4 @@
-/**
+﻿/**
  * 로컬 오케스트레이터 API 서버 (의존성 없이 node:http)
  *  - 팀 에이전트/봇/CI 어디서든 호출 가능
  *  - Authorization: Bearer <API_TOKEN>
@@ -46,6 +46,7 @@ import { deploymentStatus } from './deployers/status.js';
 import { generateFingerprint, getSiteFingerprint, regenerateFingerprint, FINGERPRINT_FIELDS } from './fingerprint.js';
 import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
+import { listAccounts, upsertAccount, deleteAccount, setDefaultAccount, assignSiteAccount, accountSummaries, PROVIDER_CRED_FIELDS } from './accounts.js';
 import { createAddress, listMessages, waitForVerification, emailConfigured, activeEmailProvider, extractAuth } from './emailbox.js';
 
 const PORT = Number(cfg('PORT', '8787'));
@@ -431,7 +432,17 @@ const server = http.createServer(async (req, res) => {
       if (req.method === 'GET' && ui === '/sites') return json(res, 200, listSites());
       if (req.method === 'GET' && ui === '/monitor') return json(res, 200, loadMonitorState());
       if (req.method === 'GET' && ui === '/templates') return json(res, 200, { templates: listTemplates() });
-      if (req.method === 'GET' && ui === '/accounts') return json(res, 200, accountsSnapshot());
+      if (req.method === 'GET' && ui === '/accounts') return json(res, 200, { ...accountsSnapshot(), multiAccounts: accountSummaries() });
+      if (req.method === 'GET' && ui === '/accounts/manage') return json(res, 200, { accounts: accountSummaries(), providers: PROVIDER_CRED_FIELDS });
+      if (req.method === 'POST' && ui === '/accounts/manage') {
+        const body = await readBody(req);
+        try {
+          if (body.action === 'delete') return json(res, 200, deleteAccount(body.id));
+          if (body.action === 'default') return json(res, 200, setDefaultAccount(body.id));
+          if (body.action === 'assign' || body.action === 'set') return json(res, 200, assignSiteAccount(body.slug, body.accountId || ''));
+          return json(res, 201, upsertAccount(body));
+        } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
+      }
       if (req.method === 'GET' && ui === '/sheets/status') return json(res, 200, await sheetStatus());
       if (req.method === 'GET' && ui === '/settings') return json(res, 200, getSettings());
       if (req.method === 'POST' && ui === '/settings') {
@@ -670,7 +681,10 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, loadMonitorState());
     }
     if (req.method === 'GET' && pathname === '/api/accounts') {
-      return json(res, 200, accountsSnapshot());
+      return json(res, 200, { ...accountsSnapshot(), multiAccounts: accountSummaries() });
+    }
+    if (req.method === 'GET' && pathname === '/api/accounts/manage') {
+      return json(res, 200, { accounts: accountSummaries(), providers: PROVIDER_CRED_FIELDS });
     }
     if (req.method === 'GET' && pathname === '/api/sheets/status') {
       return json(res, 200, await sheetStatus());
@@ -911,6 +925,15 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && pathname === '/api/settings/test') {
       const body = await readBody(req);
       return json(res, 200, await testSettings(body?.which || 'all'));
+    }
+    if (req.method === 'POST' && pathname === '/api/accounts/manage') {
+      const body = await readBody(req);
+      try {
+        if (body.action === 'delete') return json(res, 200, deleteAccount(body.id));
+        if (body.action === 'default') return json(res, 200, setDefaultAccount(body.id));
+        if (body.action === 'assign' || body.action === 'set') return json(res, 200, assignSiteAccount(body.slug, body.accountId || ''));
+        return json(res, 201, upsertAccount(body));
+      } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
     }
     if (req.method === 'GET' && pathname === '/api/email/status') {
       return json(res, 200, { provider: activeEmailProvider(), configured: emailConfigured() });

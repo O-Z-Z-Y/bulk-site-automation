@@ -18,11 +18,13 @@ import { wranglerState } from './status.js';
 const CF_BASE = 'https://api.cloudflare.com/client/v4';
 const WRANGLER_BIN = path.join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'wrangler.cmd' : 'wrangler');
 
-async function cfFetch(route, init = {}) {
-  requireEnv(['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'], 'Cloudflare Pages');
+async function cfFetch(route, init = {}, creds) {
+  const token = creds?.CLOUDFLARE_API_TOKEN || cfg('CLOUDFLARE_API_TOKEN');
+  const acct = creds?.CLOUDFLARE_ACCOUNT_ID || cfg('CLOUDFLARE_ACCOUNT_ID');
+  if (!token || !acct) { const e = new Error('CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 미설정'); e.code = 'MISSING_ENV'; throw e; }
   const res = await fetch(`${CF_BASE}${route}`, {
     ...init,
-    headers: { Authorization: `Bearer ${cfg('CLOUDFLARE_API_TOKEN')}`, 'Content-Type': 'application/json', ...(init.headers || {}) },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', ...(init.headers || {}) },
   });
   const text = await res.text();
   let data;
@@ -37,10 +39,10 @@ async function cfFetch(route, init = {}) {
   return data.result;
 }
 
-async function ensureProject(projectName, productionBranch = 'main') {
-  const accountId = cfg('CLOUDFLARE_ACCOUNT_ID');
+async function ensureProject(projectName, productionBranch = 'main', creds) {
+  const accountId = creds?.CLOUDFLARE_ACCOUNT_ID || cfg('CLOUDFLARE_ACCOUNT_ID');
   try {
-    return await cfFetch(`/accounts/${accountId}/pages/projects/${encodeURIComponent(projectName)}`);
+    return await cfFetch(`/accounts/${accountId}/pages/projects/${encodeURIComponent(projectName)}`, {}, creds);
   } catch (e) {
     if (e.status !== 404 && !/8000007|not found|does not exist/i.test(String(e.message))) throw e;
   }
@@ -48,15 +50,15 @@ async function ensureProject(projectName, productionBranch = 'main') {
   return cfFetch(`/accounts/${accountId}/pages/projects`, {
     method: 'POST',
     body: JSON.stringify({ name: projectName, production_branch: productionBranch }),
-  });
+  }, creds);
 }
 
-function runWrangler(args, { timeoutMs = 300000 } = {}) {
+function runWrangler(args, { timeoutMs = 300000, creds = null } = {}) {
   return new Promise((resolve, reject) => {
     const env = {
       ...process.env,
-      CLOUDFLARE_API_TOKEN: cfg('CLOUDFLARE_API_TOKEN'),
-      CLOUDFLARE_ACCOUNT_ID: cfg('CLOUDFLARE_ACCOUNT_ID'),
+      CLOUDFLARE_API_TOKEN: creds?.CLOUDFLARE_API_TOKEN || cfg('CLOUDFLARE_API_TOKEN'),
+      CLOUDFLARE_ACCOUNT_ID: creds?.CLOUDFLARE_ACCOUNT_ID || cfg('CLOUDFLARE_ACCOUNT_ID'),
       CI: '1',
     };
     execFile(WRANGLER_BIN, args, { env, cwd: ROOT, timeout: timeoutMs, maxBuffer: 10 * 1024 * 1024 }, (err, stdout, stderr) => {
@@ -74,13 +76,16 @@ function runWrangler(args, { timeoutMs = 300000 } = {}) {
 /**
  * Cloudflare Pages 배포 (wrangler pages deploy)
  */
-export async function deployCloudflarePages({ slug, distDir, projectName, branch = 'main', commitMessage }) {
-  requireEnv(['CLOUDFLARE_API_TOKEN', 'CLOUDFLARE_ACCOUNT_ID'], 'Cloudflare Pages');
+export async function deployCloudflarePages({ slug, distDir, projectName, branch = 'main', commitMessage, credentials }) {
+  const creds = credentials || null;
+  const token = creds?.CLOUDFLARE_API_TOKEN || cfg('CLOUDFLARE_API_TOKEN');
+  const acct = creds?.CLOUDFLARE_ACCOUNT_ID || cfg('CLOUDFLARE_ACCOUNT_ID');
+  if (!token || !acct) { const e = new Error('CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 미설정'); e.code = 'MISSING_ENV'; throw e; }
   if (!fs.existsSync(distDir)) throw new Error(`빌드 결과 없음: ${distDir}`);
   if (!fs.existsSync(WRANGLER_BIN)) throw new Error('wrangler 미설치: `npm install wrangler` 필요');
 
   const project = projectName || slug;
-  const projectInfo = await ensureProject(project, branch);
+  const projectInfo = await ensureProject(project, branch, creds);
   const projectSubdomain = projectInfo?.subdomain || `${project}.pages.dev`;
 
   const args = [
@@ -92,7 +97,7 @@ export async function deployCloudflarePages({ slug, distDir, projectName, branch
   if (commitMessage) args.push('--commit-message', commitMessage);
 
   log.info('Cloudflare Pages 배포 시작 (wrangler)', { slug, project, distDir });
-  const { stdout, stderr } = await runWrangler(args);
+  const { stdout, stderr } = await runWrangler(args, { creds });
   const out = `${stdout}\n${stderr}`;
 
   // 출력에서 배포 URL 추출: "Take a peek over at https://xxxx.seoul-plumbing.pages.dev"

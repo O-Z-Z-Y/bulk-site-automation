@@ -96,14 +96,16 @@ async function uploadSftp(files, { host, port, user, password, remoteRoot, priva
   }
 }
 
-export async function deployDothome({ slug, distDir, remoteRoot }) {
+export async function deployDothome({ slug, distDir, remoteRoot, credentials }) {
+  const creds = credentials || {};
+  const c = (k, d = '') => (creds[k] !== undefined && creds[k] !== '' ? creds[k] : cfg(k, d));
   if (!fs.existsSync(distDir)) throw new Error(`빌드 결과 없음: ${distDir}`);
 
-  const useSftp = String(cfg('DOTHOME_SFTP', 'false')).toLowerCase() === 'true';
-  const host = cfg('DOTHOME_FTP_HOST', 'ftp.dothome.co.kr');
-  const user = cfg('DOTHOME_FTP_USER');
-  const password = cfg('DOTHOME_FTP_PASSWORD');
-  const root = remoteRoot || cfg('DOTHOME_FTP_ROOT', '/www');
+  const useSftp = String(c('DOTHOME_SFTP', 'false')).toLowerCase() === 'true';
+  const host = c('DOTHOME_FTP_HOST', 'ftp.dothome.co.kr');
+  const user = c('DOTHOME_FTP_USER');
+  const password = c('DOTHOME_FTP_PASSWORD');
+  const root = remoteRoot || c('DOTHOME_FTP_ROOT', '/www');
 
   if (!user || !password) {
     const err = new Error('DOTHOME_FTP_USER / DOTHOME_FTP_PASSWORD 가 필요합니다.');
@@ -117,25 +119,25 @@ export async function deployDothome({ slug, distDir, remoteRoot }) {
   if (useSftp) {
     await uploadSftp(files, {
       host,
-      port: cfg('DOTHOME_SFTP_PORT', '22'),
+      port: c('DOTHOME_SFTP_PORT', '22'),
       user,
       password,
       remoteRoot: root,
-      privateKeyPath: cfg('DOTHOME_SFTP_PRIVATE_KEY_PATH'),
-      passphrase: cfg('DOTHOME_SFTP_PASSPHRASE'),
+      privateKeyPath: c('DOTHOME_SFTP_PRIVATE_KEY_PATH'),
+      passphrase: c('DOTHOME_SFTP_PASSPHRASE'),
     });
   } else {
     await uploadFtp(files, {
       host,
-      port: cfg('DOTHOME_FTP_PORT', '21'),
+      port: c('DOTHOME_FTP_PORT', '21'),
       user,
       password,
       remoteRoot: root,
-      secure: String(cfg('DOTHOME_FTP_SECURE', 'false')).toLowerCase() === 'true',
+      secure: String(c('DOTHOME_FTP_SECURE', 'false')).toLowerCase() === 'true',
     });
   }
 
-  const domain = cfg('DOTHOME_DOMAIN', user ? `${user}.dothome.co.kr` : '');
+  const domain = c('DOTHOME_DOMAIN', user ? `${user}.dothome.co.kr` : '');
   return {
     provider: 'dothome',
     mode: useSftp ? 'sftp' : 'ftp',

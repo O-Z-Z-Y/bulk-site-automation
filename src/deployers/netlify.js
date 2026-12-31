@@ -12,18 +12,19 @@ import { log } from '../logger.js';
 
 const NETLIFY_BASE = 'https://api.netlify.com/api/v1';
 
-function authHeaders(extra = {}) {
-  requireEnv(['NETLIFY_AUTH_TOKEN'], 'Netlify');
+function authHeaders(extra = {}, creds = null) {
+  const token = creds?.NETLIFY_AUTH_TOKEN || cfg('NETLIFY_AUTH_TOKEN');
+  if (!token) { const e = new Error('NETLIFY_AUTH_TOKEN 미설정'); e.code = 'MISSING_ENV'; throw e; }
   return {
-    Authorization: `Bearer ${cfg('NETLIFY_AUTH_TOKEN')}`,
+    Authorization: `Bearer ${token}`,
     ...extra,
   };
 }
 
-async function netlifyFetch(route, init = {}) {
+async function netlifyFetch(route, init = {}, creds = null) {
   const res = await fetch(`${NETLIFY_BASE}${route}`, {
     ...init,
-    headers: { ...authHeaders(), ...(init.headers || {}) },
+    headers: { ...authHeaders({}, creds), ...(init.headers || {}) },
   });
   const text = await res.text();
   let data;
@@ -52,20 +53,20 @@ function walk(dir, base = dir) {
 }
 
 /** 사이트 이름으로 검색, 없으면 생성 */
-async function ensureSite(name, { customDomain, siteId } = {}) {
+async function ensureSite(name, { customDomain, siteId, creds = null } = {}) {
   if (siteId) {
-    return netlifyFetch(`/sites/${siteId}`);
+    return netlifyFetch(`/sites/${siteId}`, {}, creds);
   }
   // 기존 사이트 조회 (이름이 정확히 일치하는 것)
   try {
-    const list = await netlifyFetch(`/sites?name=${encodeURIComponent(name)}`);
+    const list = await netlifyFetch(`/sites?name=${encodeURIComponent(name)}`, {}, creds);
     const found = (Array.isArray(list) ? list : []).find((s) => s.name === name);
     if (found) return found;
   } catch {
     /* 목록 조회 실패 시 생성을 시도 */
   }
 
-  const teamId = cfg('NETLIFY_TEAM_ID');
+  const teamId = creds?.NETLIFY_TEAM_ID || cfg('NETLIFY_TEAM_ID');
   const body = { name };
   if (teamId) body.account_slug = teamId;
   if (customDomain) body.custom_domain = customDomain;
@@ -76,11 +77,11 @@ async function ensureSite(name, { customDomain, siteId } = {}) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-    });
+    }, creds);
   } catch (e) {
     // 이미 이름이 존재하면 다시 조회
     if (e.status === 422) {
-      const list = await netlifyFetch(`/sites?name=${encodeURIComponent(name)}`);
+      const list = await netlifyFetch(`/sites?name=${encodeURIComponent(name)}`, {}, creds);
       const found = (Array.isArray(list) ? list : []).find((s) => s.name === name);
       if (found) return found;
     }
@@ -88,12 +89,13 @@ async function ensureSite(name, { customDomain, siteId } = {}) {
   }
 }
 
-export async function deployNetlify({ slug, distDir, siteName, siteId, customDomain, deployMessage }) {
+export async function deployNetlify({ slug, distDir, siteName, siteId, customDomain, deployMessage, credentials }) {
+  const creds = credentials || null;
   requireEnv(['NETLIFY_AUTH_TOKEN'], 'Netlify');
   if (!fs.existsSync(distDir)) throw new Error(`빌드 결과 없음: ${distDir}`);
   const name = siteName || slug;
 
-  const site = await ensureSite(name, { customDomain, siteId });
+  const site = await ensureSite(name, { customDomain, siteId, creds });
 
   // 새 사이트는 팀/계정 SSO 로그인 요구가 기본으로 켜져 공개 401 이 난다 → 배포 전 자동 해제
   if (site.sso_login || site.account_sso_login) {
@@ -102,7 +104,7 @@ export async function deployNetlify({ slug, distDir, siteName, siteId, customDom
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ sso_login: false, account_sso_login: false }),
-      });
+      }, creds);
       log.info('Netlify SSO 로그인 요구 해제', { site: site.id, name: site.name });
     } catch (e) {
       log.warn('Netlify SSO 해제 실패(공개 접근 시 수동 확인 필요)', { error: String(e.message || e) });
@@ -129,7 +131,7 @@ export async function deployNetlify({ slug, distDir, siteName, siteId, customDom
       async: true,
       title: deployMessage || `deploy ${slug} ${new Date().toISOString()}`,
     }),
-  });
+  }, creds);
 
   // 업로드 필요한 파일 목록
   const required = Array.isArray(deploy.required) ? deploy.required : [];
@@ -143,7 +145,7 @@ export async function deployNetlify({ slug, distDir, siteName, siteId, customDom
       `${NETLIFY_BASE}/deploys/${deploy.id}/files/${encodeURIComponent(entry.rel)}`,
       {
         method: 'PUT',
-        headers: authHeaders({ 'Content-Type': 'application/octet-stream' }),
+        headers: authHeaders({ 'Content-Type': 'application/octet-stream' }, creds),
         body: entry.buf,
       }
     );
@@ -160,7 +162,7 @@ export async function deployNetlify({ slug, distDir, siteName, siteId, customDom
   while (finalDeploy.state !== 'ready' && Date.now() - started < 60000) {
     await new Promise((r) => setTimeout(r, 2000));
     try {
-      const d = await netlifyFetch(`/deploys/${deploy.id}`);
+      const d = await netlifyFetch(`/deploys/${deploy.id}`, {}, creds);
       finalDeploy = d;
       if (d.state === 'error') break;
     } catch {
