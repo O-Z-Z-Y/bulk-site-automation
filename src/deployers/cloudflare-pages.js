@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { cfg, requireEnv, ROOT } from '../env.js';
 import { log } from '../logger.js';
+import { wranglerState } from './status.js';
 
 const CF_BASE = 'https://api.cloudflare.com/client/v4';
 const WRANGLER_BIN = path.join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'wrangler.cmd' : 'wrangler');
@@ -96,13 +97,14 @@ export async function deployCloudflarePages({ slug, distDir, projectName, branch
 
   // 출력에서 배포 URL 추출: "Take a peek over at https://xxxx.seoul-plumbing.pages.dev"
   const m = out.match(/https:\/\/[a-z0-9-]+\.([a-z0-9-]+)\.pages\.dev/i);
-  const deployUrl = m ? m[0] : `https://${project}.pages.dev`;
-  const productionUrl = `https://${project}.pages.dev`;
+  const productionUrl = `https://${projectSubdomain}`;
+  const deployUrl = m ? m[0] : productionUrl;
 
   return {
     provider: 'cloudflare-pages',
     project,
     deploymentId: null,
+    state: wranglerState(out),
     url: productionUrl,
     deployUrl,
     files: undefined,

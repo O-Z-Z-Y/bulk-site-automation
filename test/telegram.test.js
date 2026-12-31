@@ -14,6 +14,8 @@ test('Telegram pairing and event delivery use only the selected private chat', a
     }
   });
   fs.mkdirSync(path.join(root, 'src'));
+  fs.mkdirSync(path.join(root, 'src', 'deployers'));
+  fs.copyFileSync(new URL('../src/deployers/status.js', import.meta.url), path.join(root,'src','deployers','status.js'));
   fs.writeFileSync(path.join(root, 'package.json'), '{"type":"module"}');
   for (const name of ['env', 'logger', 'telegram', 'issues', 'settings']) {
     fs.copyFileSync(new URL('../src/' + name + '.js', import.meta.url), path.join(root,'src',name + '.js'));
@@ -66,17 +68,22 @@ test('Telegram pairing and event delivery use only the selected private chat', a
   reopenIssue(first.id);
   await notifyDeployment('site', deploy);
   await notifyDeployment('site', {...deploy,state:'processing'});
+  const cf = {provider:'cloudflare-pages', url:'https://demo.pages.dev', deployUrl:'https://123.demo.pages.dev'};
+  await notifyDeployment('site', {...cf, state:'unknown'});
+  await notifyDeployment('site', {...cf, state:'ready'});
   const sent = calls.filter(c => c.method==='sendMessage').map(c => c.body);
-  assert.equal(sent.length,4);
+  assert.equal(sent.length,6);
   assert.ok(sent.every(c => c.chat_id==='42'));
   assert.match(sent[0].text,/새 이슈/);
   assert.match(sent[1].text,/재발생/);
   assert.match(sent[2].text,/발행 완료/);
   assert.match(sent[3].text,/완료 미확인/);
+  assert.match(sent[4].text,/완료 미확인/);
+  assert.match(sent[5].text,/발행 완료/);
   assert.doesNotMatch(JSON.stringify(sent), /internal title|private|pass|token/);
   await config({action:'save', enabled:true, issues:true, deploys:false});
   await notifyDeployment('site', deploy);
-  assert.equal(calls.filter(c=>c.method==='sendMessage').length,4);
+  assert.equal(calls.filter(c=>c.method==='sendMessage').length,sent.length);
   fail = true;
   await assert.rejects(config({action:'test'}), /네트워크/);
   await config({action:'disconnect'});

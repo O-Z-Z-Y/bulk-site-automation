@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>배포 대시보드 · BulkSite</title>
   <link rel="icon" href="/public/mark.svg">
-  <link rel="stylesheet" href="/public/dashboard.css">
+  <link rel="stylesheet" href="/public/dashboard.css?v=2">
   <script>if (localStorage.getItem('bsa_theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>
 </head>
 <body>
@@ -141,7 +141,7 @@
         <div class="filters" data-views="sites">
           <label class="search" data-icon="search"><input type="search" id="siteSearch" aria-label="사이트 검색" placeholder="이름, 주소 또는 호스팅 검색"></label>
           <select id="siteFilter" aria-label="배포 상태">
-            <option value="">전체 상태</option><option value="done">배포 완료</option><option value="failed">배포 실패</option><option value="idle">미배포</option>
+            <option value="">전체 상태</option><option value="done">배포 완료</option><option value="failed">배포 실패</option><option value="unknown">완료 미확인</option><option value="idle">미배포</option>
           </select>
         </div>
         <div id="sitesBody"></div>
@@ -437,7 +437,7 @@
 </dialog>
 
 <script type="module">
-import { setupDashboard } from '/public/dashboard.js';
+import { setupDashboard } from '/public/dashboard.js?v=3';
   const $ = (id) => document.getElementById(id);
   const store = {
     get token() { return localStorage.getItem('bsa_token') || ''; },
@@ -913,7 +913,7 @@ import { setupDashboard } from '/public/dashboard.js';
         ${items.map((it) => `
           <div style="display:flex;gap:8px;align-items:center;margin:5px 0;">
             <label for="setting-${esc(it.key)}" style="width:210px;font-size:12.5px;flex:none;" title="${esc(it.key)}">${esc(it.label)} <span class="mono" style="font-size:10.5px;">${esc(it.key)}</span></label>
-            <input id="setting-${esc(it.key)}" data-key="${esc(it.key)}" data-secret="${it.secret ? '1' : '0'}" type="text" value="${esc(it.value || '')}" placeholder="${esc(it.placeholder || '')}"
+            <input id="setting-${esc(it.key)}" data-key="${esc(it.key)}" data-secret="${it.secret ? '1' : '0'}" type="${it.secret ? 'password' : 'text'}" autocomplete="off" value="${esc(it.value || '')}" placeholder="${typeof it.placeholder === 'string' ? esc(it.placeholder) : ''}"
               style="flex:1;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;" />
             <span class="chip ${it.set ? 'ok' : 'bad'}" style="width:56px;text-align:center;">${it.set ? '설정됨' : '미설정'}</span>
           </div>`).join('')}

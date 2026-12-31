@@ -67,7 +67,7 @@
   </header>
   <div class="banner">
     <div class="wrap">
-      <h1>{{title}}</h1>
+      <h1>{{#headline}}{{headline}}{{/headline}}{{^headline}}{{title}}{{/headline}}</h1>
       {{#description}}<p class="lead">{{description}}</p>{{/description}}
       {{#cta}}<a class="action" href="{{actionHref}}">{{cta}}</a>{{/cta}}
     </div>

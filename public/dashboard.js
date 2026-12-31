@@ -49,7 +49,7 @@ const taskTypes = {
 const providerNames = {'cloudflare-pages': 'Cloudflare Pages', netlify: 'Netlify', dothome: '닷홈'};
 const taskName = t => taskTypes[t.type]?.[0] || t.type;
 const taskSite = t => t.payload?.slug || t.payload?.brief?.name || t.result?.slug || t.payload?.provider || '–';
-const deployStatus = s => s.deployError ? 'failed' : s.url ? 'done' : 'idle';
+const deployStatus = s => s.deployStatus || (s.deployError ? 'failed' : s.deployAt ? 'unknown' : 'idle');
 function badge(status, label = statusLabel[status]) {
   return `<span class="st ${esc(status)}">${esc(label || status)}</span>`;
 }
@@ -68,7 +68,7 @@ function taskResult(t) {
   if (t.status === 'failed') return esc(t.error || '오류 정보 없음');
   if (t.status === 'queued') return '실행 대기 중';
   if (t.status === 'running') return '처리 중';
-  const url = r.deploy?.url || r.url;
+  const url = r.deploy?.url || r.url || r.result?.url;
   if (url) return siteLink(url, esc(url)) || esc(url);
   if (t.type === 'monitor') return `${esc(r.ok)} / ${esc(r.checked)} 정상`;
   if (t.type === 'register') return r.naver?.registered ? '네이버 등록' : '네이버 미등록';
@@ -104,7 +104,7 @@ function siteRow(s, monitor, expanded) {
     <div class="site-line">
       <span class="provider">${providerIcon(s.provider)}</span>
       <div class="site-name"><strong title="${esc(s.slug)}">${esc(s.slug)}</strong><small>${esc(name)}</small></div>
-      ${badge(status, {done: '배포 완료', failed: '배포 실패', idle: '미배포'}[status])}
+      ${badge(status, {done: '배포 완료', failed: '배포 실패', unknown: '완료 미확인', idle: '미배포'}[status])}
       <span class="site-link">${siteLink(s.url)}</span>
     </div>
     ${expanded ? `<div class="site-info">
@@ -151,9 +151,9 @@ function drawChart(tasks) {
     return `<text x="0" y="${y + 4}">${ms === 0 ? 0 : ms >= 1000 ? ms / 1000 + '초' : ms + 'ms'}</text>
       <path d="M${left} ${y}H${right}" stroke="var(--line)" stroke-dasharray="4 4"/>`;
   });
-  const count = Math.min(points.length, Math.max(2, Math.floor((right - left) / 86) + 1));
-  for (let i = 0; i < count; i++) {
-    const n = Math.round((points.length - 1) * i / Math.max(1, count - 1));
+  const maxIntervals = Math.max(1, Math.floor((right - left) / 70));
+  const stride = Math.max(1, Math.ceil((points.length - 1) / maxIntervals));
+  for (let n = points.length - 1; n >= 0; n -= stride) {
     const t = new Date(series[n].startedAt);
     const label = time(t);
     ticks.push(`<text x="${points[n].x}" y="170" text-anchor="middle">${label}</text>`);
@@ -415,6 +415,10 @@ export function setupDashboard(services) {
   function navigate(initial = false) {
     const [key, filter] = location.hash.slice(1).split('/');
     if (key === 'main') return;
+    if (key === 'telegram') {
+      history.replaceState(null, '', '#dashboard');
+      $('btnTelegram').click();
+    }
     view = Object.hasOwn(titles, key) ? key : 'dashboard';
     $('main').dataset.view = view;
     $('current').textContent = view === 'dashboard' ? '대시보드' : titles[view];
@@ -554,7 +558,13 @@ function setupTelegram(api) {
     request();
   };
   modal.onclose = () => { revision++; clearSecrets(); feedback.textContent = ''; };
-  $('tgAuthButton').onclick = () => { modal.close(); $('btnToken').click(); };
+  $('tgAuthButton').onclick = () => {
+    modal.close();
+    $('btnToken').click();
+    $('tokenModal').addEventListener('close', () => {
+      if (localStorage.getItem('bsa_token')) $('btnTelegram').click();
+    }, {once:true});
+  };
   $('tgToken').oninput = clearLink;
   $('tgLink').onclick = () => request('link', {token: $('tgToken').value.trim()});
   $('tgPair').onclick = () => request('pair', {code});

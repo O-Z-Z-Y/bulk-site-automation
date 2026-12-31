@@ -5,7 +5,7 @@ a:focus-visible,summary:focus-visible { outline:3px solid var(--focus); outline-
 :target { scroll-margin-top:26px }
 h1,h2,h3,p { margin:0 }
 h1,h2,h3 { text-wrap:balance; letter-spacing:-.045em; line-height:1.35 }
-h1 { font-size:clamp(2rem,4vw,3.25rem); font-weight:750 }
+h1 { font-size:clamp(2rem,4vw,3.25rem); font-weight:750; line-break:strict; white-space:pre-line }
 h2 { font-size:clamp(1.35rem,2.1vw,1.85rem) }
 .wrap { width:min(1120px,90%); margin-inline:auto }
 .mast,.brand,.nav,footer .wrap,.action,summary { display:flex; align-items:center }

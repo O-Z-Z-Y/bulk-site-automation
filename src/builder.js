@@ -74,6 +74,7 @@ export function renderPage(site, page, baseUrl) {
     })) : [],
     actionHref: actionLink(page.ctaHref || site.meta?.ctaHref, page, pages),
     title: page.title || site.title,
+    headline: String(page.title || site.title || site.slug).replace(/\s+[|｜—]\s+/g, '\n'),
     description: page.description || site.description || '',
     canonical,
     cta: page.cta || site.meta?.cta || '',

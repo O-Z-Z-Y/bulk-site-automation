@@ -2,6 +2,7 @@ import { randomBytes } from 'node:crypto';
 import { cfg } from './env.js';
 import { log } from './logger.js';
 import { saveTelegramSettings } from './settings.js';
+import { deploymentStatus } from './deployers/status.js';
 
 function settings() {
   return {
@@ -72,6 +73,7 @@ export async function configureTelegram(body) {
     if (!bot?.is_bot || !/^\w+$/.test(bot.username)) throw problem('봇 계정을 확인하지 못했습니다.');
     const code = randomBytes(16).toString('hex');
     pairing = { code, token, expires: Date.now() + 300000 };
+    setTimeout(() => { if (pairing?.code === code) pairing = null; }, 300000).unref();
     return { link: `https://t.me/${bot.username}?start=${code}`, code };
   } else if (body.action === 'pair') {
     const pending = pairing;
@@ -126,7 +128,7 @@ function siteId(slug) {
 
 export function notifyIssue(issue, reopened = false) {
   const type = { pipeline: '배포', deploy: '배포', revise: '본문 수정', monitor: '모니터링', register: '검색 등록',
-    qa: '품질 검사', designqa: '디자인 검사', rankcheck: '노출 점검', manual: '수동 등록' };
+    qa: '품질 검사', design: '디자인 검사', rank: '노출 점검', manual: '수동 등록' };
   const severity = { critical: '긴급', high: '높음', medium: '보통', low: '낮음' };
   return enqueue('issues', `⚠️ BulkSite · ${reopened ? '이슈 재발생' : '새 이슈'}\n${siteId(issue.slug)} · ${type[issue.source] || '기타'}\n${issue.id} · 중요도 ${severity[issue.severity] || '미지정'}`);
 }
@@ -134,14 +136,12 @@ export function notifyIssue(issue, reopened = false) {
 export function notifyDeployment(slug, result) {
   const provider = result.provider;
   const name = { netlify: 'Netlify', 'cloudflare-pages': 'Cloudflare Pages', dothome: '닷홈' }[provider];
-  const failed = result.state === 'error' || ['failure', 'canceled'].includes(result.status);
-  const ready = provider === 'netlify' ? result.state === 'ready' :
-    provider === 'cloudflare-pages' ? result.stage === 'deploy' && result.status === 'success' : provider === 'dothome';
+  const status = deploymentStatus(result);
   let origin = '';
   try {
     const url = new URL(result.url);
     if (['https:', 'http:'].includes(url.protocol)) origin = '\n' + url.origin;
   } catch { /* 공급자가 URL을 제공하지 않은 경우 */ }
-  const label = failed ? '배포 실패' : ready ? '사이트 발행 완료' : '배포 접수 · 완료 미확인';
+  const label = status === 'failed' ? '배포 실패' : status === 'done' ? '사이트 발행 완료' : '배포 접수 · 완료 미확인';
   return enqueue('deploys', `BulkSite · ${label}\n${siteId(slug)} · ${name}${origin}`);
 }

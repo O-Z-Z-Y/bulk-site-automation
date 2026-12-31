@@ -42,6 +42,7 @@ import { normalizedKeywords } from './keywords.js';
 import { firstRefsStatus } from './references.js';
 import { getSettings, applySettings, testSettings } from './settings.js';
 import { configureTelegram, telegramStatus } from './telegram.js';
+import { deploymentStatus } from './deployers/status.js';
 import { generateFingerprint, getSiteFingerprint, regenerateFingerprint, FINGERPRINT_FIELDS } from './fingerprint.js';
 import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
@@ -126,6 +127,7 @@ function snapshot() {
       builtAt: s.builtAt,
       url: s.deploy?.result?.url || s.baseUrl || '',
       deployAt: s.deploy?.at || null,
+      deployStatus: s.deploy?.error ? 'failed' : deploymentStatus(s.deploy?.result),
       deployError: s.deploy?.error || null,
       revisions: Array.isArray(s.revisions) ? s.revisions.length : 0,
       lastRevision: Array.isArray(s.revisions) && s.revisions.length ? s.revisions[s.revisions.length - 1] : null,

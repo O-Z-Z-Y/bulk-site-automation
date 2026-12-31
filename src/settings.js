@@ -94,7 +94,7 @@ export function getSettings() {
       value: s.secret ? mask(raw) : raw,
       set,
       hasValue: Boolean(raw),
-      placeholder: isPlaceholder(raw),
+      placeholder: s.placeholder || '',
     };
   });
   return { items, file: ENV_FILE };
