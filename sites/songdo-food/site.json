@@ -4,7 +4,7 @@
   "title": "인천 송도 맛집 안내 | 점심 선택 기준과 방문 체크리스트",
   "description": "인천 송도 맛집을 찾을 때 먼저 확인할 위치와 영업시간, 브레이크타임, 예산 기준을 정리했습니다. 인천 송도 점심 시간대에 대기와 이동 거리를 줄이는 순서와 상황별 선택 팁도 함께 안내합니다.",
   "provider": "netlify",
-  "baseUrl": "",
+  "baseUrl": "https://songdo-food.netlify.app",
   "customDomain": "",
   "pages": [
     {
@@ -475,12 +475,13 @@
       "registered": true,
       "sitemapOk": true,
       "siteId": "songdo-food.netlify.app",
-      "via": "naver-console-aside"
+      "via": "naver-console",
+      "indexingOk": true
     },
     "ga4": {
       "configured": true
     },
-    "at": "2027-01-02T02:45:18.079Z"
+    "at": "2027-01-02T03:10:01.161Z"
   },
   "rankHistory": [
     {
@@ -514,6 +515,42 @@
           "matchedUrl": null,
           "resultsChecked": 30,
           "checkedAt": "2027-01-02T02:33:54.814Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T03:11:34.655Z",
+      "engine": "naver",
+      "hosts": [
+        "songdo-food.netlify.app"
+      ],
+      "checked": 2,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "송도 맛집",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:11:32.089Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "인천 송도 점심",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:11:34.652Z",
           "priority": "normal",
           "required": false
         }

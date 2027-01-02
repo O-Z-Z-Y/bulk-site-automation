@@ -135,7 +135,8 @@ export async function deployNetlify({ slug, distDir, siteName, siteId, customDom
 
   // 업로드 필요한 파일 목록
   const required = Array.isArray(deploy.required) ? deploy.required : [];
-  const toUpload = required.length ? required : Object.values(digests);
+  // required 가 비어 있으면(이미 전부 업로드된 경우) 업로드할 파일 없음 → 잘못된 422 방지
+  const toUpload = required.length ? required : [];
   const uploaded = [];
 
   for (const sha of toUpload) {

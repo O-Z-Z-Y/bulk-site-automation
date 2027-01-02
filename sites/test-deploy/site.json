@@ -271,91 +271,6 @@
   ],
   "rankHistory": [
     {
-      "at": "2027-01-01T07:27:14.191Z",
-      "engine": "naver",
-      "hosts": [
-        "test-deploy-66j.pages.dev",
-        "test-deploy.pages.dev"
-      ],
-      "checked": 6,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "콘텐츠이용료 현금화",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 14,
-          "checkedAt": "2027-01-01T07:27:04.843Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "정보이용료 현금화",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 14,
-          "checkedAt": "2027-01-01T07:27:06.495Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "휴대폰 소액결제 한도",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2027-01-01T07:27:08.272Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "소액결제 수수료",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2027-01-01T07:27:10.168Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "다음 달 요금 확인",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2027-01-01T07:27:12.595Z",
-          "priority": "normal",
-          "required": false
-        },
-        {
-          "keyword": "소액결제 현금화",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 14,
-          "checkedAt": "2027-01-01T07:27:14.188Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    },
-    {
       "at": "2027-01-01T08:27:15.755Z",
       "engine": "naver",
       "hosts": [
@@ -1965,6 +1880,91 @@
           "matchedUrl": null,
           "resultsChecked": 14,
           "checkedAt": "2027-01-02T02:27:22.678Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T03:11:48.018Z",
+      "engine": "naver",
+      "hosts": [
+        "test-deploy-66j.pages.dev",
+        "test-deploy.pages.dev"
+      ],
+      "checked": 6,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T03:11:38.724Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T03:11:40.375Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:11:42.139Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 수수료",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:11:44.011Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "다음 달 요금 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:11:46.408Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T03:11:48.015Z",
           "priority": "normal",
           "required": false
         }

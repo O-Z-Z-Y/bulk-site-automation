@@ -50,31 +50,6 @@
   },
   "rankHistory": [
     {
-      "at": "2027-01-01T07:26:23.511Z",
-      "engine": "naver",
-      "hosts": [
-        "bsa-example-20261231-s83.netlify.app",
-        "example-test.netlify.app"
-      ],
-      "checked": 1,
-      "appeared": 0,
-      "averageRank": null,
-      "results": [
-        {
-          "keyword": "netlify 자동 배포 테스트",
-          "engine": "naver",
-          "rank": null,
-          "appeared": false,
-          "topUrl": null,
-          "matchedUrl": null,
-          "resultsChecked": 30,
-          "checkedAt": "2027-01-01T07:26:23.509Z",
-          "priority": "normal",
-          "required": false
-        }
-      ]
-    },
-    {
       "at": "2027-01-01T08:26:23.201Z",
       "engine": "naver",
       "hosts": [
@@ -544,6 +519,31 @@
           "matchedUrl": null,
           "resultsChecked": 30,
           "checkedAt": "2027-01-02T02:26:19.198Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T03:10:30.616Z",
+      "engine": "naver",
+      "hosts": [
+        "bsa-example-20261231-s83.netlify.app",
+        "example-test.netlify.app"
+      ],
+      "checked": 1,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "netlify 자동 배포 테스트",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:10:30.613Z",
           "priority": "normal",
           "required": false
         }

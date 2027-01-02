@@ -3,7 +3,7 @@
   "title": "강남 치과 | 임플란트·교정 상담",
   "description": "강남역 도보 3분 거리 치과. 임플란트·교정·충치 치료를 한 곳에서, 진료 전 투명한 비용 안내와 야간 진료로 상담부터 사후 관리까지 함께합니다.",
   "provider": "netlify",
-  "baseUrl": "",
+  "baseUrl": "https://gangnam-dental.netlify.app",
   "customDomain": "",
   "pages": [
     {
@@ -201,11 +201,27 @@
   ],
   "deploy": {
     "provider": "netlify",
-    "startedAt": "2027-01-02T02:50:26.649Z",
-    "at": "2027-01-02T02:50:29.084Z",
-    "durationMs": 2435,
-    "status": "failed",
-    "error": "Netlify upload failed (422) /assets/topics/book-953fd5b2da152f91.jpg: {\"code\":422,\"message\":\"no records matched\"}\n"
+    "startedAt": "2027-01-02T03:07:56.088Z",
+    "at": "2027-01-02T03:07:58.898Z",
+    "durationMs": 2810,
+    "status": "done",
+    "result": {
+      "provider": "netlify",
+      "siteId": "7df2a7ac-97a6-4a9d-b16f-f40505f6190a",
+      "name": "gangnam-dental",
+      "deployId": "6b386a0cb1f9f46ff634880c",
+      "state": "ready",
+      "url": "https://gangnam-dental.netlify.app",
+      "uploaded": 0,
+      "files": 17,
+      "timing": {
+        "provider": "netlify",
+        "startedAt": "2027-01-02T03:07:56.088Z",
+        "at": "2027-01-02T03:07:58.898Z",
+        "durationMs": 2810,
+        "status": "done"
+      }
+    }
   },
   "deployHistory": [
     {
@@ -242,6 +258,13 @@
       "at": "2027-01-02T02:50:29.084Z",
       "durationMs": 2435,
       "status": "failed"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:07:56.088Z",
+      "at": "2027-01-02T03:07:58.898Z",
+      "durationMs": 2810,
+      "status": "done"
     }
   ],
   "rankHistory": [
@@ -388,7 +411,90 @@
           "required": false
         }
       ]
+    },
+    {
+      "at": "2027-01-02T03:10:46.195Z",
+      "engine": "naver",
+      "hosts": [
+        "gangnam-dental.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "강남역 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:10:36.378Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 임플란트",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:10:38.698Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 교정치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:10:41.218Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "야간 진료 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:10:43.750Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T03:10:46.192Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
     }
   ],
-  "naverVerificationCode": "c6b3035f35010267b5e28dc1ce504e52d8fb2c62"
+  "naverVerificationCode": "c6b3035f35010267b5e28dc1ce504e52d8fb2c62",
+  "registration": {
+    "naver": {
+      "verified": true,
+      "registered": true,
+      "sitemapOk": true,
+      "siteId": "gangnam-dental.netlify.app",
+      "via": "naver-console",
+      "indexingOk": true
+    },
+    "at": "2027-01-02T03:10:01.161Z"
+  }
 }
