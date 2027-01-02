@@ -335,6 +335,29 @@ function setupBulk({api, addLog, loadAll}) {
       busy = send.disabled = input.disabled = skip.disabled = false;
     }
   };
+  // ---------- AI 등록 (시안 A) ----------
+  const aiInput = $('aiBulkInput'), aiRun = $('aiBulkRun'), aiStatus = $('aiBulkStatus'), aiCompany = $('aiBulkCompany'), aiCount = $('aiBulkCount');
+  async function loadCompaniesForAI() {
+    try {
+      const r = await api('/companies');
+      const list = r.companies || [];
+      if (aiCompany) aiCompany.innerHTML = '<option value="">업체 선택(선택)</option>' + list.filter(c => c.active !== false).map(c => `<option value="${esc(c.id)}">${esc(c.name)} · ${esc(c.phone)}</option>`).join('');
+    } catch { /* ignore */ }
+  }
+  if (aiRun) aiRun.onclick = async () => {
+    const instruction = (aiInput?.value || '').trim();
+    if (!instruction) { aiStatus.textContent = '지시를 입력하세요.'; aiStatus.classList.add('error'); aiInput.focus(); return; }
+    aiRun.disabled = true; aiStatus.classList.remove('error'); aiStatus.textContent = 'AI가 계획을 만드는 중…';
+    try {
+      const plan = await api('/ai-bulk', { method: 'POST', body: JSON.stringify({ instruction, companyId: aiCompany?.value || undefined, count: Number(aiCount?.value || 3) }) });
+      input.value = JSON.stringify({ sites: plan.sites, provider: plan.provider || undefined, skipDeploy: skip.checked }, null, 2);
+      aiStatus.textContent = `${plan.summary || ''} · ${plan.count}건 (${(plan.warnings || []).join('; ') || '경고 없음'})`;
+      validate();
+      addLog(`AI 등록 계획: ${plan.count}건`, 'ok');
+    } catch (e) { aiStatus.textContent = 'AI 계획 실패: ' + e.message; aiStatus.classList.add('error'); }
+    finally { aiRun.disabled = false; }
+  };
+  $('btnBulk').addEventListener('click', () => { loadCompaniesForAI(); });
 }
 
 

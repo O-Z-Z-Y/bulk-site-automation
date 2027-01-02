@@ -446,6 +446,17 @@
   <div class="modal">
     <button type="button" class="dismiss icon-only" aria-label="닫기" data-icon="close"></button>
     <h3 id="bulkModalHeading">사이트 대량 등록</h3>
+    <!-- AI 등록 (시안 A: 상단 입력창) -->
+    <div class="ai-bulk" id="aiBulkBox">
+      <div class="ai-bulk-head"><b>AI 등록</b><span class="hint">자연어로 지시하면 등록 계획을 만들어 아래에 채워줍니다.</span></div>
+      <div class="ai-bulk-row">
+        <input id="aiBulkInput" aria-label="AI 등록 지시" placeholder="예) 바로24시 업체로 홈페이지 5개 만들어줘. 키워드로 주제 나누고 캐러셀 3장, Cloudflare로 배포" />
+        <select id="aiBulkCompany" aria-label="업체 선택"><option value="">업체 선택(선택)</option></select>
+        <input id="aiBulkCount" type="number" min="1" max="30" value="3" aria-label="사이트 수" style="width:70px;" />
+        <button id="aiBulkRun" class="primary">AI로 계획</button>
+      </div>
+      <div id="aiBulkStatus" class="hint" role="status"></div>
+    </div>
     <p class="hint">사이트를 JSON 배열 또는 <code>{ "sites": [...] }</code> 형식으로 입력하세요.</p><p class="hint">항목 예시 <code>{ "slug": "...", "provider": "...", "brief": { "name": "...", "keywords": [...] } }</code></p>
     <textarea spellcheck="false" id="bulkInput" aria-label="사이트 JSON" placeholder='{"provider":"cloudflare-pages","sites":[{"slug":"site-a","brief":{"name":"A 업체","industry":"카페","keywords":["강남 카페"],"pages":2}}]}'></textarea>
     <select id="bulkTemplate" aria-label="일괄 적용할 템플릿"><option value="">각 항목에 지정한 템플릿 사용</option></select>

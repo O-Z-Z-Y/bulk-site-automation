@@ -50,6 +50,8 @@ import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
 import { listAccounts, upsertAccount, deleteAccount, setDefaultAccount, assignSiteAccount, accountSummaries, PROVIDER_CRED_FIELDS } from './accounts.js';
 import { createDeployAccount } from './accountcreate.js';
+import { listCompanies, getCompany, upsertCompany, deleteCompany } from './companies.js';
+import { planBulkByAI } from './aibulk.js';
 import { registerSiteOnNaverConsole, checkNaverConsole } from './naverconsole.js';
 import { createAddress, listMessages, waitForVerification, emailConfigured, activeEmailProvider, extractAuth } from './emailbox.js';
 
@@ -465,6 +467,21 @@ const server = http.createServer(async (req, res) => {
         if (body.wait === false) return json(res, 202, { task: task.id });
         const done = await waitForTask(task.id, body.timeoutMs || 300000);
         return json(res, done.status === 'done' ? 200 : 500, done);
+      }
+      // 업체(company) 관리 · AI 대량 등록 (UI 프록시)
+      if (req.method === 'GET' && ui === '/companies') return json(res, 200, { companies: listCompanies() });
+      if (req.method === 'POST' && ui === '/companies') {
+        const body = await readBody(req);
+        try {
+          if (body.action === 'delete') return json(res, 200, deleteCompany(body.id));
+          return json(res, 200, upsertCompany(body));
+        } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
+      }
+      if (req.method === 'POST' && ui === '/ai-bulk') {
+        const body = await readBody(req);
+        try {
+          return json(res, 200, await planBulkByAI({ instruction: body.instruction, provider: body.provider, count: body.count, companyId: body.companyId, template: body.template }));
+        } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
       }
       if (req.method === 'GET' && ui === '/sheets/status') return json(res, 200, await sheetStatus());
       if (req.method === 'GET' && ui === '/settings') return json(res, 200, getSettings());
@@ -995,6 +1012,25 @@ const server = http.createServer(async (req, res) => {
       if (body.wait === false) return json(res, 202, { task: task.id });
       const done = await waitForTask(task.id, body.timeoutMs || 300000);
       return json(res, done.status === 'done' ? 200 : 500, done);
+    }
+    // ---- 업체(company) 관리 ----
+    if (req.method === 'GET' && pathname === '/api/companies') {
+      return json(res, 200, { companies: listCompanies() });
+    }
+    if (req.method === 'POST' && pathname === '/api/companies') {
+      const body = await readBody(req);
+      try {
+        if (body.action === 'delete') return json(res, 200, deleteCompany(body.id));
+        return json(res, 200, upsertCompany(body));
+      } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
+    }
+    // ---- AI 대량 등록 계획 ----
+    if (req.method === 'POST' && pathname === '/api/ai-bulk') {
+      const body = await readBody(req);
+      try {
+        const plan = await planBulkByAI({ instruction: body.instruction, provider: body.provider, count: body.count, companyId: body.companyId, template: body.template });
+        return json(res, 200, plan);
+      } catch (e) { return json(res, 400, { error: String(e.message || e) }); }
     }
     if (req.method === 'GET' && pathname === '/api/email/status') {
       return json(res, 200, { provider: activeEmailProvider(), configured: emailConfigured() });
