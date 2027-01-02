@@ -17,25 +17,29 @@
     <button class="icon-only" id="closeMenu" aria-label="메뉴 닫기" data-icon="close"></button>
   </div>
   <nav aria-label="주 메뉴">
-    <div class="group">워크스페이스</div>
+    <div class="group">전체</div>
     <a href="#dashboard" data-icon="dashboard" aria-current="page">대시보드</a>
-    <a href="#sites" data-icon="globe">사이트 관리</a>
-    <a href="#queue" data-icon="layers">작업 큐</a>
-    <a href="#monitor" data-icon="activity">모니터링</a>
-    <button id="btnIssues" data-icon="issue">이슈 관리<span class="count" id="issueCount" hidden></span></button>
-    <div class="group">콘텐츠</div>
+    <div class="group">계정 세팅</div>
+    <a id="btnAccounts" href="#accounts" data-icon="users">계정 · 배포계정 관리</a>
+    <button id="btnSettings" data-icon="settings">환경설정</button>
+    <button id="btnToken" data-icon="key">API 토큰</button>
+    <div class="group">홈페이지 제작</div>
+    <a href="#sites" data-icon="globe">사이트 목록</a>
     <button id="btnRevise" data-icon="edit">본문 수정</button>
     <button id="btnDesign" data-icon="layout">디자인 보관함</button>
     <button id="btnTpl" data-icon="layout">템플릿</button>
-    <button id="btnKeywords" data-icon="search">키워드</button>
     <button id="btnCards" data-icon="image">카드뉴스</button>
     <button id="btnRefs" data-icon="bookmark">1차 레퍼런스</button>
     <button id="btnRefCollect" data-icon="link">레퍼런스 수집</button>
-    <div class="group">시스템</div>
-    <a id="btnAccounts" href="#accounts" data-icon="users">계정 현황</a>
+    <div class="group">서버 배포</div>
+    <a href="#queue" data-icon="layers">작업 큐</a>
+    <a href="#monitor" data-icon="activity">모니터링</a>
+    <button id="btnIssues" data-icon="issue">이슈 관리<span class="count" id="issueCount" hidden></span></button>
     <a href="#logs" data-icon="terminal">이벤트 로그</a>
-    <button id="btnToken" data-icon="key">API 토큰</button>
-    <button id="btnSettings" data-icon="settings">환경설정</button>
+    <div class="group">검색엔진 등록</div>
+    <button id="btnKeywords" data-icon="search">키워드 · 노출</button>
+    <button id="btnNaver" data-icon="search">네이버 등록 · 색인</button>
+    <button id="btnGa4" data-icon="activity">GA4 · 유입</button>
   </nav>
   <div class="server"><span class="server-icon" data-icon="server"></span>
     <div><strong>로컬 서버</strong><span id="sseMode">연결 중…</span></div>
@@ -379,6 +383,14 @@
       <button id="tokenClear">지우기</button>
       <button class="primary" id="tokenSave">저장</button>
     </div>
+  </div>
+</dialog>
+
+<dialog id="searchModal" aria-labelledby="searchModalHeading">
+  <div class="modal" style="--width:760px">
+    <button type="button" class="dismiss icon-only" aria-label="닫기" data-icon="close"></button>
+    <h3 id="searchModalHeading">검색엔진 등록 · 색인</h3>
+    <div id="searchBody"><div class="empty">불러오는 중…</div></div>
   </div>
 </dialog>
 
@@ -992,6 +1004,61 @@ import { setupDashboard } from '/public/dashboard.js?v=7';
   $('btnKeywords').onclick = () => { fillSiteSelect('kwSlug'); $('kwModal').showModal(); loadKeywords(); };
   $('kwClose').onclick = () => $('kwModal').close();
   $('kwSlug').onchange = () => loadKeywords();
+  // 검색엔진 등록 · 색인 / GA4 유입 (한 모달에서 탭처럼)
+  $('btnNaver').onclick = () => openSearchModal('naver');
+  $('btnGa4').onclick = () => openSearchModal('ga4');
+  async function openSearchModal(tab) {
+    $('searchModalHeading').textContent = tab === 'ga4' ? 'GA4 · 유입' : '네이버 등록 · 색인';
+    $('searchBody').innerHTML = '<div class="empty">불러오는 중…</div>';
+    $('searchModal').showModal();
+    try {
+      const a = await api('/accounts');
+      if (tab === 'ga4') {
+        const ga = a.integrations?.find((x) => x.key === 'ga4') || {};
+        $('searchBody').innerHTML = `<div class="site">
+          <div class="top"><b>Google Analytics 4</b><span class="chip ${ga.configured ? 'ok' : 'bad'}">${ga.configured ? '설정됨' : '미설정'}</span></div>
+          <div class="meta mono" style="margin-top:6px;">${Object.entries(ga.fields || {}).map(([k, v]) => `<div>${esc(k)} = ${esc(v || '(비어있음)')}</div>`).join('')}</div>
+          <div class="hint" style="margin-top:8px;">GA4 측정ID/PropertyID는 <a href="#accounts" onclick="document.getElementById('searchModal').close()">계정 현황</a> 또는 환경설정에서 변경할 수 있습니다.</div>
+          <div class="chips" style="margin-top:8px;">${(a.sites || []).map((s) => `<span class="chip ${s.ga4?.measurementId ? 'ok' : ''}">${esc(s.slug)}</span>`).join('')}</div>
+        </div>`;
+        return;
+      }
+      const nv = a.naverAccounts || { configured: false, sites: [] };
+      const rows = (nv.sites || []).map((s) => `<tr>
+          <td>${esc(s.slug)}</td>
+          <td>${s.verified ? '<span class="chip ok">검증</span>' : '<span class="chip">미검증</span>'}</td>
+          <td>${s.registered ? '<span class="chip ok">등록</span>' : '<span class="chip warn">미등록</span>'}</td>
+          <td>${s.sitemapOk ? '<span class="chip ok">사이트맵</span>' : '<span class="chip">-</span>'}</td>
+          <td><button data-nv-check="${esc(s.slug)}" style="padding:2px 8px;font-size:11.5px;">확인</button></td>
+        </tr>`).join('');
+      $('searchBody').innerHTML = `<div class="site">
+          <div class="top"><b>네이버 서치어드바이저</b><span class="chip ${nv.configured ? 'ok' : 'bad'}">${nv.configured ? '키 설정됨' : '키 미설정'}</span>
+            <span class="hint" style="margin-left:auto;">콘솔 자동화(Aside 브리지) 사용</span></div>
+        <div class="tbl-wrap" style="max-height:300px;margin-top:8px;">
+          <table><thead><tr><th>사이트</th><th>소유확인</th><th>등록</th><th>사이트맵</th><th>확인</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="5"><div class="empty">사이트 없음</div></td></tr>'}</tbody></table>
+        </div>
+        <div class="hint" style="margin-top:8px;">사이트를 하나 골라 소유확인·사이트맵·수집요청을 실행하려면 아래에서 선택하세요.</div>
+        <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;align-items:center;">
+          <select id="nvRunSlug" style="padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12.5px;">
+            ${(a.sites || []).map((s) => `<option value="${esc(s.slug)}">${esc(s.slug)}</option>`).join('')}
+          </select>
+          <button id="nvRunRegister" class="primary" style="padding:6px 10px;">네이버 콘솔 등록 실행</button>
+        </div>
+      </div>`;
+      $('searchBody').querySelectorAll('button[data-nv-check]').forEach((b) => {
+        b.onclick = async () => { b.disabled = true; b.textContent = '…'; try { const r = await api('/naver/check/' + encodeURIComponent(b.dataset.nvCheck)); b.textContent = r.registered ? (r.verified ? '검증' : '등록') : '미등록'; } catch { b.textContent = '실패'; } b.disabled = false; };
+      });
+      const run = $('nvRunRegister');
+      if (run) run.onclick = async () => {
+        const slug = $('nvRunSlug').value; if (!slug) return;
+        run.disabled = true; run.textContent = '실행 중…';
+        try { const r = await api('/naver/register', { method: 'POST', body: JSON.stringify({ slug, wait: true, timeoutMs: 400000 }) }); const x = r.result || {}; addLog(`네이버 콘솔 ${slug}: 등록=${x.registered} 검증=${x.verified} 사이트맵=${x.sitemap} 색인=${x.indexing}`, x.ok ? 'ok' : 'err'); }
+        catch (e) { addLog('네이버 콘솔 실패: ' + e.message, 'err'); }
+        run.disabled = false; run.textContent = '네이버 콘솔 등록 실행'; await openSearchModal('naver');
+      };
+    } catch (e) { $('searchBody').innerHTML = `<div class="empty">불러오기 실패: ${esc(e.message)}</div>`; }
+  }
   $('kwAdd').onclick = async () => {
     try {
       const slug = $('kwSlug').value; const keyword = $('kwInput').value.trim();
