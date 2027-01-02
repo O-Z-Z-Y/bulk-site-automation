@@ -69,7 +69,7 @@
     "cta": "지금 전화 상담",
     "ctaHref": "tel:010-0000-0000"
   },
-  "builtAt": "2026-12-31T05:01:32.575Z",
+  "builtAt": "2027-01-02T02:49:21.351Z",
   "distDir": "/app/sites/seoul-plumbing/dist",
   "template": "local",
   "references": {
@@ -1277,20 +1277,26 @@
   },
   "deploy": {
     "provider": "cloudflare-pages",
+    "startedAt": "2027-01-02T02:49:21.213Z",
+    "at": "2027-01-02T02:49:29.299Z",
+    "durationMs": 8086,
+    "status": "done",
     "result": {
       "provider": "cloudflare-pages",
       "project": "seoul-plumbing",
       "deploymentId": null,
+      "state": "ready",
       "url": "https://seoul-plumbing.pages.dev",
-      "deployUrl": "https://e1ca3d3a.seoul-plumbing.pages.dev",
-      "log": "\n ⛅️ wrangler 4.177.0\n────────────────────\nUploading... (6/6)\n✨ Success! Uploaded 0 files (6 already uploaded) (0.26 sec)\n\n✨ Uploading _headers\n🌎 Deploying...\n✨ Deployment complete! Take a peek over at https://e1ca3d3a.seoul-plumbing.pages.dev\n\n"
-    },
-    "summary": {
-      "status": "ok",
-      "reason": "Cloudflare Pages 배포가 정상 완료되었습니다. wrangler 로그에 'Deployment complete'가 확인되며, 6개 파일 중 0개 업로드(6개는 기존 업로드분 재사용)로 캐시 히트 상태입니다. deploymentId는 응답에 포함되지 않았으나 배포 URL이 발급되었으므로 실패 사유가 아닙니다.",
-      "message": "[배포 완료] seoul-plumbing 사이트가 Cloudflare Pages에 정상 배포되었습니다.\n\n- 프로젝트: seoul-plumbing\n- 배포 URL: https://e1ca3d3a.seoul-plumbing.pages.dev\n- 운영 URL: https://seoul-plumbing.pages.dev\n- 변경 사항: 신규 업로드 0건 (기존 6개 파일 재사용, 약 0.26초 소요)\n- 참고: _headers 파일 업로드 및 배포 완료 로그 확인됨. deploymentId는 응답에 없었으나 배포 자체는 성공으로 판단됩니다.\n\n후속 조치: 배포 URL에서 페이지 정상 동작(헤더 규칙 포함) 확인 부탁드립니다."
-    },
-    "at": "2026-12-31T04:47:30.448Z"
+      "deployUrl": "https://a77674f8.seoul-plumbing.pages.dev",
+      "log": "\n ⛅️ wrangler 4.177.0\n────────────────────\nUploading... (3/9)\nUploading... (5/9)\nUploading... (7/9)\nUploading... (9/9)\n✨ Success! Uploaded 6 files (3 already uploaded) (1.00 sec)\n\n✨ Uploading _headers\n🌎 Deploying...\n✨ Deployment complete! Take a peek over at https://a77674f8.seoul-plumbing.pages.dev\n\n",
+      "timing": {
+        "provider": "cloudflare-pages",
+        "startedAt": "2027-01-02T02:49:21.213Z",
+        "at": "2027-01-02T02:49:29.299Z",
+        "durationMs": 8086,
+        "status": "done"
+      }
+    }
   },
   "preDeployVerify": {
     "ok": true,
@@ -1322,5 +1328,20 @@
       "checked": 1,
       "ok": 1
     }
-  }
+  },
+  "naverVerificationCode": "3c15aae794c50eb284bd3ce21e2268a764d2485b",
+  "deployHistory": [
+    {
+      "provider": "cloudflare-pages",
+      "at": "2026-12-31T04:47:30.448Z",
+      "status": "done"
+    },
+    {
+      "provider": "cloudflare-pages",
+      "startedAt": "2027-01-02T02:49:21.213Z",
+      "at": "2027-01-02T02:49:29.299Z",
+      "durationMs": 8086,
+      "status": "done"
+    }
+  ]
 }

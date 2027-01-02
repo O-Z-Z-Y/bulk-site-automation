@@ -153,7 +153,7 @@
     "pages": 2
   },
   "createdAt": "2026-12-31T02:32:09.586Z",
-  "builtAt": "2026-12-31T02:32:25.207Z",
+  "builtAt": "2027-01-02T02:49:20.323Z",
   "distDir": "/app/sites/gangnam-dental/dist",
   "qa": {
     "pass": true,
@@ -201,32 +201,11 @@
   ],
   "deploy": {
     "provider": "netlify",
-    "startedAt": "2027-01-02T02:23:17.428Z",
-    "at": "2027-01-02T02:23:24.014Z",
-    "durationMs": 6587,
-    "status": "done",
-    "result": {
-      "provider": "netlify",
-      "siteId": "7df2a7ac-97a6-4a9d-b16f-f40505f6190a",
-      "name": "gangnam-dental",
-      "deployId": "6b385f98f9f2bda8753c1e74",
-      "state": "ready",
-      "url": "https://gangnam-dental.netlify.app",
-      "uploaded": 6,
-      "files": 6,
-      "timing": {
-        "provider": "netlify",
-        "startedAt": "2027-01-02T02:23:17.428Z",
-        "at": "2027-01-02T02:23:24.014Z",
-        "durationMs": 6587,
-        "status": "done"
-      }
-    },
-    "summary": {
-      "status": "ok",
-      "reason": "Netlify 배포가 정상 완료되었습니다. state=ready, 6개 파일 업로드 성공, 소요 시간 6.6초.",
-      "message": "강남 치과 웹사이트 배포가 성공적으로 완료되었습니다. Netlify 사이트(gangnam-dental)에 6개 파일이 모두 업로드되었고, 배포 상태는 'ready'입니다. 약 6.6초 만에 배포가 마무리되었으며, 아래 주소에서 바로 확인하실 수 있습니다.\n\n- 배포 URL: https://gangnam-dental.netlify.app\n- 배포 ID: 6b385f98f9f2bda8753c1e74\n- 완료 시각: 2027-01-02 02:23:24 (UTC)"
-    }
+    "startedAt": "2027-01-02T02:50:26.649Z",
+    "at": "2027-01-02T02:50:29.084Z",
+    "durationMs": 2435,
+    "status": "failed",
+    "error": "Netlify upload failed (422) /assets/topics/book-953fd5b2da152f91.jpg: {\"code\":422,\"message\":\"no records matched\"}\n"
   },
   "deployHistory": [
     {
@@ -235,6 +214,34 @@
       "at": "2027-01-02T02:23:24.014Z",
       "durationMs": 6587,
       "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T02:49:19.958Z",
+      "at": "2027-01-02T02:49:21.197Z",
+      "durationMs": 1239,
+      "status": "failed"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T02:49:37.239Z",
+      "at": "2027-01-02T02:49:45.143Z",
+      "durationMs": 7903,
+      "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T02:50:09.297Z",
+      "at": "2027-01-02T02:50:11.636Z",
+      "durationMs": 2338,
+      "status": "failed"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T02:50:26.649Z",
+      "at": "2027-01-02T02:50:29.084Z",
+      "durationMs": 2435,
+      "status": "failed"
     }
   ],
   "rankHistory": [
@@ -382,5 +389,6 @@
         }
       ]
     }
-  ]
+  ],
+  "naverVerificationCode": "c6b3035f35010267b5e28dc1ce504e52d8fb2c62"
 }
