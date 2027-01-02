@@ -220,6 +220,7 @@ export async function runPipeline({ brief, slug, skipDeploy = false, provider, d
     title: plan.title || brief?.name || finalSlug,
     description: plan.description || brief?.description || '',
     provider: chosenProvider,
+    accountId: brief?.accountId || deployOptions?.accountId || current?.accountId || '',
     baseUrl: brief?.baseUrl || current?.baseUrl || '',
     customDomain: brief?.domain || current?.customDomain || '',
     pages,

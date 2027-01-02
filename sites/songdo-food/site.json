@@ -417,26 +417,31 @@
   "preDeployOk": true,
   "deploy": {
     "provider": "netlify",
-    "startedAt": "2027-01-02T02:40:03.879Z",
-    "at": "2027-01-02T02:40:13.071Z",
-    "durationMs": 9192,
+    "startedAt": "2027-01-02T03:33:02.384Z",
+    "at": "2027-01-02T03:33:05.944Z",
+    "durationMs": 3560,
     "status": "done",
     "result": {
       "provider": "netlify",
       "siteId": "94798bac-23da-473f-9e33-0d6c52fa22b6",
       "name": "songdo-food",
-      "deployId": "6b386385136bcb34531a47be",
+      "deployId": "6b386fefc574453a6812f317",
       "state": "ready",
       "url": "https://songdo-food.netlify.app",
-      "uploaded": 22,
+      "uploaded": 0,
       "files": 22,
       "timing": {
         "provider": "netlify",
-        "startedAt": "2027-01-02T02:40:03.879Z",
-        "at": "2027-01-02T02:40:13.071Z",
-        "durationMs": 9192,
+        "startedAt": "2027-01-02T03:33:02.384Z",
+        "at": "2027-01-02T03:33:05.944Z",
+        "durationMs": 3560,
         "status": "done"
       }
+    },
+    "summary": {
+      "status": "ok",
+      "reason": "Netlify 배포가 state=ready로 완료되었고 사이트 URL이 정상 발급되었습니다. 업로드 0건은 기존 파일과 변경분이 없어 캐시/기존 아티팩트를 그대로 사용한 것으로, 실패가 아닙니다.",
+      "message": "Netlify 배포가 정상 완료되었습니다. 사이트 'songdo-food'(siteId 94798bac-23da-473f-9e33-0d6c52fa22b6)의 배포 ID 6b386fefc574453a6812f317이 state=ready 상태이며, 서비스 URL은 https://songdo-food.netlify.app 입니다. 총 22개 파일이 반영되었고 신규 업로드는 0건(변경분 없음)입니다. 배포 소요 시간은 약 3.56초(03:33:02.384Z 시작 → 03:33:05.944Z 완료)로 지연이나 오류 없이 종료되었습니다. 별도 후속 조치가 필요하지 않습니다."
     }
   },
   "deployHistory": [
@@ -466,6 +471,48 @@
       "startedAt": "2027-01-02T02:40:03.879Z",
       "at": "2027-01-02T02:40:13.071Z",
       "durationMs": 9192,
+      "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:31:43.321Z",
+      "at": "2027-01-02T03:31:46.897Z",
+      "durationMs": 3576,
+      "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:32:05.703Z",
+      "at": "2027-01-02T03:32:09.257Z",
+      "durationMs": 3554,
+      "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:32:33.516Z",
+      "at": "2027-01-02T03:32:37.127Z",
+      "durationMs": 3611,
+      "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:32:52.031Z",
+      "at": "2027-01-02T03:32:53.156Z",
+      "durationMs": 1125,
+      "status": "failed"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:32:53.185Z",
+      "at": "2027-01-02T03:32:53.573Z",
+      "durationMs": 388,
+      "status": "failed"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:33:02.384Z",
+      "at": "2027-01-02T03:33:05.944Z",
+      "durationMs": 3560,
       "status": "done"
     }
   ],
@@ -557,5 +604,6 @@
       ]
     }
   ],
-  "naverVerificationCode": "8cd4a20339c0cff4e2308f2fa7748462b73079f6"
+  "naverVerificationCode": "8cd4a20339c0cff4e2308f2fa7748462b73079f6",
+  "accountId": "netlify-33214d"
 }

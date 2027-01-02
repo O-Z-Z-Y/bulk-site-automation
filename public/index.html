@@ -845,13 +845,23 @@ import { setupDashboard } from '/public/dashboard.js?v=7';
       const credentials = {};
       if (provider === 'netlify') { credentials.NETLIFY_AUTH_TOKEN = token; credentials.NETLIFY_TEAM_ID = extra; }
       else if (provider === 'cloudflare-pages') { credentials.CLOUDFLARE_API_TOKEN = token; credentials.CLOUDFLARE_ACCOUNT_ID = extra; }
-      else if (provider === 'dothome') { credentials.DOTHOME_FTP_USER = extra; credentials.DOTHOME_FTP_PASSWORD = pass; }
+      else if (provider === 'dothome') { credentials.DOTHOME_FTP_HOST = token || 'ftp.dothome.co.kr'; credentials.DOTHOME_FTP_USER = extra; credentials.DOTHOME_FTP_PASSWORD = pass; }
       await api('/accounts/manage', { method: 'POST', body: JSON.stringify({ provider, label, credentials, isDefault: $('accNewDefault').checked }) });
       $('accNewLabel').value = ''; $('accNewToken').value = ''; $('accNewExtra').value = ''; $('accNewPass').value = '';
       addLog('배포 계정 추가: ' + label, 'ok');
       await loadAccounts();
     } catch (e) { addLog('배포 계정 저장 실패: ' + e.message, 'err'); alert(e.message); }
   };
+  // 프로바이더별 입력 필드의 의미를 바꿔 표시 (토큰/추가/비번)
+  function syncAccountForm() {
+    const p = $('accNewProvider').value;
+    const t = $('accNewToken'), e = $('accNewExtra'), pw = $('accNewPass');
+    if (p === 'netlify') { t.placeholder = 'Personal access token (nfp_…)'; e.placeholder = 'Team ID (선택)'; e.style.display = ''; pw.style.display = 'none'; }
+    else if (p === 'cloudflare-pages') { t.placeholder = 'API 토큰 (Pages: Edit)'; e.placeholder = 'Account ID'; e.style.display = ''; pw.style.display = 'none'; }
+    else { t.placeholder = 'FTP 호스트 (예: ftp.dothome.co.kr)'; e.placeholder = 'FTP 사용자'; e.style.display = ''; pw.style.display = ''; }
+  }
+  $('accNewProvider').onchange = syncAccountForm;
+  syncAccountForm();
   $('accNewAuto').onclick = async () => {
     try {
       const provider = $('accNewProvider').value;
