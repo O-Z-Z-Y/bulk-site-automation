@@ -1,4 +1,4 @@
-﻿/**
+/**
  * 대시보드 환경설정 (.env 편집)
  *  - 화이트리스트 키만 수정 가능 (임의 키 주입 방지)
  *  - GET: 값은 마스킹(비밀) 또는 원문(일반)으로 반환 + 설정 여부
@@ -67,6 +67,29 @@ export const SETTING_SPECS = [
   { key: 'CAPSOLVER_API_KEY', group: '가상 이메일 · 캡차 · 회원가입', label: 'CapSolver 키', secret: true, placeholder: '' },
   { key: 'TWOCAPTCHA_API_KEY', group: '가상 이메일 · 캡차 · 회원가입', label: '2Captcha 키 (폴백)', secret: true, placeholder: '' },
   { key: 'SIGNUP_PASSWORD', group: '가상 이메일 · 캡차 · 회원가입', label: '가입 비밀번호', secret: true, placeholder: '비우면 랜덤 생성' },
+  // 이미지 AI (캐러셀 · 파비콘)
+  { key: 'IMAGE_PROVIDER', group: '이미지 AI', label: '이미지 제공자', placeholder: 'openrouter | google | openai | svg' },
+  { key: 'IMAGE_MODEL', group: '이미지 AI', label: '이미지 모델', placeholder: 'gemini-nano-banana-3' },
+  { key: 'GOOGLE_AI_API_KEY', group: '이미지 AI', label: 'Google AI Studio 키', secret: true, placeholder: 'AIza...' },
+  { key: 'OPENAI_API_KEY', group: '이미지 AI', label: 'OpenAI API 키', secret: true, placeholder: 'sk-...' },
+  { key: 'IMAGE_COUNT_PER_SITE', group: '이미지 AI', label: '사이트당 캐러셀 이미지 수', placeholder: '3' },
+  { key: 'IMAGE_MAX_REGEN', group: '이미지 AI', label: '이미지 최대 재생성 횟수', placeholder: '1' },
+  // 클릭 추적 (상담 버튼 → 텔레그램)
+  { key: 'CLICK_API_URL', group: '클릭 추적 · 알림', label: '클릭 수집 API URL', placeholder: 'https://<worker>.workers.dev/click' },
+  { key: 'CLICK_API_KEY', group: '클릭 추적 · 알림', label: '클릭 수집 API 키', secret: true, placeholder: '' },
+  { key: 'CLICK_NOTIFY_TELEGRAM', group: '클릭 추적 · 알림', label: '클릭 시 텔레그램 알림', placeholder: 'true' },
+  { key: 'CLICK_RATE_LIMIT', group: '클릭 추적 · 알림', label: '분당 클릭 알림 제한(건)', placeholder: '60' },
+  // 네이버 계정 · 콘솔
+  { key: 'NAVER_CONSOLE', group: '네이버 계정', label: '콘솔 자동화 사용', placeholder: 'true' },
+  { key: 'NAVER_ACCOUNTS', group: '네이버 계정', label: '네이버 계정 목록 (아이디:프로필, 쉼표)', placeholder: 'lounge12423:naver-1,account2:naver-2' },
+  { key: 'NAVER_DAILY_PAGE_LIMIT', group: '네이버 계정', label: '계정별 일일 페이지 요청 한도', placeholder: '50' },
+  { key: 'NAVER_PAGE_REQUEST_DELAY_MS', group: '네이버 계정', label: '페이지 수집 요청 간격(ms)', placeholder: '3000' },
+  // 배포 · 비용 · 안전
+  { key: 'DAILY_DEPLOY_LIMIT', group: '배포 · 비용 · 안전', label: '일일 배포 한도(건)', placeholder: '0(무제한)' },
+  { key: 'AI_DAILY_BUDGET_USD', group: '배포 · 비용 · 안전', label: '일일 AI 예산(USD)', placeholder: '0(무제한)' },
+  { key: 'AI_MONTHLY_BUDGET_USD', group: '배포 · 비용 · 안전', label: '월간 AI 예산(USD)', placeholder: '0(무제한)' },
+  { key: 'ROLLOUT_STAGES', group: '배포 · 비용 · 안전', label: '단계적 배포 비율', placeholder: '1,5,20,all' },
+  { key: 'USAGE_REPORT_WEBHOOK_URL', group: '배포 · 비용 · 안전', label: '사용량/알림 웹훅 URL', secret: true, placeholder: '' },
 ];
 
 const ALLOWED = new Set(SETTING_SPECS.map((s) => s.key));
@@ -150,6 +173,9 @@ export async function testSettings(which = 'all') {
   const testSheet = which === 'all' || which === 'sheets';
   const testNaver = which === 'all' || which === 'naver';
   const testDolphin = which === 'all' || which === 'dolphin';
+  const testImage = which === 'all' || which === 'image';
+  const testClick = which === 'all' || which === 'click';
+  const testNaverConsole = which === 'all' || which === 'naver-console';
 
   if (testLLM) {
     try {
@@ -231,6 +257,46 @@ export async function testSettings(which = 'all') {
       results.dolphin = { ok: Boolean(local && !local.error && cloud && !cloud.error), detail: parts.join(' / ') };
     } catch (e) {
       results.dolphin = { ok: false, detail: String(e.message || e) };
+    }
+  }
+  if (testImage) {
+    try {
+      const prov = String(cfg('IMAGE_PROVIDER', 'svg')).toLowerCase();
+      const model = cfg('IMAGE_MODEL', 'gemini-nano-banana-3');
+      if (prov === 'svg') results.image = { ok: true, detail: '내장 SVG 생성기 (AI 없음)' };
+      else if (prov === 'openrouter') {
+        const r = await fetch('https://openrouter.ai/api/v1/models', { headers: cfg('OPENROUTER_API_KEY') ? { Authorization: `Bearer ${cfg('OPENROUTER_API_KEY')}` } : {} });
+        const j = await r.json().catch(() => ({}));
+        const found = (j.data || []).find((m) => String(m.id).includes(model) || String(m.id).includes('nano-banana'));
+        results.image = { ok: r.ok, detail: found ? `모델 확인: ${found.id}` : `모델 목록에서 '${model}' 미확인 (${(j.data || []).length}개)` };
+      } else if (prov === 'google') {
+        results.image = cfg('GOOGLE_AI_API_KEY') ? { ok: true, detail: `Google AI 키 설정됨 (${model})` } : { ok: false, detail: 'GOOGLE_AI_API_KEY 미설정' };
+      } else if (prov === 'openai') {
+        results.image = cfg('OPENAI_API_KEY') ? { ok: true, detail: `OpenAI 키 설정됨 (${model})` } : { ok: false, detail: 'OPENAI_API_KEY 미설정' };
+      } else results.image = { ok: false, detail: `알 수 없는 IMAGE_PROVIDER: ${prov}` };
+    } catch (e) {
+      results.image = { ok: false, detail: String(e.message || e) };
+    }
+  }
+  if (testClick) {
+    try {
+      const url = cfg('CLICK_API_URL');
+      if (!url) throw new Error('CLICK_API_URL 미설정');
+      const r = await fetch(url, { method: 'OPTIONS' }).catch(() => null);
+      results.click = { ok: Boolean(r), detail: r ? `HTTP ${r.status}` : '연결 실패' };
+    } catch (e) {
+      results.click = { ok: false, detail: String(e.message || e) };
+    }
+  }
+  if (testNaverConsole) {
+    try {
+      const list = String(cfg('NAVER_ACCOUNTS', '')).split(',').map((s) => s.trim()).filter(Boolean);
+      results.naverConsole = {
+        ok: Boolean(cfg('ASIDE_BRIDGE_URL')) || list.length > 0,
+        detail: `계정 ${list.length}개 · 브리지 ${cfg('ASIDE_BRIDGE_URL') ? '설정됨' : '미설정'}`,
+      };
+    } catch (e) {
+      results.naverConsole = { ok: false, detail: String(e.message || e) };
     }
   }
   return results;
