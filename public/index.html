@@ -832,8 +832,8 @@ import { setupDashboard } from '/public/dashboard.js?v=7';
     const nv = a.naverAccounts || { configured: false, sites: [] };
     $('accNaver').innerHTML = `
       <div class="site">
-        <div class="top"><b>네이버 서치어드바이저 계정</b><span class="chip ${nv.configured ? 'ok' : 'bad'}">${nv.configured ? '키 설정됨' : '키 미설정'}</span>
-          <span style="margin-left:auto;font-size:11.5px;color:var(--muted)">기본 siteId ${esc(nv.siteId || '-')}</span></div>
+        <div class="top"><b>네이버 서치어드바이저 계정</b><span class="chip ${nv.configured ? 'ok' : 'bad'}">${nv.configured ? '브리지 연결됨' : '브리지 미설정'}</span>
+          <span style="margin-left:auto;font-size:11.5px;color:var(--muted)">콘솔 직접 조작 · 계정 ${(nv.consoleAccounts || []).length}개</span></div>
         <div class="tbl-wrap" style="max-height:220px;margin-top:6px;">
           <table><thead><tr><th>사이트</th><th>siteId</th><th>소유확인</th><th>등록</th><th>사이트맵</th><th>등록 시각</th></tr></thead>
           <tbody>${(nv.sites || []).map((s) => `<tr>
@@ -1135,7 +1135,7 @@ import { setupDashboard } from '/public/dashboard.js?v=7';
           <td><button data-nv-check="${esc(s.slug)}" style="padding:2px 8px;font-size:11.5px;">확인</button></td>
         </tr>`).join('');
       $('searchBody').innerHTML = `<div class="site">
-          <div class="top"><b>네이버 서치어드바이저</b><span class="chip ${nv.configured ? 'ok' : 'bad'}">${nv.configured ? '키 설정됨' : '키 미설정'}</span>
+          <div class="top"><b>네이버 서치어드바이저</b><span class="chip ${nv.configured ? 'ok' : 'bad'}">${nv.configured ? '브리지 연결됨' : '브리지 미설정'}</span>
             <span class="hint" style="margin-left:auto;">콘솔 자동화(Aside 브리지) 사용</span></div>
         <div class="tbl-wrap" style="max-height:300px;margin-top:8px;">
           <table><thead><tr><th>사이트</th><th>소유확인</th><th>등록</th><th>사이트맵</th><th>확인</th></tr></thead>

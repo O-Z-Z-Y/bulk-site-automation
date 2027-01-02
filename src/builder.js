@@ -104,7 +104,7 @@ export function renderPageSource(site, page, baseUrl, source, { preview = false,
     siteName: site.businessName || site.title || site.slug,
     jsonLd: buildJsonLd(site, canonical, Boolean(rail)),
     // 검색노출/분석: 사이트별 코드 우선, 없으면 전역 env
-    naverVerification: preview ? '' : site.naverVerificationCode || cfg('NAVER_VERIFICATION_CODE', ''),
+    naverVerification: preview ? '' : site.naverVerificationCode || '',
     ga4Id: preview ? '' : site.ga4Id || cfg('GA4_MEASUREMENT_ID', ''),
     template: templateName,
   });

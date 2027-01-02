@@ -33,11 +33,11 @@ export const SETTING_SPECS = [
   { key: 'DOTHOME_FTP_PASSWORD', group: '닷홈 웹호스팅', label: 'FTP 비밀번호', secret: true, placeholder: '' },
   { key: 'DOTHOME_FTP_ROOT', group: '닷홈 웹호스팅', label: 'FTP 루트 경로', placeholder: '/www' },
   { key: 'DOTHOME_DOMAIN', group: '닷홈 웹호스팅', label: '도메인 (표시용)', placeholder: '아이디.dothome.co.kr' },
-  // 네이버
-  { key: 'NAVER_SA_ACCESS_LICENSE', group: '네이버 서치어드바이저', label: '액세스 라이선스', secret: true, placeholder: '' },
-  { key: 'NAVER_SA_SECRET_KEY', group: '네이버 서치어드바이저', label: '비밀키', secret: true, placeholder: '' },
-  { key: 'NAVER_SA_SITE_ID', group: '네이버 서치어드바이저', label: '기본 사이트 ID', placeholder: 'example.com' },
-  { key: 'NAVER_VERIFICATION_CODE', group: '네이버 서치어드바이저', label: '소유확인 코드(공통)', placeholder: '' },
+  // 네이버 서치어드바이저 — 공개 API 키 없음. 로그인된 브라우저(Aside)로 콘솔을 직접 조작한다.
+  { key: 'NAVER_CONSOLE', group: '네이버 서치어드바이저', label: '콘솔 직접 조작 사용 (사람이 하듯)', placeholder: 'true' },
+  { key: 'ASIDE_BRIDGE_URL', group: '네이버 서치어드바이저', label: 'Aside 브리지 URL', placeholder: 'http://host.docker.internal:8790' },
+  { key: 'ASIDE_BRIDGE_TOKEN', group: '네이버 서치어드바이저', label: 'Aside 브리지 토큰 (선택)', secret: true, placeholder: '' },
+  { key: 'NAVER_ACCOUNTS', group: '네이버 서치어드바이저', label: '네이버 계정 목록 (아이디:프로필, 쉼표)', placeholder: 'lounge12423:naver-1,account2:naver-2' },
   // GA4
   { key: 'GA4_MEASUREMENT_ID', group: 'GA4', label: '측정 ID', placeholder: 'G-XXXXXXXXXX' },
   { key: 'GA4_PROPERTY_ID', group: 'GA4', label: '속성 ID (숫자)', placeholder: '123456789' },
@@ -80,8 +80,6 @@ export const SETTING_SPECS = [
   { key: 'CLICK_NOTIFY_TELEGRAM', group: '클릭 추적 · 알림', label: '클릭 시 텔레그램 알림', placeholder: 'true' },
   { key: 'CLICK_RATE_LIMIT', group: '클릭 추적 · 알림', label: '분당 클릭 알림 제한(건)', placeholder: '60' },
   // 네이버 계정 · 콘솔
-  { key: 'NAVER_CONSOLE', group: '네이버 계정', label: '콘솔 자동화 사용', placeholder: 'true' },
-  { key: 'NAVER_ACCOUNTS', group: '네이버 계정', label: '네이버 계정 목록 (아이디:프로필, 쉼표)', placeholder: 'lounge12423:naver-1,account2:naver-2' },
   { key: 'NAVER_DAILY_PAGE_LIMIT', group: '네이버 계정', label: '계정별 일일 페이지 요청 한도', placeholder: '50' },
   { key: 'NAVER_PAGE_REQUEST_DELAY_MS', group: '네이버 계정', label: '페이지 수집 요청 간격(ms)', placeholder: '3000' },
   // 배포 · 비용 · 안전
@@ -229,14 +227,17 @@ export async function testSettings(which = 'all') {
     }
   }
   if (testNaver) {
+    // 서치어드바이저는 공개 API 가 없다 → 로그인된 브라우저(Aside 브리지)로 콘솔을 직접 조작한다.
     try {
-      const lic = cfg('NAVER_SA_ACCESS_LICENSE');
-      const sec = cfg('NAVER_SA_SECRET_KEY');
-      if (!lic || !sec) throw new Error('네이버 Open API 키 미설정');
-      const res = await fetch('https://www.searchadvisor.naver.com/api/site', {
-        headers: { 'X-Naver-Client-Id': lic, 'X-Naver-Client-Secret': sec },
-      });
-      results.naver = { ok: res.status !== 401 && res.status !== 403, detail: `HTTP ${res.status}` };
+      const bridge = cfg('ASIDE_BRIDGE_URL');
+      const accounts = String(cfg('NAVER_ACCOUNTS', '')).split(',').map((s) => s.trim()).filter(Boolean);
+      if (!bridge) throw new Error('ASIDE_BRIDGE_URL 미설정 (호스트에서 tools/aside-bridge.js 실행)');
+      const r = await fetch(`${bridge.replace(/\/$/, '')}/health`, { signal: AbortSignal.timeout(5000) });
+      const j = await r.json().catch(() => ({}));
+      results.naver = {
+        ok: r.ok && Boolean(j.ok),
+        detail: `브리지 ${r.ok ? '정상' : r.status} · 계정 ${accounts.length}개 · aside ${j.hasAside ? '확인' : '미확인'}`,
+      };
     } catch (e) {
       results.naver = { ok: false, detail: String(e.message || e) };
     }

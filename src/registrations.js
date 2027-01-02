@@ -5,9 +5,8 @@
  *  - GA4: 측정 ID를 사이트에 자동 주입(빌더에서 처리) + Data API 접근 확인
  *
  * 환경변수:
- *   NAVER_SA_ACCESS_LICENSE   : 서치어드바이저 "Open API" 액세스 라이선스
- *   NAVER_SA_SECRET_KEY       : 서치어드바이저 Open API 비밀키
- *   NAVER_SA_SITE_ID          : 사이트별 지정이 없을 때 기본 사이트 ID (예: example.com)
+ *   ASIDE_BRIDGE_URL   : 로그인된 브라우저(Aside) 브리지 — 서치어드바이저 콘솔을 직접 조작(공개 API 없음)
+ *   NAVER_ACCOUNTS     : 네이버 계정 목록(아이디:프로필)
  *   GA4_MEASUREMENT_ID        : G-XXXXXXXXXX (빌더가 모든 페이지에 주입)
  *   GA4_PROPERTY_ID           : Data API용 속성 ID (숫자, 예: 123456789)
  */
@@ -15,10 +14,10 @@ import { cfg } from './env.js';
 import { log } from './logger.js';
 import { createIssue } from './issues.js';
 
-const NAVER_SA_BASE = 'https://www.searchadvisor.naver.com/api';
 
 export function naverConfigured() {
-  return Boolean(cfg('NAVER_SA_ACCESS_LICENSE') && cfg('NAVER_SA_SECRET_KEY'));
+  // 서치어드바이저는 공개 API 키가 없다. 로그인된 브라우저(Aside 브리지)로 콘솔을 직접 조작한다.
+  return Boolean(cfg('ASIDE_BRIDGE_URL')) || String(cfg('NAVER_CONSOLE', 'true')).toLowerCase() !== 'false';
 }
 
 export function ga4Configured() {
@@ -32,30 +31,6 @@ export function naverVerificationCode(site) {
   return null;
 }
 
-async function naverFetch(route, opts = {}) {
-  if (!naverConfigured()) throw new Error('NAVER_SA_ACCESS_LICENSE / NAVER_SA_SECRET_KEY 가 필요합니다.');
-  const headers = {
-    'X-Naver-Client-Id': cfg('NAVER_SA_ACCESS_LICENSE'),
-    'X-Naver-Client-Secret': cfg('NAVER_SA_SECRET_KEY'),
-    ...(opts.headers || {}),
-  };
-  const res = await fetch(`${NAVER_SA_BASE}${route}`, { ...opts, headers });
-  const text = await res.text();
-  let data;
-  try {
-    data = JSON.parse(text);
-  } catch {
-    data = { raw: text };
-  }
-  if (!res.ok) {
-    const err = new Error(`Naver Search Advisor ${res.status}: ${data?.message || text.slice(0, 400)}`);
-    err.status = res.status;
-    err.data = data;
-    throw err;
-  }
-  return data;
-}
-
 /**
  * 네이버 서치어드바이저 등록
  *  - 현실: 서치어드바이저에는 공개 Open API 키가 없다(콘솔 UI에서 사이트 등록/소유확인/수집요청).
@@ -66,12 +41,12 @@ export async function registerNaverSearchAdvisor({ siteId, url, verify, sitemap 
   const result = { siteId, registered: false, verified: false, sitemapOk: false, detail: null };
   // 현재는 API 미사용 — 콘솔 등록 안내 중심 (키가 있으면 기존 API 경로도 시도)
   const consoleUrl = 'https://searchadvisor.naver.com/console/board';
-  const site = siteId || cfg('NAVER_SA_SITE_ID') || (url ? new URL(url).hostname : '');
+  const site = siteId || (url ? new URL(url).hostname : '');
   result.siteId = site;
   result.detail = {
     note: '네이버 서치어드바이저는 콘솔 UI 등록 방식입니다(공개 API 키 없음).',
     consoleUrl,
-    verificationCode: verify || cfg('NAVER_VERIFICATION_CODE') || '',
+    verificationCode: verify || '',
     sitemap: sitemap,
   };
 
@@ -92,42 +67,6 @@ export async function registerNaverSearchAdvisor({ siteId, url, verify, sitemap 
     } catch { /* ignore */ }
   }
 
-  // NAVER_SA_* 키가 실제로 설정된 경우(검색광고 SA API 등) 기존 API 시도 — 실패해도 무시
-  if (!naverConfigured()) return result;
-  try {
-    // 1) 소유확인(검증) — 사용 중인 코드
-    if (verify) {
-      const v = await naverFetch(`/site/verify?site=${encodeURIComponent(site)}&verification_code=${encodeURIComponent(verify)}`, {
-        method: 'GET',
-      });
-      result.detail = v;
-      result.verified = v?.result?.verified !== false;
-    }
-
-    // 2) 사이트 등록
-    const reg = await naverFetch('/site', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ site, url: url || `https://${site}`, sitemap: sitemap?.startsWith('http') ? sitemap : `https://${site.replace(/^https?:\/\//, '')}${sitemap || '/sitemap.xml'}` }),
-    });
-    result.registered = reg?.result?.registered !== false;
-    result.detail = reg;
-
-    // 3) 사이트맵 제출
-    try {
-      const sm = await naverFetch('/site/sitemap', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ site, url: sitemap?.startsWith('http') ? sitemap : `https://${site.replace(/^https?:\/\//, '')}${sitemap || '/sitemap.xml'}` }),
-      });
-      result.sitemapOk = sm?.result?.submitted !== false;
-    } catch (e) {
-      result.sitemapError = String(e.message || e);
-    }
-  } catch (e) {
-    result.detail = { error: String(e.message || e) };
-    log.warn('네이버 서치어드바이저 등록 실패', { error: String(e.message || e) });
-  }
   return result;
 }
 

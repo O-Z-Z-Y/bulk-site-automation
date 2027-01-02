@@ -353,7 +353,7 @@ async function main() {
       if (!process.env.NETLIFY_AUTH_TOKEN) problems.push('NETLIFY_AUTH_TOKEN 없음 (netlify 배포 시 필요)');
       if (!process.env.DOTHOME_FTP_USER) problems.push('DOTHOME_FTP_USER 없음 (dothome 배포 시 필요)');
       if (!process.env.GOOGLE_SHEETS_ID) problems.push('GOOGLE_SHEETS_ID / 서비스계정 없음 (시트 기록용)');
-      if (!process.env.NAVER_SA_ACCESS_LICENSE) problems.push('NAVER_SA_ACCESS_LICENSE 없음 (서치어드바이저 등록용)');
+      if (!process.env.ASIDE_BRIDGE_URL) problems.push('ASIDE_BRIDGE_URL 없음 (네이버 콘솔 직접 조작용)');
       if (!process.env.GA4_MEASUREMENT_ID) problems.push('GA4_MEASUREMENT_ID 없음 (GA4 삽입용)');
       console.log(problems.length ? '⚠️ 미설정 항목:\n- ' + problems.join('\n- ') : '✅ 필수 환경변수 설정 완료');
       process.exitCode = problems.length ? 0 : 0;

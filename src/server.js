@@ -202,11 +202,12 @@ function accountsSnapshot() {
     {
       key: 'naver',
       label: '네이버 서치어드바이저',
-      configured: Boolean(cfg('NAVER_SA_ACCESS_LICENSE') && cfg('NAVER_SA_SECRET_KEY')),
+      // 서치어드바이저에는 공개 API 키가 없다 — 로그인된 브라우저(Aside 브리지)로 콘솔을 직접 조작한다.
+      configured: Boolean(cfg('ASIDE_BRIDGE_URL')),
       fields: {
-        NAVER_SA_ACCESS_LICENSE: mask(cfg('NAVER_SA_ACCESS_LICENSE')),
-        NAVER_SA_SITE_ID: cfg('NAVER_SA_SITE_ID') || '',
-        NAVER_VERIFICATION_CODE: cfg('NAVER_VERIFICATION_CODE') || '',
+        ASIDE_BRIDGE_URL: cfg('ASIDE_BRIDGE_URL') || '',
+        NAVER_CONSOLE: cfg('NAVER_CONSOLE', 'true'),
+        NAVER_ACCOUNTS: cfg('NAVER_ACCOUNTS') || '',
       },
       console: 'https://searchadvisor.naver.com/',
     },
@@ -290,9 +291,11 @@ function accountsSnapshot() {
     })),
     // 네이버 계정 관리: 사이트별 서치어드바이저 등록 상태 + 키 설정 여부
     naverAccounts: {
-      configured: Boolean(cfg('NAVER_SA_ACCESS_LICENSE') && cfg('NAVER_SA_SECRET_KEY')),
-      siteId: cfg('NAVER_SA_SITE_ID') || '',
-      verificationCode: mask(cfg('NAVER_VERIFICATION_CODE')),
+      configured: Boolean(cfg('ASIDE_BRIDGE_URL')),
+      siteId: '',
+      bridge: cfg('ASIDE_BRIDGE_URL') || '',
+      consoleAccounts: String(cfg('NAVER_ACCOUNTS', '')).split(',').map((s) => s.trim()).filter(Boolean),
+      verificationCode: '',
       sites: sites.map((s) => ({
         slug: s.slug,
         siteId: s.naver?.siteId || '',
@@ -417,7 +420,7 @@ function healthPayload() {
       netlify: Boolean(cfg('NETLIFY_AUTH_TOKEN')),
       dothome: Boolean(cfg('DOTHOME_FTP_USER') && cfg('DOTHOME_FTP_PASSWORD')),
       sheets: sheetsConfigured(),
-      naver: Boolean(cfg('NAVER_SA_ACCESS_LICENSE') && cfg('NAVER_SA_SECRET_KEY')),
+      naver: Boolean(cfg('ASIDE_BRIDGE_URL')),
       ga4: Boolean(cfg('GA4_MEASUREMENT_ID')),
       monitorIntervalMin: Number(cfg('MONITOR_INTERVAL_MIN', '0')),
     },
