@@ -104,7 +104,968 @@
       "intent": ""
     }
   ],
-  "rankHistory": [],
+  "rankHistory": [
+    {
+      "at": "2027-01-01T07:27:01.372Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T07:26:56.676Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T07:26:58.924Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T07:27:01.369Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T08:27:02.498Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T08:26:57.804Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T08:27:00.132Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T08:27:02.495Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T09:27:00.773Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T09:26:56.019Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T09:26:58.343Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T09:27:00.771Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T10:27:00.074Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T10:26:55.342Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T10:26:57.662Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T10:27:00.071Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T11:26:58.725Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T11:26:53.991Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T11:26:56.293Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T11:26:58.722Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T12:27:00.324Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T12:26:55.563Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T12:26:57.919Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T12:27:00.322Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T13:27:00.899Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T13:26:56.245Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T13:26:58.557Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T13:27:00.896Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T14:27:01.517Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T14:26:56.793Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T14:26:59.084Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T14:27:01.515Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T15:26:58.560Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T15:26:53.774Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T15:26:56.106Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T15:26:58.558Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T16:27:00.223Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T16:26:55.477Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T16:26:57.832Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T16:27:00.221Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T17:26:57.430Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T17:26:52.697Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T17:26:55.031Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T17:26:57.427Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T18:26:59.149Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T18:26:54.357Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T18:26:56.766Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T18:26:59.146Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T19:26:56.120Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T19:26:51.401Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T19:26:53.721Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T19:26:56.118Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T20:26:59.145Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T20:26:54.379Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T20:26:56.723Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T20:26:59.143Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:26:57.194Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T21:26:52.468Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T21:26:54.824Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T21:26:57.192Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:26:59.644Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T22:26:54.906Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T22:26:57.250Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T22:26:59.642Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:26:56.960Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T23:26:52.273Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T23:26:54.617Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T23:26:56.957Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T00:26:58.745Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T00:26:53.959Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T00:26:56.323Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T00:26:58.743Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T01:26:56.883Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T01:26:52.085Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T01:26:54.480Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T01:26:56.880Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T02:27:09.669Z",
+      "engine": "naver",
+      "hosts": [
+        "seoul-plumbing.pages.dev"
+      ],
+      "checked": 3,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "서울 누수 수리",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:27:04.880Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 배관 막힘",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:27:07.210Z",
+          "priority": "normal",
+          "required": true
+        },
+        {
+          "keyword": "24시 출장 배관",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:27:09.666Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
+  ],
   "fingerprint": {
     "ua": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     "platform": "MacIntel",

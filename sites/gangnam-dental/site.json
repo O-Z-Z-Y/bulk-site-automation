@@ -198,5 +198,189 @@
       "priority": "normal",
       "required": false
     }
+  ],
+  "deploy": {
+    "provider": "netlify",
+    "startedAt": "2027-01-02T02:23:17.428Z",
+    "at": "2027-01-02T02:23:24.014Z",
+    "durationMs": 6587,
+    "status": "done",
+    "result": {
+      "provider": "netlify",
+      "siteId": "7df2a7ac-97a6-4a9d-b16f-f40505f6190a",
+      "name": "gangnam-dental",
+      "deployId": "6b385f98f9f2bda8753c1e74",
+      "state": "ready",
+      "url": "https://gangnam-dental.netlify.app",
+      "uploaded": 6,
+      "files": 6,
+      "timing": {
+        "provider": "netlify",
+        "startedAt": "2027-01-02T02:23:17.428Z",
+        "at": "2027-01-02T02:23:24.014Z",
+        "durationMs": 6587,
+        "status": "done"
+      }
+    },
+    "summary": {
+      "status": "ok",
+      "reason": "Netlify 배포가 정상 완료되었습니다. state=ready, 6개 파일 업로드 성공, 소요 시간 6.6초.",
+      "message": "강남 치과 웹사이트 배포가 성공적으로 완료되었습니다. Netlify 사이트(gangnam-dental)에 6개 파일이 모두 업로드되었고, 배포 상태는 'ready'입니다. 약 6.6초 만에 배포가 마무리되었으며, 아래 주소에서 바로 확인하실 수 있습니다.\n\n- 배포 URL: https://gangnam-dental.netlify.app\n- 배포 ID: 6b385f98f9f2bda8753c1e74\n- 완료 시각: 2027-01-02 02:23:24 (UTC)"
+    }
+  },
+  "deployHistory": [
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T02:23:17.428Z",
+      "at": "2027-01-02T02:23:24.014Z",
+      "durationMs": 6587,
+      "status": "done"
+    }
+  ],
+  "rankHistory": [
+    {
+      "at": "2027-01-02T02:23:48.461Z",
+      "engine": "naver",
+      "hosts": [
+        "gangnam-dental.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "강남역 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:23:38.924Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 임플란트",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:23:41.311Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 교정치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:23:43.844Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "야간 진료 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:23:46.218Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:23:48.459Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T02:26:33.866Z",
+      "engine": "naver",
+      "hosts": [
+        "gangnam-dental.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "강남역 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:24.290Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 임플란트",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:26.646Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 교정치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:29.163Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "야간 진료 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:31.521Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "강남 치과",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:33.864Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
   ]
 }

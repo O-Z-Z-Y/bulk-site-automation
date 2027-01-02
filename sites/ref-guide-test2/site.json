@@ -485,5 +485,1446 @@
       "consoleErrors": []
     }
   },
-  "rankHistory": []
+  "rankHistory": [
+    {
+      "at": "2027-01-01T07:26:52.486Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T07:26:44.185Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T07:26:46.658Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T07:26:48.575Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T07:26:50.879Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T07:26:52.484Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T08:26:53.560Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T08:26:45.077Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T08:26:47.613Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T08:26:49.648Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T08:26:51.965Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T08:26:53.556Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T09:26:51.907Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T09:26:43.513Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T09:26:46.020Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T09:26:47.976Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T09:26:50.319Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T09:26:51.903Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T10:26:51.264Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T10:26:42.802Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T10:26:45.355Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T10:26:47.323Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T10:26:49.657Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T10:26:51.261Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T11:26:49.823Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T11:26:41.550Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T11:26:44.006Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T11:26:45.947Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T11:26:48.217Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T11:26:49.821Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T12:26:51.425Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T12:26:43.048Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T12:26:45.552Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T12:26:47.500Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T12:26:49.842Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T12:26:51.422Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T13:26:51.659Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T13:26:43.344Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T13:26:45.838Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T13:26:47.726Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T13:26:50.061Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T13:26:51.656Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T14:26:51.894Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T14:26:43.617Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T14:26:46.101Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T14:26:48.005Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T14:26:50.308Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T14:26:51.891Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T15:26:49.716Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T15:26:41.455Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T15:26:43.910Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T15:26:45.835Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T15:26:48.120Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T15:26:49.713Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T16:26:51.149Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T16:26:42.782Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T16:26:45.302Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T16:26:47.242Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T16:26:49.564Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T16:26:51.146Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T17:26:48.613Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T17:26:40.187Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T17:26:42.715Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T17:26:44.639Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T17:26:46.983Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T17:26:48.610Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T18:26:50.276Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T18:26:41.899Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T18:26:44.408Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T18:26:46.340Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T18:26:48.656Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T18:26:50.274Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T19:26:47.213Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T19:26:38.906Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T19:26:41.403Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T19:26:43.290Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T19:26:45.610Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T19:26:47.210Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T20:26:50.042Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T20:26:41.692Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T20:26:44.209Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T20:26:46.127Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T20:26:48.456Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T20:26:50.040Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T21:26:48.452Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T21:26:39.945Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T21:26:42.457Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 29,
+          "checkedAt": "2027-01-01T21:26:44.325Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T21:26:46.697Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T21:26:48.449Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T22:26:50.780Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T22:26:42.475Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T22:26:44.979Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T22:26:46.871Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T22:26:49.195Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T22:26:50.777Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-01T23:26:48.049Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T23:26:39.711Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T23:26:42.190Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T23:26:44.118Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-01T23:26:46.443Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-01T23:26:48.046Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T00:26:49.897Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T00:26:41.476Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T00:26:44.000Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T00:26:45.916Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T00:26:48.305Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T00:26:49.894Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T01:26:47.857Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T01:26:39.469Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T01:26:41.999Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T01:26:43.911Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T01:26:46.242Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T01:26:47.854Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    },
+    {
+      "at": "2027-01-02T02:27:00.781Z",
+      "engine": "naver",
+      "hosts": [
+        "ref-guide-test2.netlify.app"
+      ],
+      "checked": 5,
+      "appeared": 0,
+      "averageRank": null,
+      "results": [
+        {
+          "keyword": "콘텐츠이용료 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T02:26:52.374Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "정보이용료 한도 확인",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:54.867Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "휴대폰 소액결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:56.790Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "통신사별 결제 한도",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 30,
+          "checkedAt": "2027-01-02T02:26:59.139Z",
+          "priority": "normal",
+          "required": false
+        },
+        {
+          "keyword": "소액결제 현금화",
+          "engine": "naver",
+          "rank": null,
+          "appeared": false,
+          "topUrl": null,
+          "matchedUrl": null,
+          "resultsChecked": 14,
+          "checkedAt": "2027-01-02T02:27:00.778Z",
+          "priority": "normal",
+          "required": false
+        }
+      ]
+    }
+  ]
 }

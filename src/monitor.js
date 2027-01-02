@@ -26,8 +26,8 @@ let timer = null;
 
 function siteUrl(site) {
   return (
-    site.baseUrl ||
     site.deploy?.result?.url ||
+    site.baseUrl ||
     (site.customDomain ? `https://${site.customDomain}` : '') ||
     ''
   ).replace(/\/$/, '');

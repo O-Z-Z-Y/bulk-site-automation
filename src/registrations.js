@@ -58,19 +58,43 @@ async function naverFetch(route, opts = {}) {
 
 /**
  * 네이버 서치어드바이저 등록
- *  - siteId 예: "example.com" 또는 "https://example.com"
- *  - 소유확인 메타태그가 배포된 상태여야 등록이 성공한다.
+ *  - 현실: 서치어드바이저에는 공개 Open API 키가 없다(콘솔 UI에서 사이트 등록/소유확인/수집요청).
+ *    이 함수는 (a) 콘솔 UI 등록을 위한 소유확인 코드를 계산·반환하고 (b) 우리 쪽 사이트 정보(meta naver-site-verification, sitemap)가
+ *    배포돼 있는지 확인한다. 실제 콘솔 등록은 사람이 1회(또는 브라우저 자동화) 수행.
  */
 export async function registerNaverSearchAdvisor({ siteId, url, verify, sitemap = '/sitemap.xml' }) {
   const result = { siteId, registered: false, verified: false, sitemapOk: false, detail: null };
-  if (!naverConfigured()) {
-    result.detail = 'NAVER_SA_ACCESS_LICENSE/SECRET 미설정';
-    return result;
-  }
-  try {
-    const site = siteId || cfg('NAVER_SA_SITE_ID') || new URL(url).hostname;
-    result.siteId = site;
+  // 현재는 API 미사용 — 콘솔 등록 안내 중심 (키가 있으면 기존 API 경로도 시도)
+  const consoleUrl = 'https://searchadvisor.naver.com/console/board';
+  const site = siteId || cfg('NAVER_SA_SITE_ID') || (url ? new URL(url).hostname : '');
+  result.siteId = site;
+  result.detail = {
+    note: '네이버 서치어드바이저는 콘솔 UI 등록 방식입니다(공개 API 키 없음).',
+    consoleUrl,
+    verificationCode: verify || cfg('NAVER_VERIFICATION_CODE') || '',
+    sitemap: sitemap,
+  };
 
+  // 우리 배포물의 소유확인 메타/사이트맵 존재 확인(온라인)
+  if (url) {
+    try {
+      const page = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+      const html = await page.text();
+      const meta = html.match(/<meta[^>]+name=["']naver-site-verification["'][^>]+content=["']([^"']+)["']/i);
+      result.verificationMeta = meta ? meta[1] : null;
+      result.verified = Boolean(meta);
+    } catch (e) {
+      result.detail.pageError = String(e.message || e);
+    }
+    try {
+      const smRes = await fetch(new URL(sitemap, url).href);
+      result.sitemapOk = smRes.ok;
+    } catch { /* ignore */ }
+  }
+
+  // NAVER_SA_* 키가 실제로 설정된 경우(검색광고 SA API 등) 기존 API 시도 — 실패해도 무시
+  if (!naverConfigured()) return result;
+  try {
     // 1) 소유확인(검증) — 사용 중인 코드
     if (verify) {
       const v = await naverFetch(`/site/verify?site=${encodeURIComponent(site)}&verification_code=${encodeURIComponent(verify)}`, {
@@ -145,15 +169,13 @@ export async function registerAll(site) {
     url,
     verify: site.naverVerificationCode,
   });
-  if (naver.detail && !naver.registered) {
-    createIssue({
-      slug: site.slug,
-      source: 'register',
-      severity: 'medium',
-      title: '네이버 서치어드바이저 등록 실패',
-      detail: JSON.stringify(naver.detail).slice(0, 1500),
-      dedupeKey: `register:${site.slug}:naver`,
-    });
+  // 네이버는 콘솔 UI 등록 방식 → API 키가 없는 한 '실패'가 아니라 '수동 등록 필요' 로 기록(이슈 생성 안 함)
+  if (naver.verificationMeta) {
+    naver.manualSteps = [
+      `1) ${naver.detail?.consoleUrl || 'https://searchadvisor.naver.com/console/board'} 접속 → 사이트 등록`,
+      `2) 소유확인: HTML 메타태그(name="naver-site-verification") — 배포물에 이미 포함(${naver.verificationMeta.slice(0, 12)}…)`,
+      `3) 사이트맵 제출: ${url.replace(/\/$/, '')}/sitemap.xml`,
+    ];
   }
 
   let gsc = null;
