@@ -619,6 +619,21 @@ const server = http.createServer(async (req, res) => {
         });
         return json(res, 202, { task: task.id, status: task.status });
       }
+      if (req.method === 'POST' && ui === '/revise-bulk') {
+        const body = await readBody(req);
+        const slugs = Array.isArray(body.slugs) ? body.slugs.filter(Boolean) : [];
+        if (!slugs.length) return json(res, 400, { error: 'slugs 배열이 필요합니다' });
+        if (!body.instruction || !String(body.instruction).trim()) return json(res, 400, { error: 'instruction 이 필요합니다' });
+        const tasks = slugs.map((slug) =>
+          queue.enqueue({
+            type: 'revise',
+            payload: { slug, instruction: body.instruction, pages: body.pages, redeploy: body.redeploy, provider: body.provider, model: body.model },
+            priority: body.priority ?? 4,
+            maxRetries: body.maxRetries ?? 1,
+          })
+        );
+        return json(res, 202, { count: tasks.length, tasks: tasks.map((t) => ({ id: t.id, slug: t.payload.slug })) });
+      }
       if (req.method === 'POST' && ui === '/references') {
         const body = await readBody(req);
         const task = queue.enqueue({ type: 'references', payload: { slug: body.slug, urls: body.urls || [], summarize: body.summarize !== false } });
@@ -912,6 +927,22 @@ const server = http.createServer(async (req, res) => {
       if (body.wait === false) return json(res, 202, { task });
       const done = await waitForTask(task.id, body.timeoutMs || 180000);
       return json(res, done.status === 'done' ? 200 : 500, done);
+    }
+    // 대량 본문 수정: { slugs: [...], instruction, pages?, redeploy?, provider? } → 사이트별 revise 작업 큐 등록
+    if (req.method === 'POST' && pathname === '/api/revise-bulk') {
+      const body = await readBody(req);
+      const slugs = Array.isArray(body.slugs) ? body.slugs.filter(Boolean) : [];
+      if (!slugs.length) return json(res, 400, { error: 'slugs 배열이 필요합니다' });
+      if (!body.instruction || !String(body.instruction).trim()) return json(res, 400, { error: 'instruction 이 필요합니다' });
+      const tasks = slugs.map((slug) =>
+        queue.enqueue({
+          type: 'revise',
+          payload: { slug, instruction: body.instruction, pages: body.pages, redeploy: body.redeploy, provider: body.provider, model: body.model },
+          priority: body.priority ?? 4,
+          maxRetries: body.maxRetries ?? 1,
+        })
+      );
+      return json(res, 202, { count: tasks.length, tasks: tasks.map((t) => ({ id: t.id, slug: t.payload.slug })) });
     }
 
     if (req.method === 'POST' && pathname === '/api/template-set') {

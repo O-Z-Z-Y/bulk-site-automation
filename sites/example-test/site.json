@@ -21,7 +21,7 @@
           "body": "가상이메일 발급 → Netlify 가입 → API 토큰 → 배포 → 모니터링 → 시트 기록 전 단계가 자동으로 이어졌습니다."
         }
       ],
-      "cta": "파이프라인 보기",
+      "cta": "무료 상담",
       "ctaHref": "#"
     }
   ],
@@ -32,21 +32,15 @@
     "netlify 자동 배포 테스트"
   ],
   "createdAt": "2026-12-31T03:21:05.111Z",
-  "builtAt": "2026-12-31T03:21:10.025Z",
+  "builtAt": "2027-01-02T03:59:18.725Z",
   "distDir": "/app/sites/example-test/dist",
   "deploy": {
     "provider": "netlify",
-    "result": {
-      "provider": "netlify",
-      "siteId": "bbc300ad-8e95-4cca-b809-9b3261710f50",
-      "name": "bsa-example-20261231-s83",
-      "deployId": "6b35ca27e225b6a52b378001",
-      "state": "ready",
-      "url": "https://bsa-example-20261231-s83.netlify.app",
-      "uploaded": 5,
-      "files": 5
-    },
-    "at": "2026-12-31T03:21:15.186Z"
+    "startedAt": "2027-01-02T03:59:18.738Z",
+    "at": "2027-01-02T03:59:20.251Z",
+    "durationMs": 1515,
+    "status": "failed",
+    "error": "Netlify API 422: {\"errors\":{\"subdomain\":[\"must be unique\"]}}"
   },
   "rankHistory": [
     {
@@ -679,5 +673,31 @@
       "textLen": 244,
       "consoleErrors": []
     }
-  }
+  },
+  "revisions": [
+    {
+      "at": "2027-01-02T03:59:18.618Z",
+      "instruction": "테스트: CTA 문구를 \"무료 상담\" 으로 바꿔줘",
+      "targets": [
+        "/"
+      ],
+      "changed": [
+        "/ 페이지의 CTA 문구를 \"파이프라인 보기\"에서 \"무료 상담\"으로 변경"
+      ]
+    }
+  ],
+  "deployHistory": [
+    {
+      "provider": "netlify",
+      "at": "2026-12-31T03:21:15.186Z",
+      "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:59:18.738Z",
+      "at": "2027-01-02T03:59:20.251Z",
+      "durationMs": 1515,
+      "status": "failed"
+    }
+  ]
 }

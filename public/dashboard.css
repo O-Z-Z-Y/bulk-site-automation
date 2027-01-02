@@ -201,6 +201,12 @@ dialog::backdrop,#shade { background:#0e162961; backdrop-filter:blur(3px) }
 .modal p { margin:10px 0; font-size:13px }
 .modal .filters { margin:8px 0 16px }
 .modal textarea { width:100%; resize:vertical; min-height:180px; font:13px/1.65 var(--mono) }
+.revise-sites { max-height:220px; overflow-y:auto; border:1px solid var(--line); border-radius:10px; padding:6px; margin:6px 0 10px; display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:4px; background:var(--bg) }
+.revise-sites label { display:flex; align-items:center; gap:6px; padding:6px 8px; border-radius:7px; font-size:12.5px; cursor:pointer; border:1px solid transparent }
+.revise-sites label:hover { background:var(--sub) }
+.revise-sites label.on { background:var(--tint); border-color:var(--accent); color:var(--accent); font-weight:600 }
+.revise-sites input { margin:0 }
+.revise-sites .prov { margin-left:auto; font-size:10.5px; color:var(--muted) }
 .modal .actions { justify-content:end; margin-top:18px; background:var(--panel); position:sticky; bottom:0; padding-block:10px }
 .modal .actions>div { flex-wrap:wrap; max-width:100% }
 .bulk-options { flex-wrap:wrap; gap:12px; justify-content:space-between; margin-top:8px }

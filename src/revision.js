@@ -93,7 +93,8 @@ export async function reviseSite({ slug, instruction, pages, redeploy, provider,
         provider: prov,
         slug,
         distDir: built.distDir,
-        options: { projectName: slug, siteName: slug, customDomain: site.customDomain },
+        // 기존 사이트 ID를 넘겨 재배포 (없으면 이름으로 재조회 → 신규 생성 방지)
+        options: { projectName: slug, siteName: slug, customDomain: site.customDomain, siteId: site.deploy?.result?.siteId || undefined },
       });
     } catch (e) {
       error = String(e.message || e);

@@ -322,27 +322,11 @@
   },
   "deploy": {
     "provider": "netlify",
-    "startedAt": "2027-01-02T02:50:44.105Z",
-    "at": "2027-01-02T02:50:53.549Z",
-    "durationMs": 9445,
-    "status": "done",
-    "result": {
-      "provider": "netlify",
-      "siteId": "5661ab4b-b751-4751-9263-d794886996d6",
-      "name": "ref-guide-test2",
-      "deployId": "6b386605740a1e79dffa6074",
-      "state": "ready",
-      "url": "https://ref-guide-test2.netlify.app",
-      "uploaded": 21,
-      "files": 21,
-      "timing": {
-        "provider": "netlify",
-        "startedAt": "2027-01-02T02:50:44.105Z",
-        "at": "2027-01-02T02:50:53.549Z",
-        "durationMs": 9445,
-        "status": "done"
-      }
-    }
+    "startedAt": "2027-01-02T04:00:52.349Z",
+    "at": "2027-01-02T04:00:53.595Z",
+    "durationMs": 1246,
+    "status": "failed",
+    "error": "Netlify API 403: {\"error\":\"Account credit usage exceeded - new deploys are blocked until credits are added\"}"
   },
   "registration": {
     "url": "https://ref-guide-test2.netlify.app",
@@ -1960,6 +1944,13 @@
       "at": "2027-01-02T02:50:53.549Z",
       "durationMs": 9445,
       "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T04:00:52.349Z",
+      "at": "2027-01-02T04:00:53.595Z",
+      "durationMs": 1246,
+      "status": "failed"
     }
   ]
 }

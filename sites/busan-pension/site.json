@@ -50,7 +50,7 @@
           "a": "성수기와 연휴 기간에는 최소 2박 기준이 적용됩니다. 예약금 입금 순서대로 확정되므로 일정이 정해지셨다면 먼저 문의해 주세요."
         }
       ],
-      "cta": "객실 가능 여부와 요금 문의하기",
+      "cta": "무료 상담",
       "ctaHref": "#contact"
     },
     {
@@ -155,7 +155,7 @@
     "pages": 2
   },
   "createdAt": "2026-12-31T03:24:57.671Z",
-  "builtAt": "2027-01-02T02:49:11.829Z",
+  "builtAt": "2027-01-02T03:59:23.612Z",
   "distDir": "/app/sites/busan-pension/dist",
   "qa": {
     "pass": true,
@@ -165,27 +165,11 @@
   },
   "deploy": {
     "provider": "netlify",
-    "startedAt": "2027-01-02T03:07:52.536Z",
-    "at": "2027-01-02T03:07:56.078Z",
-    "durationMs": 3542,
-    "status": "done",
-    "result": {
-      "provider": "netlify",
-      "siteId": "ae77517d-30f6-4713-b81e-28665e23b03e",
-      "name": "busan-pension",
-      "deployId": "6b386a098a499a39c2bd8580",
-      "state": "ready",
-      "url": "https://busan-pension.netlify.app",
-      "uploaded": 0,
-      "files": 15,
-      "timing": {
-        "provider": "netlify",
-        "startedAt": "2027-01-02T03:07:52.536Z",
-        "at": "2027-01-02T03:07:56.078Z",
-        "durationMs": 3542,
-        "status": "done"
-      }
-    }
+    "startedAt": "2027-01-02T03:59:23.632Z",
+    "at": "2027-01-02T03:59:24.123Z",
+    "durationMs": 491,
+    "status": "failed",
+    "error": "Netlify API 403: {\"error\":\"Account credit usage exceeded - new deploys are blocked until credits are added\"}"
   },
   "registration": {
     "url": "https://busan-pension.netlify.app",
@@ -2074,6 +2058,16 @@
         "최신 커밋 기준 재배포 및 배포 로그에서 변수 존재 여부(값 마스킹) 확인 후 재등록 검증은 배포 단계에서 별도 확인 필요"
       ],
       "source": "issue:ISS-8E3F56"
+    },
+    {
+      "at": "2027-01-02T03:59:23.272Z",
+      "instruction": "테스트: CTA 문구를 \"무료 상담\" 으로 바꿔줘",
+      "targets": [
+        "/"
+      ],
+      "changed": [
+        "메인 페이지 CTA 문구를 \"객실 가능 여부와 요금 문의하기\"에서 \"무료 상담\"으로 변경했습니다."
+      ]
     }
   ],
   "accountId": "",
@@ -2145,6 +2139,13 @@
       "at": "2027-01-02T03:07:56.078Z",
       "durationMs": 3542,
       "status": "done"
+    },
+    {
+      "provider": "netlify",
+      "startedAt": "2027-01-02T03:59:23.632Z",
+      "at": "2027-01-02T03:59:24.123Z",
+      "durationMs": 491,
+      "status": "failed"
     }
   ]
 }
