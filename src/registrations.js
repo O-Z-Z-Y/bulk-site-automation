@@ -164,11 +164,27 @@ export async function registerAll(site) {
   const url = site.deploy?.result?.url || site.baseUrl || site.customDomain || '';
   const siteId = site.naverSiteId || (url ? new URL(url).hostname : site.slug);
 
-  const naver = await registerNaverSearchAdvisor({
-    siteId,
-    url,
-    verify: site.naverVerificationCode,
-  });
+  // 네이버는 콘솔 UI 방식 → Aside 브리지(ASIDE_BRIDGE_URL)가 있으면 콘솔을 직접 조작해 등록·소유확인·사이트맵·수집요청
+  let naver;
+  if (url && String(cfg('NAVER_CONSOLE', 'true')).toLowerCase() !== 'false' && cfg('ASIDE_BRIDGE_URL')) {
+    try {
+      const { registerSiteOnNaverConsole } = await import('./naverconsole.js');
+      const c = await registerSiteOnNaverConsole(site.slug, { submitSitemap: true, requestIndexing: true });
+      naver = { siteId, verified: Boolean(c.verified), registered: Boolean(c.registered), sitemapOk: c.sitemap === 'ok', indexingOk: c.indexing === 'ok', metaCode: c.metaCode || '', note: c.note || '', via: 'naver-console' };
+      if (c.metaCode && !site.naverVerificationCode) {
+        // 콘솔이 알려준 메타코드를 사이트에 저장 → 다음 빌드부터 자동 반영
+        try {
+          const { saveSite } = await import('./sites.js');
+          saveSite({ ...site, naverVerificationCode: c.metaCode });
+          naver.savedMetaCode = true;
+        } catch { /* ignore */ }
+      }
+    } catch (e) {
+      naver = { siteId, verified: false, registered: false, sitemapOk: false, note: String(e.message || e), via: 'naver-console' };
+    }
+  } else {
+    naver = await registerNaverSearchAdvisor({ siteId, url, verify: site.naverVerificationCode });
+  }
   // 네이버는 콘솔 UI 등록 방식 → API 키가 없는 한 '실패'가 아니라 '수동 등록 필요' 로 기록(이슈 생성 안 함)
   if (naver.verificationMeta) {
     naver.manualSteps = [

@@ -50,6 +50,7 @@ import { dolphinEnabled, listProfiles } from './dolphin.js';
 import { runDesignQa } from './designqa.js';
 import { listAccounts, upsertAccount, deleteAccount, setDefaultAccount, assignSiteAccount, accountSummaries, PROVIDER_CRED_FIELDS } from './accounts.js';
 import { createDeployAccount } from './accountcreate.js';
+import { registerSiteOnNaverConsole, checkNaverConsole } from './naverconsole.js';
 import { createAddress, listMessages, waitForVerification, emailConfigured, activeEmailProvider, extractAuth } from './emailbox.js';
 
 const PORT = Number(cfg('PORT', '8787'));
@@ -986,6 +987,18 @@ const server = http.createServer(async (req, res) => {
       const { captchaProvider, captchaConfigured } = await import('./captcha.js');
       const { emailConfigured: ec, activeEmailProvider } = await import('./emailbox.js');
       return json(res, 200, { captcha: { provider: captchaProvider(), configured: captchaConfigured() }, email: { provider: activeEmailProvider(), configured: ec() } });
+    }
+    if (req.method === 'GET' && pathname.startsWith('/api/naver/check/')) {
+      const slug = decodeURIComponent(pathname.split('/')[4] || '');
+      try { return json(res, 200, await checkNaverConsole(slug)); }
+      catch (e) { return json(res, 500, { error: String(e.message || e) }); }
+    }
+    if (req.method === 'POST' && pathname === '/api/naver/register') {
+      const body = await readBody(req);
+      const task = queue.enqueue({ type: 'naver-console', payload: { slug: body.slug, submitSitemap: body.submitSitemap !== false, requestIndexing: body.requestIndexing !== false }, priority: 1 });
+      if (body.wait === false) return json(res, 202, { task: task.id });
+      const done = await waitForTask(task.id, body.timeoutMs || 360000);
+      return json(res, done.status === 'done' ? 200 : 500, done);
     }
     if (req.method === 'POST' && pathname === '/api/signup') {
       const body = await readBody(req);

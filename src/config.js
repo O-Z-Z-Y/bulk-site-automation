@@ -24,6 +24,7 @@ import { runDesignQa } from './designqa.js';
 import { signup } from './signup.js';
 import { verifyBeforeDeploy, inspectAfterDeploy, startPreview, stopPreview } from './preview.js';
 import { createDeployAccount } from './accountcreate.js';
+import { registerSiteOnNaverConsole } from './naverconsole.js';
 
 const CONCURRENCY = Number(process.env.MAX_CONCURRENCY || 4);
 export const queue = new TaskQueue({ concurrency: CONCURRENCY });
@@ -187,6 +188,10 @@ queue.setHandler(async (task) => {
     case 'account-create': {
       const { provider, label, email, password, isDefault } = task.payload || {};
       return createDeployAccount({ provider, label, email, password, isDefault });
+    }
+    case 'naver-console': {
+      const { slug, submitSitemap = true, requestIndexing = true } = task.payload || {};
+      return registerSiteOnNaverConsole(slug, { submitSitemap, requestIndexing });
     }
     case 'deploy-all': {
       const { provider, slugs } = task.payload;
